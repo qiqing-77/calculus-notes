@@ -1,4 +1,5 @@
 """產生 Week 16-1 的圖：python week16-1/figs.py"""
+import math
 import sys
 from pathlib import Path
 
@@ -58,5 +59,22 @@ p.point(0, -1, color=BLUE, open=True)
 p.text(-2.1, 1.25, "猜 L = 1，帶寬 2ε = 1", color=ORANGE, size=13)
 p.text(-1.1, -0.65, "左邊永遠在帶外", color=RED, anchor="middle", size=13)
 p.save(out("fig-sign.svg"))
+
+# 4. 題 14 反證：L < M 時兩條帶子分開，x 大之後 f 在 g 下方
+L, M = 1.0, 3.0
+e = (M - L) / 4
+N = 3.0
+p = Plot((-0.4, 10), (-0.3, 4.6), width=440, height=280, equal=False)
+band(p, -0.4, 10, L - e, L + e, ORANGE, 0.18)
+band(p, -0.4, 10, M - e, M + e, BLUE, 0.14)
+band(p, N, 10, -0.3, 4.6, GRAY, 0.08)
+p.axes(xticks=[(N, "N")], yticks=[(L, "L"), (M, "M")])
+p.func(lambda t: L + 1.6 / (t + 1) * math.cos(1.3 * t), xr=(0.2, 10), color=ORANGE)
+p.func(lambda t: M - 1.4 / (t + 1) * math.sin(1.1 * t + 0.6), xr=(0.2, 10), color=BLUE)
+p.segment(N, -0.3, N, 4.6, color=GRAY, dash=True, width=1.2)
+p.text(9.8, L + e + 0.12, "y = f(x)", color=ORANGE, italic=True, anchor="end")
+p.text(9.8, M + e + 0.12, "y = g(x)", color=BLUE, italic=True, anchor="end")
+p.text(6.5, (L + M) / 2 - 0.1, "空隙", color=GRAY, anchor="middle", size=13)
+p.save(out("fig-bands.svg"))
 
 print("ok")

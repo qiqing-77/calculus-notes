@@ -29,7 +29,7 @@
 <!-- ================================================================ -->
 <h2 id="s2-1">2.1 極限的基本概念</h2>
 
-<h3>直覺定義</h3>
+<h3 id="s2-1-1">2.1.1 直覺定義</h3>
 <p>微積分處理的都是「靠近」的問題：$x$ 靠近某個數時，$f(x)$ 往哪裡跑？</p>
 
 <div class="def">
@@ -82,7 +82,7 @@ $$\lim_{x\to1}\frac{x^2+x+1}{(x+1)(x^2+1)}=\frac{3}{2\cdot2}=\frac34$$
 <p>講義建議複習高中三角公式：平方關係、和角、倍角、積化和差、和差化積，之後會常用。另外 $\cot x=\frac{\cos x}{\sin x}$、$\sec x=\frac1{\cos x}$、$\csc x=\frac1{\sin x}$ 也要認得。</p>
 </div>
 
-<h3>單邊極限</h3>
+<h3 id="s2-1-2">2.1.2 單邊極限</h3>
 <p>有時只想看 $x$ 從一邊靠近：</p>
 <div class="def">
 <p><span class="tag">定義 2.1.3</span>$\displaystyle\lim_{x\to a^+}f(x)=L$：$x$ 從 $a$ 的<strong>右邊</strong>（比 $a$ 大）靠近時，$f(x)$ 靠近 $L$，稱為右極限。<br>$\displaystyle\lim_{x\to a^-}f(x)=L$：$x$ 從<strong>左邊</strong>（比 $a$ 小）靠近，稱為左極限。</p>
@@ -142,6 +142,10 @@ $$\lim_{x\to3^-}\frac{(x-1)(x-3)}{3-x}=\lim_{x\to3^-}\bigl(-(x-1)\bigr)=-2$$
 <p>(b) $x$ 略小於 $3$，$\lfloor x\rfloor=2$，極限 $\frac23$。</p>
 <p>(c) $x\to0^+$ 時 $\frac1x\to+\infty$，$\sin\frac1x$ 在 $-1$ 到 $1$ 之間一直來回。用定義 2.1.2 找兩種靠近方式：取 $x_n=\frac1{2n\pi}$，$\sin\frac1{x_n}=\sin(2n\pi)=0$；取 $\hat x_n=\frac1{2n\pi+\frac\pi2}$，$\sin\frac1{\hat x_n}=1$。兩個數列都趨近 $0^+$，函數值卻分別停在 $0$ 和 $1$，極限不存在。</p>
 <p>(d) $x\to+\infty$ 時 $\frac1x\to0$，$\sin\frac1x\to\sin0=0$。(c) 和 (d) 長得像，但 $\frac1x$ 跑去的地方完全不同。</p>
+<figure>
+<img src="fig-sin-inv.svg" alt="y 等於 sin(1/x) 在 x 趨近 0 正時越擺越密；綠點是函數值 0 的 x_n，紅點是函數值 1 的 x̂_n，兩組點都往原點擠">
+<figcaption>(c)：越靠近 $0$ 擺得越密。綠點 $x_n$ 上函數值都是 $0$，紅點 $\hat x_n$ 上都是 $1$</figcaption>
+</figure>
 <p class="ans">(a) $1$　(b) $\dfrac23$　(c) DNE　(d) $0$（與講義答案相同）</p>
 </div>
 </section>
@@ -192,10 +196,14 @@ $$\lim_{x\to1^-}(2x+1)=3,\qquad\lim_{x\to1^+}(x^2+k)=1+k$$
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s2-2">2.2 無窮極限與垂直漸近線</h2>
 
-<p>如果 $x\to a$ 時 $f(x)$ 沒有靠近某個數，而是一路衝向正無限大，就寫 $\displaystyle\lim_{x\to a}f(x)=\infty$；衝向負無限大寫 $-\infty$。單邊版本 $\displaystyle\lim_{x\to a^\pm}f(x)=\pm\infty$ 也一樣定義。</p>
+<p>有些函數在 $x\to a$ 時不靠近任何數，而是一路往上衝或往下掉，最典型的是分母趨近 $0$、分子不趨近 $0$ 的分式。</p>
+<div class="def">
+<p><span class="tag">定義 2.2.1</span>$x\to a$（$x\ne a$）時 $f(x)$ 變得任意大，寫成 $\displaystyle\lim_{x\to a}f(x)=\infty$；變得任意負，寫成 $-\infty$。單邊的 $\displaystyle\lim_{x\to a^\pm}f(x)=\pm\infty$ 同樣定義。</p>
+</div>
 <div class="remark"><p>寫 $=\infty$ 只是在描述函數怎麼發散，嚴格說這個極限仍然不存在（$\infty$ 不是一個數）。</p></div>
 
 <div class="def">
@@ -282,10 +290,11 @@ $$\lim_{x\to3^+}\ln(x-3)=-\infty$$
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s2-3">2.3 算極限的技巧（一）</h2>
 
-<h3>重要極限 $\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1$</h3>
+<h3 id="s2-3-1">2.3.1 重要極限 $\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1$</h3>
 <p>$x=0$ 代進去是 $\frac00$，但畫圖可以看到函數在 $0$ 附近非常平順地靠近 $1$，只是 $x=0$ 那一點挖了個洞。白話講：<strong>$x$ 很小時 $\sin x\approx x$</strong>（$x$ 用弧度）。證明放在 2.4 節夾擠定理後面（題 26）。</p>
 
 <figure>
@@ -297,7 +306,7 @@ $$\lim_{x\to3^+}\ln(x-3)=-\infty$$
 <p><span class="tag">定理 2.3.1</span>$\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1$。更一般地，只要 $\square\to0$（且 $\square\ne0$），就有 $\dfrac{\sin\square}{\square}\to1$。</p>
 </div>
 
-<h3>技巧 1：極限的四則運算</h3>
+<h3 id="s2-3-2">2.3.2 技巧 1：極限的四則運算</h3>
 <div class="thm">
 <p><span class="tag">定理 2.3.2</span>若 $\displaystyle\lim_{x\to a}f(x)$ 與 $\displaystyle\lim_{x\to a}g(x)$ <strong>都存在</strong>，則和、差、積的極限等於極限的和、差、積；商也一樣，只要分母的極限不是 $0$。</p>
 </div>
@@ -321,7 +330,7 @@ $$\frac{\tan2x}{x}=\frac{\sin2x}{2x}\cdot\frac{2}{\cos2x}\ \longrightarrow\ 1\cd
 </div>
 </section>
 
-<h3>技巧 2：有理化</h3>
+<h3 id="s2-3-3">2.3.3 技巧 2：有理化</h3>
 <p>兩個差不多大的根號相減，代入會變成 $0$ 但看不出跟分母誰比較快。這時乘上「共軛」，用</p>
 $$(A+B)(A-B)=A^2-B^2$$
 <p>把根號去掉，讓 $0$ 的因式露出來。</p>
@@ -413,10 +422,11 @@ $$\frac{\tan x-\sin x}{x^3}=\frac{\sin x}{x}\cdot\frac{1-\cos x}{x^2}\cdot\frac1
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s2-4">2.4 算極限的技巧（二）</h2>
 
-<h3>技巧 3：代換</h3>
+<h3 id="s2-4-1">2.4.1 技巧 3：代換</h3>
 <p>把式子裡反覆出現的一團東西取個新名字 $u$，確認 $x\to a$ 時 $u$ 跑到哪，就能把陌生的極限變成熟悉的形式。最常見的是把 $\frac{\sin(\text{一團})}{\text{同一團}}$ 認出來。</p>
 
 <section class="q" id="q20">
@@ -431,7 +441,7 @@ $$\frac{\sin(1-\cos x)}{x^2}=\frac{\sin u}{u}\cdot\frac{1-\cos x}{x^2}\ \longrig
 </div>
 </section>
 
-<h3>常見陷阱</h3>
+<h3 id="s2-4-2">2.4.2 常見陷阱</h3>
 <p>兩個最容易出錯的地方：$\sqrt{\square^2}=|\square|$ 而不是 $\square$；以及 $x\lt0$ 時把 $x$ 搬進或搬出根號，正負號會變。</p>
 
 <figure>
@@ -484,7 +494,7 @@ $$\frac{\sin(\sin(\sin(\sin u)))}{\sin(\sin(\sin u))}\cdot\frac{\sin(\sin(\sin u
 </div>
 </section>
 
-<h3>技巧 4：夾擠定理</h3>
+<h3 id="s2-4-3">2.4.3 技巧 4：夾擠定理</h3>
 <p>有些函數本身亂跳，直接算不出來，但能被兩個好算的函數上下夾住。如果上下兩個都往同一個值收，被夾的那個也只好跟著去。</p>
 
 <div class="thm">
@@ -590,10 +600,15 @@ $$-|x|\sqrt{x+1}\le\sqrt{x^3+x^2}\,\sin\frac{\pi}{x}\le|x|\sqrt{x+1}$$
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s2-5">2.5 無窮遠處的極限與水平漸近線</h2>
 
-<p>$\displaystyle\lim_{x\to\infty}f(x)=L$ 表示 $x$ 越來越大時 $f(x)$ 靠近 $L$；$x\to-\infty$ 同理。前面所有的性質（四則運算、夾擠）在這裡都照用。</p>
+<p>前面看的是 $x$ 靠近某個數，這節改看 $x$ 往兩端走得很遠時，$f(x)$ 會不會穩定下來。</p>
+<div class="def">
+<p><span class="tag">定義 2.5.1</span>$x$ 夠大時 $f(x)$ 可以任意靠近 $L$，寫成 $\displaystyle\lim_{x\to\infty}f(x)=L$；$x\to-\infty$ 同理。</p>
+</div>
+<p>前面所有的性質（四則運算、夾擠）在這裡都照用。</p>
 <div class="remark"><p>自然數 $n=1,2,3,\dots$ 也會越來越大，所以數列 $f(n)$ 也能談 $\displaystyle\lim_{n\to\infty}f(n)$，算法相同。</p></div>
 
 <div class="tip">
@@ -606,7 +621,7 @@ $$-|x|\sqrt{x+1}\le\sqrt{x^3+x^2}\,\sin\frac{\pi}{x}\le|x|\sqrt{x+1}$$
 </ol>
 </div>
 
-<h3>回顧指數函數</h3>
+<h3 id="s2-5-1">2.5.1 回顧指數函數</h3>
 <section class="q" id="q27">
 <p class="problem"><span class="tag">題 27</span>討論 $f(x)=a^x$（$a\gt1$）在 $x\to\pm\infty$ 的極限。</p>
 <div class="solution"><span class="tag">詳解</span>
@@ -682,7 +697,7 @@ $$\begin{aligned}
 </div>
 </section>
 
-<h3>水平漸近線</h3>
+<h3 id="s2-5-2">2.5.2 水平漸近線</h3>
 <div class="def">
 <p><span class="tag">定義 2.5.2</span>若 $\displaystyle\lim_{x\to\infty}f(x)=L$ 或 $\displaystyle\lim_{x\to-\infty}f(x)=L$ 至少一個成立，直線 $y=L$ 就是水平漸近線。</p>
 </div>
@@ -743,7 +758,10 @@ $$\frac{\sqrt{e^{2x}+2025}}{3^x}=\sqrt{1+\frac{2025}{e^{2x}}}\cdot\left(\frac e3
 </div>
 </section>
 
-<p>最後，$x\to\pm\infty$ 時函數也可能自己爆掉，寫成 $\displaystyle\lim_{x\to+\infty}f(x)=+\infty$ 等等（定義 2.5.3）。</p>
+<p>最後，$x\to\pm\infty$ 時函數也可能自己爆掉：</p>
+<div class="def">
+<p><span class="tag">定義 2.5.3</span>$x$ 夠大時 $f(x)$ 變得任意大，寫成 $\displaystyle\lim_{x\to+\infty}f(x)=+\infty$。$\displaystyle\lim_{x\to+\infty}f(x)=-\infty$、$\displaystyle\lim_{x\to-\infty}f(x)=\pm\infty$ 同理。</p>
+</div>
 
 <section class="q" id="q37">
 <p class="problem"><span class="tag">題 37</span>說明 $\displaystyle\lim_{x\to+\infty}e^x=+\infty$、$\displaystyle\lim_{x\to+\infty}\ln x=+\infty$、$\displaystyle\lim_{x\to-\infty}x^2=+\infty$。</p>
@@ -832,6 +850,7 @@ $$\frac{3-e^{-x}}{1+2e^{-x}}\ \longrightarrow\ \frac{3-0}{1+0}=3$$
 </details>
 </section>
 </div>
+
 
 <h2 id="summary">本週必背總整理</h2>
 <ol>

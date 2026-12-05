@@ -282,4 +282,35 @@ for name, t, xr, yr, n in (("fig-gd-good.svg", 0.2, (-12, 12), (-10, 130), 6),
     p.text(xr[1] * 0.1, yr[1] * 0.92, f"t = {t}", color=RED)
     p.save(out(name))
 
+# 17. 題 16：只給 f'，看 f' 的正負與升降如何決定 f 的形狀
+fp = lambda x: cbrt(81 * x - x ** 3)
+
+
+def F(x, n=600):
+    """f(x) = ∫₀ˣ f'(s) ds（取 f(0) = 0），梯形法。"""
+    h = x / n
+    return h * (sum(fp(k * h) for k in range(1, n)) + (fp(0) + fp(x)) / 2)
+
+
+r27 = 3 * math.sqrt(3)
+xt = [(-9, "−9"), (-r27, "−3√3"), (r27, "3√3"), (9, "9")]
+p = Plot((-12, 12), (-9, 9), width=320, height=260, equal=False)
+p.axes(xticks=xt, yticks=[-6, 6], ylabel="y = f′(x)")
+p.func(fp, color=GRAY, n=2000)
+for x0 in (-9, 0, 9):
+    p.point(x0, 0, color=RED, r=3.5)
+for x0 in (-r27, r27):
+    p.point(x0, fp(x0), color=ORANGE, r=3.5)
+p.save(out("fig-ex16-fp.svg"))
+
+p = Plot((-12, 12), (-12, 58), width=320, height=260, equal=False)
+p.axes(xticks=xt, yticks=[20, 40], ylabel="y = f(x)")
+p.func(F, color=BLUE, n=300)
+for x0 in (-9, 9):
+    p.point(x0, F(x0), color=RED, r=3.5)
+p.point(0, 0, color=GREEN, r=3.5)
+for x0 in (-r27, r27):
+    p.point(x0, F(x0), color=ORANGE, r=3.5)
+p.save(out("fig-ex16-f.svg"))
+
 print("ok")

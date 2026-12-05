@@ -336,7 +336,11 @@ $$\int\frac{1+t^2}{t^2+3}\cdot\frac2{1+t^2}\,dt=2\int\frac{dt}{t^2+3}=\frac2{\sq
 </div>
 </section>
 
-<div class="remark"><p>$\tan\frac x2$ 在 $x=\pm\pi$ 沒有定義，所以題 12 的答案只在 $(-\pi,\pi)$ 這類區間上是反導函數。$\frac1{2+\cos x}$ 本身處處連續，要在 $[0,2\pi]$ 上算定積分就得分段，不能直接把 $0$ 和 $2\pi$ 代進去（代進去得 $0$，但被積函數恆正）。</p></div>
+<div class="remark"><p>$\tan\frac x2$ 在 $x=\pm\pi$ 沒有定義，所以題 12 的答案只在 $(-\pi,\pi)$ 這類區間上是反導函數。$\frac1{2+\cos x}$ 本身處處連續，要在 $[0,2\pi]$ 上算定積分就得分段，不能直接把 $0$ 和 $2\pi$ 代進去（代進去得 $0$，但被積函數恆正）。</p>
+<figure>
+<img src="fig-jump.svg" alt="題 12 的反導函數在 x=π 從 π/√3 跳到 −π/√3；把右半段往上平移 2π/√3 後接成一條連續曲線">
+<figcaption>藍線在 $x=\pi$ 往下跳了 $\frac{2\pi}{\sqrt3}$。把右半段往上平移同樣的量（綠虛線）才是 $[0,2\pi]$ 上連續的反導函數，所以 $\int_0^{2\pi}\frac{dx}{2+\cos x}=\frac{2\pi}{\sqrt3}$。</figcaption>
+</figure></div>
 
 <section class="q" id="q13">
 <p class="problem"><span class="tag">題 13</span>求 $\displaystyle\int\frac{\cos x}{1+\cos x}\,dx$。</p>
@@ -366,13 +370,22 @@ $$\int_0^1\frac{1+t^2}{2(t^2-t+1)}\cdot\frac2{1+t^2}\,dt=\int_0^1\frac{dt}{\left
 <p class="ans">$\dfrac{2\pi}{3\sqrt3}\approx1.209$</p>
 </details>
 </section>
+<section class="pq" id="p14-2-3">
+<p class="problem"><span class="tag">練習 14.2-3</span>用萬能變換求 $\displaystyle\int\csc x\,dx$（$0\lt x\lt\pi$），並和熟悉的答案 $\ln|\csc x-\cot x|$ 比較。</p>
+<details class="solution"><summary>詳解</summary>
+<p>令 $t=\tan\frac x2$，$\csc x=\frac{1+t^2}{2t}$，$dx=\frac2{1+t^2}\,dt$：</p>
+$$\int\frac{1+t^2}{2t}\cdot\frac2{1+t^2}\,dt=\int\frac{dt}t=\ln|t|+C=\ln\left|\tan\frac x2\right|+C.$$
+<p>比較：$\csc x-\cot x=\frac{1-\cos x}{\sin x}=\frac{2\sin^2\frac x2}{2\sin\frac x2\cos\frac x2}=\tan\frac x2$，兩個答案其實是同一個函數。</p>
+<p class="ans">$\ln\left|\tan\dfrac x2\right|+C$</p>
+</details>
+</section>
 </div>
 
 <!-- ================================================================ -->
 <h2 id="s14-3">14.3 挑戰題（*）<span class="lv">延伸</span></h2>
 
 <section class="q" id="q14">
-<p class="problem"><span class="tag">題 14</span>求 $\displaystyle\int\sqrt{\tan x}\,dx$。</p>
+<p class="problem"><span class="tag">題 14</span>求 $\displaystyle\int\sqrt{\tan x}\,dx$。（講義方法一的 $dx$、方法二的一個分母有筆誤，見頁首）</p>
 <div class="solution"><span class="tag">詳解</span>
 <p>以 $0\lt x\lt\frac\pi2$ 為例（$\tan x\gt0$）。</p>
 <p><strong>方法一：代換成有理函數。</strong>令 $u=\sqrt{\tan x}$，$u^2=\tan x$，兩邊微分 $2u\,du=\sec^2x\,dx=(1+u^4)\,dx$，所以 $dx=\frac{2u}{u^4+1}\,du$（講義寫成 $\frac{u^2}{u^4+1}$，少了 $2$ 也多了一個 $u$）：</p>
@@ -586,7 +599,7 @@ $$I''(1)=-\frac38-\left(\frac18-\frac{3\pi}{16}\right)=\frac{3\pi}{16}-\frac12,\
 </section>
 
 <section class="q" id="q19">
-<p class="problem"><span class="tag">題 19</span>對 $x\gt0$，把 $f(x)=\dfrac{\sin x}x$ 寫成 $\displaystyle\int_0^1\cos(xt)\,dt$。證明對所有 $x\gt0$ 與 $n\ge0$，$|f^{(n)}(x)|\lt\dfrac1{n+1}$。</p>
+<p class="problem"><span class="tag">題 19</span>對 $x\gt0$，把 $f(x)=\dfrac{\sin x}x$ 寫成 $\displaystyle\int_0^1\cos(xt)\,dt$。證明對所有 $x\gt0$ 與 $n\ge0$，$|f^{(n)}(x)|\lt\dfrac1{n+1}$。（講義在積分前多寫了負號，見頁首）</p>
 <div class="solution"><span class="tag">詳解</span>
 <p>先驗證寫法：$\int_0^1\cos(xt)\,dt=\left[\frac{\sin(xt)}x\right]_{t=0}^{1}=\frac{\sin x}x$（講義前面多了負號）。</p>
 <p><strong>關鍵一步</strong>：對 $x$ 微分 $n$ 次，每次微分 $\cos(xt)$ 對 $x$ 都會掉出一個 $t$、相位往前推 $\frac\pi2$：</p>
@@ -594,6 +607,10 @@ $$\frac{\partial^n}{\partial x^n}\cos(xt)=t^n\cos\left(xt+\frac{n\pi}2\right),\q
 <p>取絕對值，$|\cos|\le1$：</p>
 $$|f^{(n)}(x)|\le\int_0^1t^n\left|\cos\left(xt+\frac{n\pi}2\right)\right|dt\le\int_0^1t^n\,dt=\frac1{n+1}.$$
 <p>為什麼是嚴格不等號：$x\gt0$ 時，$t$ 從 $0$ 跑到 $1$，$xt+\frac{n\pi}2$ 跑過一段長度 $x\gt0$ 的區間，$|\cos|=1$ 只在其中有限多個點成立。所以 $t^n\left(1-|\cos(xt+\frac{n\pi}2)|\right)$ 是連續、非負、且不恆為 $0$ 的函數，積分嚴格大於 $0$，第二個 $\le$ 就是 $\lt$。</p>
+<figure>
+<img src="fig-sinc.svg" alt="sin x / x 及其一、二階導數的圖形，分別落在 ±1、±1/2、±1/3 的虛線之間">
+<figcaption>$f$、$f'$、$f''$ 分別待在 $\pm1$、$\pm\frac12$、$\pm\frac13$ 之間。$x\to0^+$ 時 $f\to1$、$f''\to-\frac13$ 貼近邊界，但不會碰到。</figcaption>
+</figure>
 <p class="ans">$|f^{(n)}(x)|\lt\dfrac1{n+1}$，證畢</p>
 </div>
 </section>

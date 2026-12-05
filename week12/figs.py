@@ -117,4 +117,37 @@ p.text(4.3, 10.3, "y = 2x", color=RED, italic=True, anchor="end")
 p.text(0.1, 6.5, "y = x² − 4x + 5", color=GREEN, italic=True)
 p.save(out("fig-q21.svg"))
 
+# 7. 題 18：x = y³ 與 x = 4y 圍成兩塊，對原點對稱
+cub = lambda t: math.copysign(abs(t) ** (1 / 3), t)
+p = Plot((-9.5, 9.5), (-3.2, 3.2), width=420, height=270, equal=False)
+region(p, between(cub, lambda t: t / 4, 0, 8), BLUE, 0.3)
+region(p, between(lambda t: t / 4, cub, -8, 0), ORANGE, 0.3)
+p.axes(xticks=[(-8, "−8"), 8], yticks=[2, (-2, "−2")])
+p.func(cub, xr=(-9.3, 9.3), color=GREEN)
+p.func(lambda t: t / 4, xr=(-9.3, 9.3), color=RED)
+p.point(8, 2, color=GRAY, r=3)
+p.point(-8, -2, color=GRAY, r=3)
+p.text(2.2, 2.4, "x = y³", color=GREEN, italic=True)
+p.text(9.2, 2.6, "x = 4y", color=RED, italic=True, anchor="end", dy=-6)
+p.text(5.2, 0.6, "第一象限那塊", color=BLUE, anchor="middle", size=12, dy=14)
+p.text(-5.2, -0.6, "第三象限那塊", color=ORANGE, anchor="middle", size=12, dy=-6)
+p.save(out("fig-q18.svg"))
+
+# 8. 題 28：平均值＝把曲線下的面積推平成長方形
+fa = lambda t: t * t + 3 * t + 2
+avg, cc = 16.5, (-3 + math.sqrt(67)) / 2
+p = Plot((-0.3, 4.8), (-1.5, 31), width=360, height=300, equal=False)
+region(p, between(fa, lambda t: 0, 1, 4), BLUE, 0.22)
+region(p, [(1, 0), (1, avg), (4, avg), (4, 0)], ORANGE, 0.22)
+p.segment(1, avg, 4, avg, color=ORANGE, width=2)
+p.segment(cc, 0, cc, avg, color=GRAY, dash=True, width=1.2)
+p.segment(1, 0, 1, fa(1), color=GRAY, width=1)
+p.segment(4, 0, 4, fa(4), color=GRAY, width=1)
+p.axes(xticks=[1, (cc, "c"), 4], yticks=[(avg, "33/2")])
+p.func(fa, xr=(0, 4.5), color=RED)
+p.point(cc, avg, color=GRAY, r=3)
+p.text(4.4, 29, "y = f(x)", color=RED, italic=True, anchor="end")
+p.text(1.15, avg, "高 = avg(f)", color=ORANGE, size=12, dy=-6)
+p.save(out("fig-q28.svg"))
+
 print("ok")

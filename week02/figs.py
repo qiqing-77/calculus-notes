@@ -121,4 +121,14 @@ p.point(0, 0, color=BLUE, open=True)
 p.text(3.9, 1, "y = 1", color=GRAY, anchor="end", dy=-8, size=13)
 p.save(out("fig-exp-jump.svg"))
 
+# 9. 題 8(c)：sin(1/x) 在 0⁺ 附近來回擺盪，標出 x_n = 1/(2nπ) 與 x̂_n = 1/(2nπ+π/2)
+p = Plot((-0.02, 0.5), (-1.5, 1.6), width=440, height=220, equal=False)
+p.axes(xticks=[0.1, 0.2, 0.3, 0.4], yticks=[-1, 1])
+p.func(lambda x: math.sin(1 / x), xr=(0.004, 0.5), color=BLUE, width=1.4, n=12000)
+for k in range(1, 5):
+    p.point(1 / (2 * k * math.pi), 0, color=GREEN, r=3.5)
+    p.point(1 / (2 * k * math.pi + math.pi / 2), 1, color=RED, r=3.5)
+p.text(0.25, 1.15, "y = sin(1/x)", color=BLUE, italic=True)
+p.save(out("fig-sin-inv.svg"))
+
 print("ok")

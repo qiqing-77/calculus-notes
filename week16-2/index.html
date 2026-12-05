@@ -117,7 +117,7 @@ $$\frac1{1-x}=1+x+x^2+\cdots,\quad
 \tan^{-1}x=x-\frac{x^3}3+\frac{x^5}5-\cdots$$</div>
 
 <p>這六條要背。記法：$e^x$ 每項都有、係數 $\frac1{k!}$；$\sin$ 只有奇次、$\cos$ 只有偶次，正負交錯；$\frac1{1-x}$ 是等比級數；$\ln(1+x)$ 和 $\tan^{-1}x$ 的分母是次方本身（不是階乘），$\tan^{-1}$ 只留奇次。</p>
-<p>$\sin x$ 用 $f^{(k)}(0)$ 依序是 $0,1,0,-1$ 循環就算得出來，$\cos$、$e^x$ 也一樣。$R=\infty$ 的意思是：項數夠多，任何 $x$ 都能逼近。</p>
+<p>這些都能用 $c_k=\frac{f^{(k)}(0)}{k!}$ 自己推。以 $\sin x$ 為例，導數在 $0$ 的值依序是 $0,1,0,-1$ 循環，所以偶次項全消失、奇次項正負交錯；$\cos x$、$e^x$ 同理。$R=\infty$ 的意思是：不管 $x$ 離 $0$ 多遠，項數取夠多都能逼近。</p>
 <figure>
 <img src="fig-sin.svg" alt="sin x 與一、三、五、七階泰勒多項式">
 <figcaption>$\sin x$（藍）與 $T_1,T_3,T_5,T_7$：每多一項，貼合範圍往外推一段</figcaption>
@@ -133,14 +133,18 @@ $$\frac1{1-x}=1+x+x^2+\cdots,\quad
 <h3 id="s17-2-1">17.2.1 端點：交錯級數審斂法</h3>
 <p>$R=1$ 的三條在 $x=\pm1$ 會不會成立？需要下面這個判別法。</p>
 <div class="thm"><p><span class="tag">定理 17.2.2（交錯級數審斂法）</span>若 $a_k\gt0$、嚴格遞減且 $a_k\to0$，則 $a_1-a_2+a_3-a_4+\cdots$ 收斂。</p></div>
-<p>直覺：部分和一下加 $a_1$、一下減 $a_2$，每次擺盪的幅度越來越小，最後被夾在一個數上。還有一個附帶好處：<strong>停在某項時，誤差不超過下一項的大小</strong>，題 7 估積分會用。</p>
+<p>直覺：部分和一下加、一下減，奇數項的部分和越來越小，偶數項的越來越大，兩邊往中間擠，擺盪的幅度 $a_k$ 又縮到 $0$，最後被夾在一個數上。還有一個附帶好處：真正的和永遠落在相鄰兩個部分和之間，所以<strong>停在某項時，誤差不超過下一項的大小</strong>，題 7 估積分會用。</p>
+<figure>
+<img src="fig-alt.svg" alt="1 減二分之一加三分之一等交錯級數的部分和上下擺盪並收斂到 ln 2">
+<figcaption>$1-\frac12+\frac13-\cdots$ 的部分和 $S_n$：奇數項（紅）從上方、偶數項（綠）從下方夾向 $\ln2$</figcaption>
+</figure>
 
 <section class="q" id="q2">
 <p class="problem"><span class="tag">題 2</span>證明 $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+\cdots$ 對所有 $x\in(-1,1]$ 成立。</p>
 <div class="solution"><span class="tag">詳解</span>
 <p>由定理 17.2.1，$(-1,1)$ 內成立，只要看兩個端點。</p>
 <p><strong>$x=1$</strong>：級數是 $1-\frac12+\frac13-\frac14+\cdots$，$a_k=\frac1k$ 正、嚴格遞減、趨近 $0$，交錯級數審斂法說它收斂。</p>
-<p><strong>$x=-1$</strong>：級數是 $-\left(1+\frac12+\frac13+\frac14+\cdots\right)$。把括號內從 $\frac13$ 起分組，第 $m$ 組有 $2^{m-1}$ 項、每項至少 $\frac1{2^{m+1}}$：</p>
+<p><strong>$x=-1$</strong>：級數是 $-\left(1+\frac12+\frac13+\frac14+\cdots\right)$。把括號內從 $\frac13$ 起分組，第 $m$ 組有 $2^m$ 項、每項至少 $\frac1{2^{m+1}}$：</p>
 $$1+\frac12+\underbrace{\left(\tfrac13+\tfrac14\right)}_{\ge\frac14+\frac14=\frac12}+\underbrace{\left(\tfrac15+\cdots+\tfrac18\right)}_{\ge4\cdot\frac18=\frac12}+\underbrace{\left(\tfrac19+\cdots+\tfrac1{16}\right)}_{\ge8\cdot\frac1{16}=\frac12}+\cdots\ge1+\frac12+\frac12+\frac12+\cdots=\infty.$$
 <p>所以 $x=-1$ 時級數是 $-\infty$，發散（左邊的 $\ln0$ 也沒定義）。</p>
 <p>代 $x=1$ 得到一個漂亮的副產品：$\ln2=1-\frac12+\frac13-\frac14+\cdots$。</p>

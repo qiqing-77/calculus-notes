@@ -23,7 +23,9 @@
 <p><span class="tag">講義筆誤</span>p.139 最後一例 (a)：「there exists $\delta_1$ such that if $0\lt|x-a|\lt\delta_2$」前後的 $\delta$ 下標不一致，應同為 $\delta_1$。見題 19。</p>
 <p><span class="tag">講義筆誤</span>p.140 極限唯一性的證明：$0\lt|f(x)-L|\lt\frac\varepsilon2$ 前面的「$0\lt$」不該有，$f(x)$ 可以剛好等於 $L$。見題 21。</p>
 <p><span class="tag">講義筆誤</span>p.140 最後一個 Exercise：應為「$\lim_{x\to a^+}f(x)=L$ 且 $\lim_{x\to a^-}f(x)=L$」，講義兩個都寫成 $a^+$。見題 25。</p>
+<p><span class="tag">講義筆誤</span>p.142 定理 16.7.1 證明：$f$ 連續的條件寫成 $0\lt|x-b|\lt\delta$，但 $g(x)$ 可能剛好等於 $b$，應寫 $|x-b|\lt\delta$（連續時 $x=b$ 自動成立）。見題 29。</p>
 <p><span class="tag">講義筆誤</span>p.142 定理 16.7.2 證明 ($\Leftarrow$)：$|f(x_n)-f(x_0)|\ge\varepsilon$ 應為 $\ge\varepsilon_0$。見題 30。</p>
+<p><span class="tag">講義筆誤</span>p.143 定理 16.7.3 證明：最後一步寫 $M|x-x_0|\le M\delta=\varepsilon$，只得到 $\le\varepsilon$；由 $|x-x_0|\lt\delta$ 應寫 $M|x-x_0|\lt M\delta=\varepsilon$。見題 35。</p>
 </div>
 
 <p>前面算極限都靠「越來越靠近」這種直覺。直覺夠用來算答案，但它不是數學定義：「靠近」到底要多近？這週把這句話翻成精確的語言，也就是 $\varepsilon$-$\delta$。整份講義都是 (*) 內容，考試不一定考，但讀懂之後你會知道前面所有極限定理為什麼對。</p>
@@ -335,6 +337,10 @@ $$\big||f(x)|-|L|\big|\le|f(x)-L|\lt\varepsilon.$$
 <p class="problem"><span class="tag">題 14</span>證明：若 $f(x)\gt g(x)$ 對所有 $x\gt0$ 成立，且 $\lim_{x\to\infty}f(x)=L$、$\lim_{x\to\infty}g(x)=M$ 都存在，則 $L\ge M$。</p>
 <div class="solution"><span class="tag">詳解</span>
 <p>草稿：用反證法。假設 $L\lt M$。$x$ 很大時 $f(x)$ 擠在 $L$ 附近、$g(x)$ 擠在 $M$ 附近；只要兩個帶子夠窄、互不重疊，$f$ 的帶子整個在 $g$ 的下面，就會得到 $f(x)\lt g(x)$，和前提矛盾。$L$ 和 $M$ 相距 $M-L$，各取半寬 $\frac{M-L}4$ 就不會重疊。</p>
+<figure>
+<img src="fig-bands.svg" alt="兩條水平帶，下面的橘帶圍著 L、上面的藍帶圍著 M，兩帶不重疊；x 超過 N 之後 f 的曲線在橘帶內、g 的曲線在藍帶內，所以 f 在 g 下方">
+<figcaption>假設 $L\lt M$：兩條帶子半寬都是 $\frac{M-L}4$，中間留了空隙。$x$ 夠大後 $f$ 困在下面的帶子、$g$ 困在上面的帶子，$f(x)\lt g(x)$。</figcaption>
+</figure>
 <p>正式證明：假設 $L\lt M$，令 $\varepsilon_1=\varepsilon_2=\frac{M-L}4\gt0$。</p>
 <p>由 $\lim f=L$，存在 $N_1$ 使得 $x\gt N_1\Rightarrow L-\varepsilon_1\lt f(x)\lt L+\varepsilon_1$。由 $\lim g=M$，存在 $N_2$ 使得 $x\gt N_2\Rightarrow M-\varepsilon_2\lt g(x)\lt M+\varepsilon_2$。（講義 Step 0 這裡把 $N_1$ 寫成 $M_1$。）</p>
 <p>取 $x\gt\max\{N_1,N_2,0\}$，兩式同時成立：</p>
@@ -517,6 +523,17 @@ $$L-\varepsilon\lt h(x)\le f(x)\le g(x)\lt L+\varepsilon,$$
 <p class="ans">各給 $\frac\varepsilon2$，$\delta=\min\{\delta_1,\delta_2\}$</p>
 </details>
 </section>
+<section class="pq" id="p16-5-4">
+<p class="problem"><span class="tag">練習 16.5-4</span>若 $\lim_{x\to a}f(x)=L$，用定義證明 $\lim_{x\to a}\big(f(x)\big)^2=L^2$。</p>
+<details class="solution"><summary>詳解</summary>
+<p>草稿：$|f^2-L^2|=|f+L|\,|f-L|$，和題 4 一樣，含 $f$ 的因子 $|f+L|$ 要先壓成常數。</p>
+<p>用 $\varepsilon=1$：存在 $\delta_1$ 使 $0\lt|x-a|\lt\delta_1\Rightarrow|f(x)-L|\lt1$，於是 $|f(x)|\lt|L|+1$，$|f(x)+L|\le|f(x)|+|L|\lt2|L|+1$。</p>
+<p>對任意 $\varepsilon\gt0$，由 $\lim f=L$ 對 $\frac{\varepsilon}{2|L|+1}$ 存在 $\delta_2$ 使 $|f(x)-L|\lt\frac{\varepsilon}{2|L|+1}$。取 $\delta=\min\{\delta_1,\delta_2\}$，若 $0\lt|x-a|\lt\delta$，則</p>
+$$|f(x)^2-L^2|=|f(x)+L|\,|f(x)-L|\lt(2|L|+1)\cdot\frac{\varepsilon}{2|L|+1}=\varepsilon.$$
+<p>（分母用 $2|L|+1$ 而不是 $2|L|$，是為了 $L=0$ 時不會除以零，和題 18 的修正同一招。）</p>
+<p class="ans">先用 $\varepsilon=1$ 得 $|f+L|\lt2|L|+1$，再對 $f$ 用 $\frac{\varepsilon}{2|L|+1}$</p>
+</details>
+</section>
 </div>
 
 <!-- ================================================================ -->
@@ -663,7 +680,7 @@ $$\left|\frac1{g(x)}-\frac1{g(a)}\right|=\frac{|g(x)-g(a)|}{|g(x)|\,|g(a)|}\lt\f
 <div class="solution"><span class="tag">詳解</span>
 <p>$|f|\le M$。任取 $x_0\in[a,b]$。兩個積分相減只剩 $x_0$ 到 $x$ 那一段，而那一段的面積最多是「高 $M$ × 寬 $|x-x_0|$」：</p>
 $$|F(x)-F(x_0)|=\left|\int_{x_0}^xf(t)\,dt\right|\le\left|\int_{x_0}^x|f(t)|\,dt\right|\le\left|\int_{x_0}^xM\,dt\right|=M|x-x_0|.$$
-<p>對任意 $\varepsilon\gt0$ 取 $\delta=\frac\varepsilon M$，則 $|x-x_0|\lt\delta\Rightarrow|F(x)-F(x_0)|\lt\varepsilon$。$x_0$ 任意，故 $F$ 在 $[a,b]$ 上連續。</p>
+<p>對任意 $\varepsilon\gt0$ 取 $\delta=\frac\varepsilon M$，則 $|x-x_0|\lt\delta\Rightarrow|F(x)-F(x_0)|\le M|x-x_0|\lt M\delta=\varepsilon$（講義最後一步寫成 $\le$）。$x_0$ 任意，故 $F$ 在 $[a,b]$ 上連續。</p>
 <p>注意這裡 $f$ 本身不必連續，只要有界。比 <a href="../week10/index.html#s10-3">FTC</a> 的條件弱，結論也只有連續、沒有可微。</p>
 <p class="ans">$|F(x)-F(x_0)|\le M|x-x_0|$，取 $\delta=\frac\varepsilon M$</p>
 </div>

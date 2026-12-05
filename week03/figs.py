@@ -99,4 +99,30 @@ p.text(2, 16, "(2, 16)", color=BLUE, italic=True, anchor="end", dx=-10, dy=-4)
 p.text(1, 0, "(1, 0)", color=BLUE, italic=True, anchor="end", dx=-6, dy=-10)
 p.save(out("fig-4x2sin.svg"))
 
+# 8. 題 8：不動點，圖形從左邊界走到右邊界一定碰到 y = x
+u = lambda x: 0.75 - 0.45 * x + 0.2 * math.sin(4.5 * x)
+lo, hi = 0.0, 1.0
+for _ in range(60):
+    mid = (lo + hi) / 2
+    if u(mid) - mid > 0:
+        lo = mid
+    else:
+        hi = mid
+fx = (lo + hi) / 2
+p = Plot((-0.15, 1.2), (-0.15, 1.2), width=320)
+p.axes(xticks=[(fx, "c"), 1], yticks=[1])
+p.segment(0, 1, 1, 1, color=GRAY, width=1.2, dash=True)
+p.segment(1, 0, 1, 1, color=GRAY, width=1.2, dash=True)
+p.segment(0, 0, 1, 1, color=RED, width=1.4, dash=True)
+p.func(u, xr=(0, 1), color=BLUE, width=2.4)
+p.segment(fx, 0, fx, fx, color=GRAY, width=1.0, dash=True)
+p.point(0, u(0), color=BLUE)
+p.point(1, u(1), color=BLUE)
+p.point(fx, fx, color=GREEN)
+p.text(1, 1, "y = x", color=RED, italic=True, anchor="end", dx=-6, dy=-8)
+p.text(0, u(0), "f(0) &gt; 0", color=BLUE, italic=True, dx=8, dy=22)
+p.text(1, u(1), "f(1) &lt; 1", color=BLUE, italic=True, anchor="end", dx=-8, dy=18)
+p.text(fx, fx, "f(c) = c", color=GREEN, italic=True, dx=10, dy=4)
+p.save(out("fig-fixed-point.svg"))
+
 print("ok")

@@ -17,17 +17,22 @@
 <p class="subtitle">AP Calculus I（115 學年）Lecture Note 4 教學與題解</p>
 
 <div class="erratum">
-<p><span class="tag">講義筆誤</span>讀講義時請自己改正兩處：</p>
+<p><span class="tag">講義筆誤</span>讀講義時請自己改正以下幾處：</p>
 <ol>
-<li>p.22 Remark：$x^2\sin\frac1x$ 的導數是 $f'(x)=2x\sin\frac1x-\cos\frac1x$，講義誤寫成 $-\sin\frac1x$。</li>
-<li>p.30 最後的歸納法題：$\left(\frac{1}{1+x}\right)^{(n)}$ 的分母應為 $(1+x)^{n+1}$，講義誤寫成 $(1+x)^n$。</li>
+<li>p.22 Remark：$x^2\sin\frac1x$ 的導數是 $f'(x)=2x\sin\frac1x-\cos\frac1x$，講義第一次寫成 $-\sin\frac1x$（下一行的分段式寫對了）。見<a href="#q6">題 6</a>。</li>
+<li>p.23 Darboux 定理證明 Case 1：應為「若 $k=f'(a)$ 或 $k=f'(b)$，取 $c=a$ 或 $c=b$ 即可」，講義寫成「若 $c=a$ 或 $c=b$」。</li>
+<li>p.24 冪次法則證明：二項式係數 $C^{\,n-2}_2$ 應為 $C^{\,n}_2$（共兩處）。</li>
+<li>p.26 定理 4.5.1：「their sum, difference, product and quotient are continuous」應為 differentiable（可微）。</li>
+<li>p.30 最後的歸納法題：$\left(\frac{1}{1+x}\right)^{(n)}$ 的分母應為 $(1+x)^{n+1}$，講義誤寫成 $(1+x)^n$。見<a href="#q23">題 23</a>。</li>
 </ol>
 </div>
 
 <!-- ================================================================ -->
 <h2 id="s4-1">4.1 導數的定義</h2>
 
-<p>導數就是<strong>切線斜率</strong>，也就是<strong>瞬間變化率</strong>。在 $x=a$ 旁邊取一點 $a+h$，兩點連成割線，割線斜率叫做<strong>差商</strong>：</p>
+<h3 id="s4-1-1">4.1.1 動機：切線斜率</h3>
+
+<p>導數就是<strong>切線斜率</strong>，也就是<strong>瞬間變化率</strong>。切線只碰曲線一個點，沒辦法直接用兩點算斜率，所以先退一步：在 $x=a$ 旁邊取一點 $a+h$，兩點連成割線，割線斜率叫做<strong>差商</strong>：</p>
 $$\frac{f(a+h)-f(a)}{h}$$
 <p>讓 $h\to0$，$Q$ 點沿著曲線往 $P$ 靠近，割線就轉成切線。</p>
 
@@ -170,7 +175,8 @@ $$f'(0)=\lim_{h\to0}\frac{h\sin\frac1h-0}{h}=\lim_{h\to0}\sin\frac1h$$
 
 <section class="q" id="q6">
 <p class="problem"><span class="tag">題 6</span>設 $f(x)=\begin{cases}x^2\sin\frac1x, & x\neq0\\ 0, & x=0\end{cases}$。<br>
-(a) $f$ 在 $0$ 連續嗎？(b) 可微嗎？求 $f'(0)$。(c) 求 $x\neq0$ 時的 $f'(x)$，並證明 $f'$ 在 $0$ 不連續。</p>
+(a) $f$ 在 $0$ 連續嗎？(b) 可微嗎？求 $f'(0)$。(c) 求 $x\neq0$ 時的 $f'(x)$，並證明 $f'$ 在 $0$ 不連續。<br>
+（講義 p.23 的 Exercise 是同一個函數，問的就是 (b)(c)，一併在這裡解。）</p>
 <div class="solution"><span class="tag">詳解</span>
 <p>(a) $-x^2\le x^2\sin\frac1x\le x^2$，兩邊都趨近 $0$，由夾擠定理極限為 $0=f(0)$，<span class="ans">連續</span>。</p>
 <p>(b) 差商為</p>
@@ -346,7 +352,12 @@ $$\frac{\cos2h-1}{h}=2\cdot\frac{\cos2h-1}{2h}\to2\cdot0=0,\qquad\frac{\sin2h}{h
 <!-- ================================================================ -->
 <h2 id="s4-4">4.4 $e^x$ 的導數、可微必連續</h2>
 
-<p>$e$ 的定義：$y=e^x$ 在 $(0,1)$ 的切線斜率恰好為 $1$。而 $\dfrac{e^h-1}{h}$ 正是過 $(0,1)$ 與 $(h,e^h)$ 的割線斜率，所以</p>
+<p>$e$ 的定義：$y=e^x$ 在 $(0,1)$ 的切線斜率恰好為 $1$。而 $\dfrac{e^h-1}{h}$ 正是過 $(0,1)$ 與 $(h,e^h)$ 的割線斜率，$h\to0$ 時割線轉成切線，斜率就趨近 $1$：</p>
+
+<figure>
+<img src="fig-exp-secant.svg" alt="y 等於 e 的 x 次方，過 (0,1) 的割線逼近斜率 1 的切線">
+<figcaption>灰色虛線是過 $(0,1)$、$(h,e^h)$ 的割線，紅線是切線 $y=x+1$</figcaption>
+</figure>
 
 <div class="thm">
 <p><span class="tag">定理 4.4.1</span>$\displaystyle\lim_{h\to0}\frac{e^h-1}{h}=1$</p>
@@ -561,6 +572,21 @@ $$y'=3x^2-6x=3x(x-2)=0\quad\Longrightarrow\quad x=0\text{ 或 }x=2$$
 <p class="ans">$(0,1)$ 與 $(2,-3)$</p>
 </details>
 </section>
+<section class="pq" id="p4-5-6">
+<p class="problem"><span class="tag">練習 4.5-6</span>證明商法則 $\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$（$g(x)\neq0$）。</p>
+<details class="solution"><summary>詳解</summary>
+<p>令 $F=\dfrac fg$。差商的分子是兩個分數相減，先通分：</p>
+$$\frac{F(x+h)-F(x)}{h}=\frac{f(x+h)g(x)-f(x)g(x+h)}{h\,g(x+h)g(x)}$$
+<p><strong>關鍵一步</strong>：和<a href="#s4-5-2">積法則的證明</a>一樣加一項減一項，這次用 $f(x)g(x)$：</p>
+$$\begin{aligned}
+f(x+h)g(x)-f(x)g(x+h) &= \bigl[f(x+h)-f(x)\bigr]g(x)-f(x)\bigl[g(x+h)-g(x)\bigr]
+\end{aligned}$$
+<p>代回去，分成兩個差商：</p>
+$$\frac{F(x+h)-F(x)}{h}=\left[g(x)\cdot\frac{f(x+h)-f(x)}{h}-f(x)\cdot\frac{g(x+h)-g(x)}{h}\right]\cdot\frac{1}{g(x+h)g(x)}$$
+<p>$h\to0$ 時中括號趨近 $g(x)f'(x)-f(x)g'(x)$；$g$ 可微所以連續，$g(x+h)\to g(x)$，後面的因子趨近 $\dfrac{1}{g(x)^2}$。</p>
+<p class="ans">$\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$，得證</p>
+</details>
+</section>
 </div>
 
 <h3 id="s4-5-2">4.5.2 積商法則的證明（講義標示不考）</h3>
@@ -568,7 +594,7 @@ $$y'=3x^2-6x=3x(x-2)=0\quad\Longrightarrow\quad x=0\text{ 或 }x=2$$
 $$\begin{aligned}
 \frac{f(x+h)g(x+h)-f(x)g(x)}{h} &= f(x+h)\cdot\frac{g(x+h)-g(x)}{h}+g(x)\cdot\frac{f(x+h)-f(x)}{h}
 \end{aligned}$$
-<p>取極限即得 $fg'+gf'$（用到可微必連續：$f(x+h)\to f(x)$）。商法則同理，加減 $f(x)g(x)$。</p>
+<p>取極限即得 $fg'+gf'$（用到可微必連續：$f(x+h)\to f(x)$）。</p>
 
 <!-- ================================================================ -->
 <h2 id="s4-6">4.6 導數表（Part I）</h2>
@@ -585,6 +611,39 @@ $$\begin{aligned}
 <tr><td>$e^x$</td><td>$e^x$</td><td></td><td></td></tr>
 </tbody>
 </table>
+</div>
+
+
+<div class="practice" id="p4-6">
+<p class="practice-h">本節練習</p>
+<section class="pq" id="p4-6-1">
+<p class="problem"><span class="tag">練習 4.6-1</span>微分 $y=3x^4-\dfrac2x+5\sqrt x$。</p>
+<details class="solution"><summary>詳解</summary>
+<p>先把每項寫成 $x^k$，才能套冪次法則：$y=3x^4-2x^{-1}+5x^{1/2}$。</p>
+$$y'=12x^3-2\cdot(-1)x^{-2}+5\cdot\frac12x^{-1/2}=12x^3+\frac{2}{x^2}+\frac{5}{2\sqrt x}$$
+<p>負次方微完係數會帶出負號，和前面的 $-2$ 相乘變正。</p>
+<p class="ans">$y'=12x^3+\dfrac{2}{x^2}+\dfrac{5}{2\sqrt x}$</p>
+</details>
+</section>
+<section class="pq" id="p4-6-2">
+<p class="problem"><span class="tag">練習 4.6-2</span>$f(x)=\sin x-2\cos x+\tan x$，求 $f'(0)$。</p>
+<details class="solution"><summary>詳解</summary>
+<p>查表逐項微分：</p>
+$$f'(x)=\cos x+2\sin x+\sec^2x$$
+<p>代 $x=0$：$1+0+1=2$。</p>
+<p class="ans">$f'(0)=2$</p>
+</details>
+</section>
+<section class="pq" id="p4-6-3">
+<p class="problem"><span class="tag">練習 4.6-3</span>$f(x)=\sec x+\csc x$，求 $f'\!\left(\dfrac\pi4\right)$。</p>
+<details class="solution"><summary>詳解</summary>
+<p>查表：$f'(x)=\sec x\tan x-\csc x\cot x$。</p>
+<p>在 $x=\frac\pi4$：$\sec\frac\pi4=\csc\frac\pi4=\sqrt2$，$\tan\frac\pi4=\cot\frac\pi4=1$，</p>
+$$f'\!\left(\frac\pi4\right)=\sqrt2\cdot1-\sqrt2\cdot1=0$$
+<p>$\sec x$ 和 $\csc x$ 對 $x=\frac\pi4$ 左右對稱，一個往上一個往下，斜率剛好抵消。</p>
+<p class="ans">$f'\!\left(\dfrac\pi4\right)=0$</p>
+</details>
+</section>
 </div>
 
 <!-- ================================================================ -->

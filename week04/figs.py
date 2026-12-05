@@ -87,4 +87,19 @@ p.text(0.2, 1.3, "切線 y = 3x + 2", color=RED)
 p.text(-2.1, 2.95, "法線 y = −x/3 + 2", color=GREEN)
 p.save(out("fig-tangent-normal.svg"))
 
+# 6. eˣ 在 (0,1) 的割線逼近切線 y = x + 1
+p = Plot((-1.6, 1.8), (-0.4, 4.6), width=400)
+p.axes(xticks=[-1, 1], yticks=[1, 2, 3, 4])
+p.func(math.exp, color=BLUE)
+for hh in (1.4, 0.8, -1.2):
+    s = (math.exp(hh) - 1) / hh
+    p.line(s, 0, 1, color=GRAY, width=1.2, dash=True)
+    p.point(hh, math.exp(hh), color=GRAY)
+p.line(1, 0, 1, color=RED, width=2)
+p.point(0, 1, color=RED)
+p.text(1.45, 4.3, "y = " + sup("e", "x"), color=BLUE, italic=True, anchor="end")
+p.text(1.75, 2.75, "y = x + 1", color=RED, italic=True, anchor="end", dy=14)
+p.text(0, 1, "(0, 1)", color=RED, dx=-8, dy=-8, anchor="end")
+p.save(out("fig-exp-secant.svg"))
+
 print("ok")

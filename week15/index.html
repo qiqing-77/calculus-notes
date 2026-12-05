@@ -116,7 +116,7 @@ $$-\frac yx=\ln\big(C-\ln|x|\big)\quad\Longrightarrow\quad y=-x\ln\big(C-\ln|x|\
 <div class="solution"><span class="tag">詳解</span>
 <p>(a) 先找常數解：$3y+2=0$，$y=-\frac23$。其他情況分離：</p>
 $$\int\frac{dy}{3y+2}=\int(x^2-4)\,dx\quad\Longrightarrow\quad\frac13\ln|3y+2|=\frac{x^3}3-4x+C_1.$$
-<p>乘 3 取指數：$|3y+2|=e^{3C_1}e^{x^3-12x}$，正負號併進常數：$3y+2=Ae^{x^3-12x}$，$A\ne0$。允許 $A=0$ 的話剛好把常數解也包進來。</p>
+<p>乘 3 取指數：$|3y+2|=e^{3C_1}e^{x^3-12x}$，正負號併進常數：$3y+2=Be^{x^3-12x}$，$B\ne0$，所以 $y=\frac B3e^{x^3-12x}-\frac23$，再把 $\frac B3$ 改叫 $A$。允許 $A=0$ 的話剛好把常數解也包進來。</p>
 <p>(b) 分離後左邊用部分分式 $\dfrac1{y^2-4}=\dfrac14\left(\dfrac1{y-2}-\dfrac1{y+2}\right)$：</p>
 $$\frac14\ln\left|\frac{y-2}{y+2}\right|=x^2+3x+C.$$
 <p>所以 $\dfrac{y-2}{y+2}=Ae^{4(x^2+3x)}$。代 $y(0)=-1$：$\dfrac{-3}{1}=A$，$A=-3$。令 $E=e^{4x(x+3)}$：</p>
@@ -390,6 +390,15 @@ $$\left(\frac y{\cos x}\right)'=\frac{\cos x}{\cos x}=1\quad\Longrightarrow\quad
 <p>倒過來：$\dfrac{dx}{dy}=\dfrac{2y^2-x}y=2y-\dfrac xy$，即 $\dfrac{dx}{dy}+\dfrac1yx=2y$。</p>
 <p>$I=e^{\ln y}=y$：$(xy)'=2y^2$（對 $y$ 微分），$xy=\frac23y^3+C$。</p>
 <p class="ans">$x=\dfrac23y^2+\dfrac Cy$（或寫成 $xy-\frac23y^3=C$）</p>
+</details>
+</section>
+<section class="pq" id="p15-2-5">
+<p class="problem"><span class="tag">練習 15.2-5</span>仿照題 15，令 $u=x+y$ 解 $y'=(x+y)^2$，$y(0)=0$。</p>
+<details class="solution"><summary>詳解</summary>
+<p>$u'=1+y'=1+u^2$，可以分離：$\displaystyle\int\frac{du}{1+u^2}=\int dx$，$\tan^{-1}u=x+C$。</p>
+<p>$u(0)=0+0=0$，$C=0$，$u=\tan x$。$\tan x$ 在 $x=\pm\frac\pi2$ 爆掉，包含 $0$ 的是 $(-\frac\pi2,\frac\pi2)$。</p>
+<p>驗算：$y=\tan x-x$，$y'=\sec^2x-1=\tan^2x=(x+y)^2$。</p>
+<p class="ans">$y=\tan x-x$（$-\frac\pi2\lt x\lt\frac\pi2$）</p>
 </details>
 </section>
 </div>

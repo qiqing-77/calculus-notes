@@ -24,6 +24,7 @@
 <li>p.42 Putnam 2010 A2：「for all $x\in\mathbb R$ and $x\in\mathbb N$」第二個應為 $n\in\mathbb N$。</li>
 <li>p.44 漸近線例題：垂直漸近線應為 $x=-6$（分母 $x+6=0$），極限應寫 $x\to-6^-$、$x\to-6^+$。</li>
 <li>p.44 同題 H.A.：第二個極限應為 $\displaystyle\lim_{x\to-\infty}f(x)=-\infty$。</li>
+<li>p.45 羅必達法則後的 Remark：「We allow $a$ and $L$ to be $\pm\infty$」的 $L$ 應為 $A$（極限值）；$L$ 在講義裡是標在等號上、表示用了羅必達的記號。</li>
 <li>p.47：Fermat 定理是在 Week 7 證明（講義寫 Week 6）。</li>
 </ol>
 </div>
@@ -112,10 +113,11 @@ $$2x+3y^2y'=0$$
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s6-2">6.2 均值定理</h2>
 
-<p>這節的兩個定理都是「保證某個點存在」型的定理：不告訴你點在哪，只保證有。</p>
+<p>這節的兩個定理都只保證某個點存在，不告訴你它在哪。</p>
 
 <div class="thm">
 <p><span class="tag">定理 6.2.1（Rolle）</span>$f$ 在 $[a,b]$ 連續、在 $(a,b)$ 可微，而且 $f(a)=f(b)$。則存在 $c$，$a\lt c\lt b$，使 $f'(c)=0$。</p>
@@ -322,6 +324,7 @@ $$\ln(1+x)-\ln1=\frac{1}{1+c}\cdot x$$
 </details>
 </section>
 </div>
+
 
 <!-- ================================================================ -->
 <h2 id="s6-3">6.3 均值定理的推論</h2>
@@ -574,6 +577,7 @@ $$F'(x)=\frac{1}{\sqrt{1-x^2}}-\frac{1}{\sqrt{1-x^2}}=0$$
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s6-4">6.4 斜漸近線（*）</h2>
 
@@ -720,6 +724,7 @@ $$\lim_{x\to\infty}\frac{x^2}{e^x}\overset{L}{=}\lim_{x\to\infty}\frac{2x}{e^x}\
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s6-5">6.5 $e^x$ 與 $\ln x$ 的極限形式（*）</h2>
 
@@ -772,6 +777,7 @@ $$n\left(x^{1/n}-1\right)=\frac{x^h-x^0}{h}\;\xrightarrow{h\to0}\;\left.\frac{d}
 </details>
 </section>
 </div>
+
 
 <!-- ================================================================ -->
 <h2 id="s6-proof">Rolle 定理與均值定理的證明（*）</h2>
@@ -880,6 +886,13 @@ $$x_{k+1}=x_k-\frac{x_k^{1/3}}{\frac13x_k^{-2/3}}=x_k-3x_k=-2x_k$$
 <p class="ans">(a) $x_{k+1}=-2x_k$，越跳越遠而發散　(b) 在 $0$ 與 $-1$ 之間來回循環，不收斂</p>
 </div>
 </section>
+
+<figure>
+<img src="fig-newton-cycle.svg" alt="y=x^3-2x-2 在 x=0 的切線交 x 軸於 -1，在 x=-1 的切線又交回 0，形成循環">
+<figcaption>題 31 (b)：$x=0$ 的切線落在 $-1$，$x=-1$ 的切線又落回 $0$，永遠到不了右邊的根</figcaption>
+</figure>
+
+
 
 <div class="practice" id="p6-6">
 <p class="practice-h">本節練習</p>

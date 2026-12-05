@@ -17,7 +17,8 @@
 <p class="subtitle">AP Calculus I（115 學年）Lecture Note 13 教學與題解</p>
 
 <div class="erratum">
-<p><span class="tag">講義筆誤</span>p.109 最後一題：方程 $2^{y/2}-y=x$ 在 $x\in[0,2026]$ 上的解並不唯一（$x=0$ 時 $y=2$、$y=4$ 都是解）。講義答案對應的是 $y\ge4$ 那一支（函數在那裡遞增），題目應補上 $f(x)\ge4$ 之類的條件。見題 10。</p>
+<p><span class="tag">講義筆誤</span>p.109 最後一題：方程 $2^{y/2}-y=x$ 在 $x\in[0,2026]$ 上的解並不唯一。$g(y)=2^{y/2}-y$ 在 $y\approx3.06$ 有最低點，左右各一支，每個 $x\ge0$ 都對到兩個 $y$（例如 $x=0$ 時 $y=2$、$y=4$）。講義答案對應的是 $y\ge4$ 那一支，題目應補上 $f(x)\ge4$ 之類的條件。見<a href="#q10">題 10</a>。</p>
+<p><span class="tag">講義筆誤</span>p.111 $\int\tan^5x\,dx$ 的答案寫成 $\ln(\cos x)$，應為 $\ln|\cos x|$（$\cos x$ 可以是負的）。見<a href="#q19">題 19</a>。</p>
 </div>
 
 <p><a href="../week11/index.html">Week 11</a> 的變數變換是連鎖律倒過來。這週的兩招一樣是「把微分公式倒過來用」：</p>
@@ -197,6 +198,10 @@ $$-\frac{2e^\pi}5+\frac25=-\frac25(e^\pi-1).$$
 <div class="solution"><span class="tag">詳解</span>
 <p>$f$ 寫不出公式，但它的反函數很清楚：$x=g(y)=2^{y/2}-y$。所以把積分變數從 $x$ 換成 $y$。</p>
 <p><strong>先找上下限。</strong>$x=0$：$2^{y/2}=y$，試出 $y=2$、$y=4$ 都對；$x=2026$：試 $y=22$，$2^{11}-22=2048-22=2026$。$g'(y)=\frac{\ln2}2\,2^{y/2}-1$ 在 $y\gt3.06$ 左右才為正，所以 $y\ge4$ 那一支是遞增的，$x$ 從 $0$ 到 $2026$ 對應 $y$ 從 $4$ 到 $22$（講義答案就是這一支）。</p>
+<figure>
+<img src="fig-two-branch.svg" alt="橫軸 y、縱軸 x 的曲線 x = 2^(y/2) − y，在 y 約 3.06 有略低於零的最低點，左邊紅色一支穿過 (2,0)，右邊藍色一支穿過 (4,0)，水平虛線 x = 1.5 和兩支各交一次">
+<figcaption>$x=2^{y/2}-y$ 的圖：任一條水平線 $x=c\ge0$ 都交兩次，所以「唯一解」不成立。講義的答案取藍色那支。</figcaption>
+</figure>
 <p><strong>換變數。</strong>$x=g(y)$，$dx=g'(y)\,dy$，被積函數 $f(x)=y$：</p>
 $$\int_0^{2026}f(x)\,dx=\int_4^{22}y\,g'(y)\,dy.$$
 <p><strong>IBP。</strong>$u=y$、$dv=g'(y)\,dy$，$v=g(y)$：</p>
@@ -345,7 +350,7 @@ $$I_3=x(\ln x)^3-3I_2=x(\ln x)^3-3x(\ln x)^2+6x\ln x-6x+C.$$
 <p class="problem"><span class="tag">題 17</span>對每個 $n\in\mathbb N\cup\{0\}$，定義 $I_n=\displaystyle\int_1^ex(\ln x)^n\,dx$。<br>
 (a) 求 $I_0$、$I_1$。(b) 求 $I_{n+1}$ 與 $I_n$ 的遞迴關係。(c) 求 $I_4$。</p>
 <div class="solution"><span class="tag">詳解</span>
-<p>(a) $I_0=\int_1^ex\,dx=\frac{e^2-1}2$。$I_1$ 就是題 7 的積分：$\left[\frac{x^2}2\ln x-\frac{x^2}4\right]_1^e=\frac{e^2}2-\frac{e^2}4+\frac14=\frac{e^2+1}4$。</p>
+<p>(a) $I_0=\int_1^ex\,dx=\frac{e^2-1}2$。$I_1$ 和題 7 是同一個被積函數 $x\ln x$，反導函數照抄，只換上下限：$\left[\frac{x^2}2\ln x-\frac{x^2}4\right]_1^e=\frac{e^2}2-\frac{e^2}4+\frac14=\frac{e^2+1}4$。</p>
 <p>(b) $u=(\ln x)^{n+1}$、$dv=x\,dx$，$du=(n+1)(\ln x)^n\frac1x\,dx$、$v=\frac{x^2}2$：</p>
 $$I_{n+1}=\left[\frac{x^2}2(\ln x)^{n+1}\right]_1^e-\frac{n+1}2\int_1^ex(\ln x)^n\,dx=\frac{e^2}2-\frac{n+1}2I_n.$$
 <p>（$\ln e=1$、$\ln1=0$，所以邊界項只剩 $\frac{e^2}2$。）</p>
@@ -374,7 +379,7 @@ $$J_6=\frac56\cdot\frac34\cdot\frac12\cdot\frac\pi2=\frac{15\pi}{96}=\frac{5\pi}
 <section class="q" id="q19">
 <p class="problem"><span class="tag">題 19</span>令 $I_n=\int\tan^nx\,dx$，$n\ge2$。<br>
 (a) 證明 $I_n=\dfrac{\tan^{n-1}x}{n-1}-I_{n-2}$。<br>
-(b) 求 $\displaystyle\int\tan^5x\,dx$。</p>
+(b) 求 $\displaystyle\int\tan^5x\,dx$。<br>（講義答案的 $\ln$ 漏了絕對值，見頁首筆誤）</p>
 <div class="solution"><span class="tag">詳解</span>
 <p>(a) 這題用不到 IBP，靠 $\tan^2x=\sec^2x-1$：</p>
 $$I_n=\int\tan^{n-2}x(\sec^2x-1)\,dx=\int\tan^{n-2}x\sec^2x\,dx-I_{n-2}.$$
@@ -405,6 +410,15 @@ $$J_n=\big[-\sin^{n-1}x\cos x\big]_0^{\pi/2}+(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^
 <p>邊界項兩端都是 $0$；$\cos^2x=1-\sin^2x$，得 $J_n=(n-1)(J_{n-2}-J_n)$，整理成 $J_n=\frac{n-1}nJ_{n-2}$。</p>
 <p>奇數次從 $J_1=\int_0^{\pi/2}\sin x\,dx=1$ 開始：$J_3=\frac23$，$J_5=\frac45\cdot\frac23=\frac8{15}$。</p>
 <p class="ans">$J_5=\dfrac8{15}$</p>
+</details>
+</section>
+<section class="pq" id="p13-3-3">
+<p class="problem"><span class="tag">練習 13.3-3</span>用題 19 的遞迴公式求 $\displaystyle\int_0^{\pi/4}\tan^4x\,dx$。</p>
+<details class="solution"><summary>詳解</summary>
+<p>偶數次往下降到 $I_0=\int dx=x$：</p>
+$$I_2=\tan x-x,\qquad I_4=\frac{\tan^3x}3-I_2=\frac{\tan^3x}3-\tan x+x.$$
+<p>代 $0$ 到 $\frac\pi4$：$\tan\frac\pi4=1$，得 $\frac13-1+\frac\pi4$；下限三項都是 $0$。</p>
+<p class="ans">$\dfrac\pi4-\dfrac23\approx0.119$</p>
 </details>
 </section>
 </div>
@@ -441,6 +455,15 @@ $$\frac1{16}\sin^{-1}(2x)-\frac18x\sqrt{1-4x^2}+C.$$
 <p class="ans">$\dfrac1{16}\sin^{-1}(2x)-\dfrac x8\sqrt{1-4x^2}+C$</p>
 </div>
 </section>
+
+<div class="remark"><p><strong>為什麼 $\int\sqrt{a^2-x^2}\,dx$ 會長出 $\sin^{-1}$？</strong>$y=\sqrt{1-t^2}$ 是單位圓的上半。從 $0$ 積到 $x$ 的面積可以切成兩塊：圓心角 $\theta=\sin^{-1}x$ 的扇形，面積 $\frac\theta2$；直角三角形，底 $x$、高 $\sqrt{1-x^2}$，面積 $\frac12x\sqrt{1-x^2}$。</p>
+$$\int_0^x\sqrt{1-t^2}\,dt=\frac12\sin^{-1}x+\frac12x\sqrt{1-x^2}.$$
+<p>用 $t=\sin\theta$ 硬算也得到一樣的結果，題 24(a) 就是這個式子把 $x$ 換成 $\sqrt7x$。</p></div>
+
+<figure>
+<img src="fig-circle-area.svg" alt="單位圓第一象限，t 從 0 到 x 的曲線下面積分成兩塊：靠縱軸的紅色扇形，圓心角 θ；右下的藍色直角三角形，底 x、高根號 1−x²">
+<figcaption>$\sqrt{1-t^2}$ 下方的面積＝紅色扇形 $\frac\theta2$ ＋ 藍色三角形 $\frac12x\sqrt{1-x^2}$。</figcaption>
+</figure>
 
 <h3 id="s13-4-2">13.4.2 $\sqrt{a^2+x^2}$ 型</h3>
 

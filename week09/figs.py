@@ -39,7 +39,7 @@ for name, shift, color, label in [("fig-left.svg", 0, BLUE, "左端點：低估"
     p.text(1.08, 1.0, "y = x²", color=RED, italic=True, anchor="end", dy=-10)
     p.save(out(name))
 
-# 2. 題 7：∫_{-3}^{4} x dx 的有號面積
+# 2. 題 11：∫_{-3}^{4} x dx 的有號面積
 p = Plot((-3.8, 4.8), (-3.8, 4.8), width=360)
 region(p, [(-3, 0), (-3, -3), (0, 0)], ORANGE, 0.4)
 region(p, [(0, 0), (4, 4), (4, 0)], BLUE, 0.35)
@@ -50,7 +50,7 @@ p.text(2.9, 1.0, "+8", color=BLUE, anchor="middle", size=17)
 p.text(4.5, 4.4, "y = x", color=RED, italic=True, anchor="end", dy=-6)
 p.save(out("fig-signed.svg"))
 
-# 3. 題 8：半圓
+# 3. 題 12：半圓
 C = lambda x: math.sqrt(max(0.0, 1 - x * x))
 p = Plot((-1.4, 1.4), (-0.25, 1.3), width=360)
 region(p, under(C, -1, 1), BLUE, 0.3)
@@ -60,7 +60,7 @@ p.text(0, 0.42, "π/2", color=BLUE, anchor="middle", size=17)
 p.text(0.8, 0.9, "y = √(1 − x²)", color=RED, italic=True)
 p.save(out("fig-semicircle.svg"))
 
-# 4. 題 11：∫_0^10 sin x dx 的正負面積
+# 4. 題 15：∫_0^10 sin x dx 的正負面積
 p = Plot((-0.6, 11), (-1.6, 1.6), width=460, height=230, equal=False)
 cuts = [0, math.pi, 2 * math.pi, 3 * math.pi, 10]
 for i in range(4):
@@ -92,5 +92,19 @@ p.text(2.25, 0.55, "∫ f(x) dx", color=GREEN, anchor="middle")
 p.text(0.9, 2.2, "∫ f⁻¹(y) dy", color=RED, anchor="middle")
 p.text(3.35, 3.55, "y = f(x)", color=BLUE, italic=True, anchor="end", dy=8)
 p.save(out("fig-inverse.svg"))
+
+# 6. 題 22：⌊x⌋² 的樓梯左右不對稱
+p = Plot((-3.6, 3.6), (-0.8, 10.5), width=380, height=300, equal=False)
+for k in range(-3, 3):
+    h = k * k
+    region(p, [(k, 0), (k, h), (k + 1, h), (k + 1, 0)], ORANGE if k < 0 else BLUE, 0.3)
+    p.segment(k, h, k + 1, h, color=RED, width=2.4)
+    p.point(k, h, color=RED)
+    p.point(k + 1, h, color=RED, open=True)
+p.axes(xticks=[(-3, "−3"), (-2, "−2"), (-1, "−1"), 1, 2, 3], yticks=[4, 9])
+p.text(-1.5, 6.2, "左邊：9, 4, 1", color=ORANGE, anchor="middle", size=13)
+p.text(1.5, 6.2, "右邊：0, 1, 4", color=BLUE, anchor="middle", size=13)
+p.text(3.5, 9.6, "y = ⌊x⌋²", color=RED, italic=True, anchor="end")
+p.save(out("fig-floor2.svg"))
 
 print("ok")

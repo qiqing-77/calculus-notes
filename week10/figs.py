@@ -65,4 +65,19 @@ p.func(S2, xr=(math.pi / 2 + 0.01, math.pi), color=RED)
 p.text(2.3, 5.4, "y = sec²x", color=RED, italic=True)
 p.save(out("fig-sec2.svg"))
 
+# 5. 10.1：反導函數族 x³/3 + C，同一個 x 的切線斜率都相同
+x0 = 1.2
+p = Plot((-2.2, 2.4), (-3.6, 4.2), width=360, height=340, equal=False)
+p.axes(xticks=[(x0, "x₀")], yticks=[])
+for C, col in [(2, BLUE), (0, RED), (-2, GREEN)]:
+    Fc = lambda t, C=C: t ** 3 / 3 + C
+    p.func(Fc, xr=(-2.1, 2.05), color=col)
+    y0 = Fc(x0)
+    k = x0 ** 2
+    p.segment(x0 - 0.55, y0 - 0.55 * k, x0 + 0.55, y0 + 0.55 * k, color=GRAY, width=1.4, dash=True)
+    p.point(x0, y0, color=col)
+    p.text(-0.9, Fc(-0.9) + 0.35, f"C = {C}".replace("-", "−"), color=col, size=12, anchor="middle")
+p.text(2.3, -3.2, "y = x³/3 + C", color=GRAY, italic=True, anchor="end")
+p.save(out("fig-family.svg"))
+
 print("ok")

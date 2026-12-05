@@ -60,4 +60,31 @@ p.text(0.1, 1.2, "cos⁶ 版", color=BLUE)
 p.text(1.2, 1.2, "sin⁶ 版", color=RED)
 p.save(out("fig-q17.svg"))
 
+# 4. 題 3：換變數後曲線形狀變了、區間也變了，但面積一樣
+F3 = lambda t: t ** 3 * math.sqrt(1 + t * t)
+G3 = lambda t: 0.5 * (t - 1) * math.sqrt(t)
+for name, f, a, b, xr, ticks, lab in [
+    ("fig-sub-x.svg", F3, 0, 1, (-0.25, 2.3), [1, 2], "y = x³√(1+x²)"),
+    ("fig-sub-u.svg", G3, 1, 2, (-0.25, 2.3), [1, 2], "y = ½(u−1)√u"),
+]:
+    p = Plot(xr, (-0.15, 1.6), width=300, height=230, equal=False)
+    region(p, under(f, a, b), BLUE, 0.25)
+    p.axes(xticks=ticks, yticks=[1], xlabel="x" if "x" in name[-6:] else "u")
+    p.func(f, xr=(0, 1.12 if f is F3 else 2.25), color=BLUE)
+    p.text(0.1, 1.42, lab, color=BLUE)
+    p.text((a + b) / 2, 0.1, "≈ 0.322", color=GRAY, anchor="middle", size=12)
+    p.save(out(name))
+
+# 5. 題 26：Glasser 定理，1/((x−1/x)²+2) 與 1/(x²+2) 面積相同
+GL = lambda t: 1 / ((t - 1 / t) ** 2 + 2) if t != 0 else 0.0
+p = Plot((-5.2, 5.2), (-0.1, 0.62), width=460, height=220, equal=False)
+region(p, under(lambda t: 1 / (t * t + 2), -5.2, 5.2, 400), GRAY, 0.12)
+p.axes(xticks=[-4, -2, -1, 1, 2, 4], yticks=[(0.5, "½")])
+p.func(lambda t: 1 / (t * t + 2), xr=(-5.2, 5.2), color=GRAY, dash=True)
+p.func(GL, xr=(-5.2, -0.001), color=BLUE)
+p.func(GL, xr=(0.001, 5.2), color=BLUE)
+p.text(-5.0, 0.56, "1/((x−1/x)²+2)", color=BLUE)
+p.text(5.0, 0.56, "1/(x²+2)", color=GRAY, anchor="end")
+p.save(out("fig-glasser.svg"))
+
 print("ok")

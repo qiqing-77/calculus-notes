@@ -99,6 +99,7 @@ $$\int\frac{du}u=\ln|u|+C.$$
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s11-2">11.2 變數變換 II：定積分</h2>
 
@@ -112,6 +113,11 @@ $$\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du.$$</div>
 <div class="solution"><span class="tag">詳解</span>
 <p>令 $u=1+x^2$，$du=2x\,dx$。$x^3$ 拆成 $x^2\cdot x$：$x\,dx=\frac12du$，剩下的 $x^2=u-1$。上下限 $x=0\to u=1$，$x=1\to u=2$：</p>
 $$\int_0^1x^2\sqrt{1+x^2}\cdot x\,dx=\frac12\int_1^2(u-1)\sqrt u\,du=\frac12\int_1^2\left(u^{3/2}-u^{1/2}\right)du=\frac12\left[\frac25u^{5/2}-\frac23u^{3/2}\right]_1^2.$$
+<figure class="pair">
+<img src="fig-sub-x.svg" alt="y 等於 x³√(1+x²) 在 0 到 1 之間的面積">
+<img src="fig-sub-u.svg" alt="y 等於二分之一 (u−1)√u 在 1 到 2 之間的面積">
+<figcaption>換變數前後曲線長得不一樣，區間也從 $[0,1]$ 搬到 $[1,2]$，但塗色面積相同。所以上下限一定要跟著換。</figcaption>
+</figure>
 <p>$u=2$：$\frac25\cdot4\sqrt2-\frac23\cdot2\sqrt2=\frac{24\sqrt2-20\sqrt2}{15}=\frac{4\sqrt2}{15}$。$u=1$：$\frac25-\frac23=-\frac4{15}$。相減再乘 $\frac12$：$\frac12\cdot\frac{4\sqrt2+4}{15}$。</p>
 <p class="ans">$\dfrac{2(\sqrt2+1)}{15}$</p>
 </div>
@@ -264,6 +270,7 @@ $$\int_1^4(u-1)\sqrt u\,du=\int_1^4\left(u^{3/2}-u^{1/2}\right)du=\left[\frac25u
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s11-3">11.3 特殊代換一：$u=x^k\pm\frac1{x^k}$（*）<span class="lv">延伸</span></h2>
 
@@ -312,6 +319,7 @@ $$\frac1{u^2-2}=\frac1{2\sqrt2}\left(\frac1{u-\sqrt2}-\frac1{u+\sqrt2}\right),$$
 </details>
 </section>
 </div>
+
 
 <!-- ================================================================ -->
 <h2 id="s11-4">11.4 特殊代換二：對稱（King's rule）（*）<span class="lv">延伸</span></h2>
@@ -421,6 +429,7 @@ $$2I=\int_0^\pi\frac{x+(\pi-x)}{1+\sin x}\,dx=\pi\int_0^\pi\frac{dx}{1+\sin x}=2
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s11-5">11.5 換不動的時候</h2>
 
@@ -498,6 +507,7 @@ $$\big(e^x\sin x\big)'=e^x\sin x+e^x\cos x=e^x(\sin x+\cos x).$$
 </details>
 </section>
 </div>
+
 
 <!-- ================================================================ -->
 <h2 id="s11-6">11.6 變數變換公式的證明（*）<span class="lv">延伸</span></h2>
@@ -593,6 +603,7 @@ $$\frac{t+1}{t-1}=\frac{\sqrt{x+1}+\sqrt{x-1}}{\sqrt{x+1}-\sqrt{x-1}}=\frac{\lef
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s11-8">11.8 瑕積分的特殊代換一：$u=ax\pm\frac bx$（*）<span class="lv">延伸</span></h2>
 
@@ -629,6 +640,10 @@ $$2I=\frac1a\int_{-\infty}^\infty f(u^2)\,du=\frac2a\int_0^\infty f(u^2)\,du.$$
 $$\frac{x^2}{x^4+1}=\frac1{x^2+\frac1{x^2}}=\frac1{\left(x-\frac1x\right)^2+2}.$$
 <p>用 Glasser（$a=1$，$f(s)=\frac1{s+2}$）：</p>
 $$\int_{-\infty}^\infty\frac{dx}{\left(x-\frac1x\right)^2+2}=\int_{-\infty}^\infty\frac{dx}{x^2+2}=\frac1{\sqrt2}\left[\tan^{-1}\frac x{\sqrt2}\right]_{-\infty}^\infty=\frac\pi{\sqrt2}.$$
+<figure>
+<img src="fig-glasser.svg" alt="藍色曲線 1/((x−1/x)²+2) 在原點兩側各有一個峰，灰色虛線 1/(x²+2) 只有一個峰，兩者在整條實數線下的面積相同">
+<figcaption>Glasser 定理的樣子：藍線把灰線的一個峰拆成兩個、形狀也變了，但整條實數線下的總面積不變。</figcaption>
+</figure>
 <p>講義停在這裡，但題目問的是 $\int_0^\infty$，還要除以 $2$。</p>
 <p class="ans">$\dfrac\pi{2\sqrt2}\approx1.111$</p>
 </div>
@@ -665,6 +680,7 @@ $$\int_0^\infty\frac{dx}{\left(2x-\frac3x\right)^2+1}=\frac12\int_0^\infty\frac{
 </details>
 </section>
 </div>
+
 
 <!-- ================================================================ -->
 <h2 id="s11-9">11.9 瑕積分的特殊代換二：$u=\pm\frac ax$（*）<span class="lv">延伸</span></h2>
@@ -745,6 +761,7 @@ $$I=\frac{\ln2}2\cdot\frac\pi2=\frac{\pi\ln2}4.$$
 </details>
 </section>
 </div>
+
 
 <!-- ================================================================ -->
 <h2 id="summary">本週必背總整理</h2>

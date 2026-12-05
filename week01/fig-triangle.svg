@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 263.24" width="320" height="263.24"><style>
+.ax{stroke:#6b7280;stroke-width:1.2;fill:none}
+.ah{fill:#6b7280}
+.tk{stroke:#6b7280;stroke-width:1}
+.tl{font:12px system-ui,sans-serif;fill:#6b7280}
+.lb{font:15px "Times New Roman","Microsoft JhengHei",serif;fill:#1f2328}
+.lb.it{font-style:italic}
+.pt-open{fill:#fff}
+@media (prefers-color-scheme:dark){
+.ax{stroke:#9aa2ae}.ah{fill:#9aa2ae}.tk{stroke:#9aa2ae}.tl{fill:#9aa2ae}
+.lb{fill:#e4e6ea}.pt-open{fill:#17191d}
+}
+</style><defs><clipPath id="clip"><rect x="8" y="8" width="304" height="247.24"/></clipPath></defs><path d="M34.32,212.7 L277.57,212.7" fill="none" stroke="#2f6fe4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#clip)"/><path d="M277.57,212.7 L277.57,50.54" fill="none" stroke="#2f6fe4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#clip)"/><path d="M34.32,212.7 L277.57,50.54" fill="none" stroke="#2f6fe4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#clip)"/><path d="M261.35,212.7 L261.35,196.49" fill="none" stroke="#8a93a3" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#clip)"/><path d="M261.35,196.49 L277.57,196.49" fill="none" stroke="#8a93a3" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#clip)"/><text class="lb it" x="78.92" y="202.97" text-anchor="start" style="fill:#e0483c">θ</text><text class="lb" x="155.95" y="232.7" text-anchor="middle">1</text><text class="lb it" x="285.57" y="136.62" text-anchor="start">x</text><text class="lb" x="139.78" y="117.51" text-anchor="end">√(1 + x²)</text></svg>

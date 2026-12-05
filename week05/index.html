@@ -27,11 +27,14 @@
 <!-- ================================================================ -->
 <h2 id="s5-1">5.1 隱函數微分</h2>
 
-<p>之前的函數都長成 $y=\text{一串跟 }x\text{ 有關的式子}$，叫<strong>顯函數</strong>，給 $x$ 直接代進去就有 $y$。</p>
-<p>但有些關係只給一條方程式，例如</p>
+<h3 id="s5-1-1">5.1.1 什麼是隱函數</h3>
+<p>之前的函數都長成 $y=\text{一串跟 }x\text{ 有關的式子}$，例如 $y=\sin x+e^x+3x^2+\frac{1}{\sqrt x}$，叫<strong>顯函數</strong>：給 $x$ 直接代進去就有 $y$。</p>
+<p>有些關係卻只給一條方程式，例如</p>
 $$y^5+x^3y^2-1=\sin(x)\,y$$
-<p>想知道 $x=1$ 時 $y$ 是多少，得去解一個五次方程，根本解不出公式。這種 $y$ 藏在方程式裡的叫<strong>隱函數</strong>。橢圓 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$、雙曲線 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ 也是。</p>
-<p>好消息是：<strong>不用把 $y$ 解出來也能求 $\dfrac{dy}{dx}$</strong>。把 $y$ 當成「某個 $x$ 的函數 $y(x)$」，整條方程式兩邊一起對 $x$ 微分就好。唯一要注意的是碰到 $y$ 的地方要用連鎖律，多乘一個 $y'$。</p>
+<p>想知道 $x=1$ 時 $y$ 是多少，得去解一個五次方程，一般沒有公式解。這種 $y$ 藏在方程式裡的叫<strong>隱函數</strong>。橢圓 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$、雙曲線 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ 也是。</p>
+
+<h3 id="s5-1-2">5.1.2 隱函數的導數</h3>
+<p>重點是：<strong>不用把 $y$ 解出來也能求 $\dfrac{dy}{dx}$</strong>。把 $y$ 當成「某個 $x$ 的函數 $y(x)$」，整條方程式兩邊一起對 $x$ 微分就好。碰到 $y$ 的地方要用連鎖律，多乘一個 $y'$。</p>
 
 <div class="thm">
 <p><span class="tag">定理 5.1.1（隱函數微分）</span>$y$ 是 $x$ 的隱函數、$f$ 可微，則</p>
@@ -84,7 +87,10 @@ $$\begin{aligned}
 \tfrac{d}{dx}\bigl(-6x^2\bigr)&=-12x
 \end{aligned}$$
 <p>代 $x=y=1$、$y'=\frac12$，各項依序為</p>
-$$\left(\tfrac32+3y''\right)+1+\left(1+\tfrac12+2y''\right)+3+\left(1+y''\right)-12=6y''-4=0$$
+$$\begin{aligned}
+&\left(\tfrac32+3y''\right)+1+\left(1+\tfrac12+2y''\right)\\
+&\quad+3+\left(1+y''\right)-12=6y''-4=0
+\end{aligned}$$
 <p class="ans">$\dfrac{dy}{dx}=\dfrac12,\qquad \dfrac{d^2y}{dx^2}=\dfrac23$（與講義答案相同）</p>
 </div>
 </section>
@@ -142,6 +148,7 @@ $$e^y\,y'+y+xy'=0$$
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s5-2">5.2 反三角函數的導數</h2>
 
@@ -196,7 +203,10 @@ $$\frac{dy}{dx}=\left(\frac{1}{\sqrt{1+x^2}}\right)^2=\frac{1}{1+x^2}$$
 <p><strong>做法一：先化簡。</strong>由三角形，$\cos(\tan^{-1}x)=\dfrac{1}{\sqrt{1+x^2}}=(1+x^2)^{-1/2}$。</p>
 $$f'(x)=-\frac12(1+x^2)^{-3/2}\cdot2x=-\frac{x}{(1+x^2)^{3/2}}$$
 <p><strong>做法二：直接連鎖律。</strong></p>
-$$f'(x)=-\sin\bigl(\tan^{-1}x\bigr)\cdot\frac{1}{1+x^2}=-\frac{x}{\sqrt{1+x^2}}\cdot\frac{1}{1+x^2}$$
+$$\begin{aligned}
+f'(x)&=-\sin\bigl(\tan^{-1}x\bigr)\cdot\frac{1}{1+x^2}\\
+&=-\frac{x}{\sqrt{1+x^2}}\cdot\frac{1}{1+x^2}
+\end{aligned}$$
 <p>（三角形的對邊除以斜邊得 $\sin y=\frac{x}{\sqrt{1+x^2}}$。）兩種做法結果相同。</p>
 <p class="ans">$f'(x)=-\dfrac{x}{(1+x^2)^{3/2}}$</p>
 </div>
@@ -246,6 +256,7 @@ $$\frac{1}{x^2}\cdot\frac{|x|}{\sqrt{x^2-1}}=\frac{|x|}{x^2\sqrt{x^2-1}}=\frac{1
 </details>
 </section>
 </div>
+
 
 <!-- ================================================================ -->
 <h2 id="s5-3">5.3 對數的導數</h2>
@@ -320,8 +331,11 @@ $$f'(x)=6x\ln x+3x^2\cdot\frac1x=6x\ln x+3x$$
 <section class="q" id="q12">
 <p class="problem"><span class="tag">題 12</span>$f(x)=\dfrac{\tan(2x)\cos^{-1}(x)+\ln(1+x)}{3\sec^3(x)+x^3\sin^{-1}(x)}$，求 $f'(0)$。提示：用定義。</p>
 <div class="solution"><span class="tag">詳解</span>
-<p>直接用商法則會非常痛苦。注意 $f(0)=\dfrac{0+0}{3+0}=0$，用定義：</p>
-$$f'(0)=\lim_{h\to0}\frac{f(h)-0}{h}=\lim_{h\to0}\frac{\dfrac{\tan 2h}{h}\cos^{-1}h+\dfrac{\ln(1+h)}{h}}{3\sec^3h+h^3\sin^{-1}h}$$
+<p>直接用商法則會很痛苦。注意 $f(0)=\dfrac{0+0}{3+0}=0$，用定義：</p>
+$$\begin{aligned}
+f'(0)&=\lim_{h\to0}\frac{f(h)-0}{h}\\
+&=\lim_{h\to0}\frac{\dfrac{\tan 2h}{h}\cos^{-1}h+\dfrac{\ln(1+h)}{h}}{3\sec^3h+h^3\sin^{-1}h}
+\end{aligned}$$
 <p>逐項看極限：</p>
 <ul>
 <li>$\dfrac{\tan2h}{h}=2\cdot\dfrac{\sin2h}{2h}\cdot\dfrac{1}{\cos2h}\to2$，而 $\cos^{-1}h\to\cos^{-1}0=\dfrac\pi2$，乘起來 $\to\pi$。</li>
@@ -375,6 +389,7 @@ $$y-\ln t=\frac1t(x-t)$$
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s5-4">5.4 $e$ 的另一個定義</h2>
 
@@ -395,7 +410,10 @@ $$y-\ln t=\frac1t(x-t)$$
 <p>想法：算 $f(x)=\ln(1+x)$ 在 $0$ 的導數，一次用公式、一次用定義，兩邊比較。</p>
 <p><strong>用公式</strong>：$f'(x)=\dfrac{1}{1+x}$，$f'(0)=1$。</p>
 <p><strong>用定義</strong>（$f(0)=0$）：</p>
-$$1=f'(0)=\lim_{h\to0}\frac{\ln(1+h)}{h}=\lim_{h\to0}\ln(1+h)^{1/h}=\ln\left(\lim_{h\to0}(1+h)^{1/h}\right)$$
+$$\begin{aligned}
+1=f'(0)&=\lim_{h\to0}\frac{\ln(1+h)}{h}=\lim_{h\to0}\ln(1+h)^{1/h}\\
+&=\ln\left(\lim_{h\to0}(1+h)^{1/h}\right)
+\end{aligned}$$
 <p>最後一步把 $\lim$ 搬進 $\ln$ 裡，是因為 $\ln$ 連續。</p>
 <p>極限存在，只看右極限 $h\to0^+$ 也一樣。令 $h=\frac1x$，$h\to0^+$ 等同 $x\to+\infty$：</p>
 $$1=\ln\left(\lim_{x\to+\infty}\left(1+\frac1x\right)^x\right)$$
@@ -428,7 +446,10 @@ $$\left(1-\frac2x\right)^{3x}=\left[\left(1+\frac1t\right)^t\right]^{-6}\;\longr
 <p class="problem"><span class="tag">題 15</span>求 $\displaystyle\lim_{x\to0}(1+3x)^{\frac{1}{\sin 2x}}$。</p>
 <div class="solution"><span class="tag">詳解</span>
 <p>取 $\ln$：</p>
-$$\ln(1+3x)^{\frac{1}{\sin2x}}=\frac{\ln(1+3x)}{\sin2x}=\frac{\ln(1+3x)}{3x}\cdot\frac{2x}{\sin2x}\cdot\frac32$$
+$$\begin{aligned}
+\ln(1+3x)^{\frac{1}{\sin2x}}&=\frac{\ln(1+3x)}{\sin2x}\\
+&=\frac{\ln(1+3x)}{3x}\cdot\frac{2x}{\sin2x}\cdot\frac32
+\end{aligned}$$
 <p>$x\to0$ 時前兩個因子都趨近 $1$，所以 $\ln(\text{所求})\to\dfrac32$。</p>
 <p class="ans">$e^{3/2}$（與講義答案相同）</p>
 </div>
@@ -503,7 +524,10 @@ $$\begin{aligned}
 f(h)-1 &= \frac{(1+h+h^2+he^h)-(1-h+h^2-he^h)}{1-h+h^2-he^h} \\
 &= \frac{2h+2he^h}{1-h+h^2-he^h}
 \end{aligned}$$
-$$f'(0)=\lim_{h\to0}\frac{f(h)-1}{h}=\lim_{h\to0}\frac{2+2e^h}{1-h+h^2-he^h}=\frac{2+2}{1}$$
+$$\begin{aligned}
+f'(0)&=\lim_{h\to0}\frac{f(h)-1}{h}\\
+&=\lim_{h\to0}\frac{2+2e^h}{1-h+h^2-he^h}=\frac{2+2}{1}
+\end{aligned}$$
 <p class="ans">$f'(0)=4$（與講義答案相同）</p>
 <p>(c) $f(1)=0$：</p>
 $$\begin{aligned}
@@ -520,7 +544,8 @@ f'(1) &= \lim_{h\to0}\frac{f(1+h)}{h} \\
 <p class="problem"><span class="tag">題 20</span>（Putnam 2023 A1）對正整數 $n$，令 $f_n(x)=\cos(x)\cos(2x)\cdots\cos(nx)$。求使 $|f_n''(0)|\gt2023$ 的最小 $n$。</p>
 <div class="solution"><span class="tag">詳解</span>
 <p>乘積很長，用對數微分法。$0$ 附近每個 $\cos kx\gt0$：</p>
-$$\ln f_n=\sum_{k=1}^n\ln\cos kx\quad\Longrightarrow\quad\frac{f_n'}{f_n}=\sum_{k=1}^n\frac{-k\sin kx}{\cos kx}=-\sum_{k=1}^n k\tan kx$$
+$$\ln f_n=\sum_{k=1}^n\ln\cos kx$$
+$$\frac{f_n'}{f_n}=\sum_{k=1}^n\frac{-k\sin kx}{\cos kx}=-\sum_{k=1}^n k\tan kx$$
 <p>代 $x=0$：$f_n(0)=1$，$f_n'(0)=0$。</p>
 <p>再微一次。左邊用商法則，右邊 $(k\tan kx)'=k^2\sec^2kx$：</p>
 $$\frac{f_n''f_n-(f_n')^2}{f_n^2}=-\sum_{k=1}^n k^2\sec^2kx$$
@@ -576,6 +601,7 @@ $$\frac{f'}{f}=\frac{1}{2(x+1)}+\frac{3}{x-2}-\frac{2x}{x^2+1}$$
 </details>
 </section>
 </div>
+
 
 <!-- ================================================================ -->
 <h2 id="s5-5">5.5 反函數定理</h2>
@@ -683,6 +709,7 @@ $$g''(2)=-\frac{f''(1)}{f'(1)^3}=-\frac{4}{2^3}=-\frac12$$
 </details>
 </section>
 </div>
+
 
 <!-- ================================================================ -->
 <h2 id="summary">本週必背總整理</h2>

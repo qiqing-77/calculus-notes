@@ -48,4 +48,38 @@ p.text(-1.42, -0.2, "(−1, 0)", color=RED)
 p.text(-0.95, 0.95, "斜率 t = tan(x/2)", color=RED)
 p.save(out("fig-weier.svg"))
 
+# 3. 萬能變換給的反導函數在 x=π 斷開，接起來才是 [0,2π] 上的反導函數
+K = 2 * math.pi / math.sqrt(3)
+F = lambda x: 2 / math.sqrt(3) * math.atan(math.tan(x / 2) / math.sqrt(3))
+eps = 1e-3
+p = Plot((-1.0, 6.9), (-2.3, 4.4), width=440, height=280, equal=False)
+p.vline(math.pi, color=GRAY, dash=True, width=1)
+p.axes(xticks=[(math.pi, "π"), (2 * math.pi, "2π")], yticks=[(K, "2π/√3")])
+p.segment(0, K, 2 * math.pi, K, color=GRAY, dash=True, width=1)
+p.func(lambda x: F(x) + K, xr=(math.pi + eps, 2 * math.pi), color=GREEN, width=2.6, dash=True)
+p.func(F, xr=(0, math.pi - eps), color=BLUE)
+p.func(F, xr=(math.pi + eps, 2 * math.pi), color=BLUE)
+p.point(math.pi, math.pi / math.sqrt(3), color=BLUE, open=True)
+p.point(math.pi, -math.pi / math.sqrt(3), color=BLUE, open=True)
+p.text(0.1, -0.9, "(2/√3)·tan⁻¹(tan(x/2)/√3)", color=BLUE)
+p.text(4.3, 2.1, "往上平移 2π/√3", color=GREEN)
+p.save(out("fig-jump.svg"))
+
+# 4. sin x / x 與它的一、二階導數，分別被 ±1、±1/2、±1/3 夾住
+f0 = lambda x: math.sin(x) / x
+f1 = lambda x: (x * math.cos(x) - math.sin(x)) / x**2
+f2 = lambda x: -math.sin(x) / x - 2 * math.cos(x) / x**2 + 2 * math.sin(x) / x**3
+p = Plot((-0.6, 14.5), (-1.15, 1.2), width=460, height=280, equal=False)
+p.axes(xticks=[5, 10], yticks=[1, (-1, "−1"), (0.5, "½"), (-0.5, "−½")])
+for c, col in [(1, BLUE), (0.5, RED), (1 / 3, GREEN)]:
+    p.segment(0, c, 14.5, c, color=col, dash=True, width=1)
+    p.segment(0, -c, 14.5, -c, color=col, dash=True, width=1)
+p.func(f0, xr=(0.02, 14.5), color=BLUE)
+p.func(f1, xr=(0.02, 14.5), color=RED, width=1.8)
+p.func(f2, xr=(0.05, 14.5), color=GREEN, width=1.8)
+p.text(1.6, 0.92, "f", color=BLUE, italic=True)
+p.text(2.3, -0.55, "f′", color=RED, italic=True)
+p.text(4.2, 0.4, "f″", color=GREEN, italic=True)
+p.save(out("fig-sinc.svg"))
+
 print("ok")

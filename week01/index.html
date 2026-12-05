@@ -125,6 +125,7 @@ $$D-I-S-P-A-D-D-D$$
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s1-2">1.2 指數函數與自然對數</h2>
 
@@ -275,10 +276,13 @@ $$x\ln3-x\ln2=\ln2\;\Longrightarrow\;x(\ln3-\ln2)=\ln2\;\Longrightarrow\;x=\frac
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s1-3">1.3 反函數</h2>
 
 <p>反函數就是「把原函數做的事情復原」的函數。$f$ 把 $x$ 送到 $y$，$f^{-1}$ 就把 $y$ 送回 $x$。</p>
+
+<h3 id="s1-3-1">1.3.1 定義與例子</h3>
 
 <div class="def">
 <p><span class="tag">定義 1.3.1</span>$f$ 的反函數是滿足 $g(f(x))=f(g(x))=x$ 的函數 $g$，記作 $f^{-1}(x)$。</p>
@@ -358,6 +362,7 @@ $$x^3+x=2$$
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s1-4">1.4 一對一函數</h2>
 
@@ -382,6 +387,12 @@ $$x^3+x=2$$
 
 <div class="thm">
 <p><span class="tag">定理 1.4.1</span>$f$ 的反函數存在 $\iff$ $f$ 是一對一。</p>
+</div>
+
+<h3 id="s1-4-1">1.4.1 一對一的圖形意義</h3>
+<p>一對一說的是「不會有兩個 $x$ 撞到同一個 $y$」。在圖上，同一個 $y$ 就是同一條水平線，所以檢查方法是拿水平線去掃。</p>
+
+<div class="thm">
 <p><span class="tag">定理 1.4.2（水平線檢驗）</span>$f$ 是一對一 $\iff$ 每條水平線和 $y=f(x)$ 的圖形<strong>最多</strong>交一點。</p>
 <p><span class="tag">定理 1.4.3（嚴格單調推得一對一）</span>$f$ 嚴格遞增或嚴格遞減，則 $f$ 是一對一，因此反函數存在。</p>
 </div>
@@ -451,6 +462,7 @@ $$(x-2)^2=y+4\;\Longrightarrow\;x-2=\pm\sqrt{y+4}$$
 </section>
 </div>
 
+
 <!-- ================================================================ -->
 <h2 id="s1-5">1.5 反三角函數</h2>
 
@@ -477,6 +489,11 @@ $$(x-2)^2=y+4\;\Longrightarrow\;x-2=\pm\sqrt{y+4}$$
 <p>為什麼 $\cos$ 保留 $[0,\pi]$ 而不是 $\left[-\frac\pi2,\frac\pi2\right]$？因為 $\cos$ 在 $\left[-\frac\pi2,\frac\pi2\right]$ 左右對稱，不是一對一；在 $[0,\pi]$ 才從 $1$ 一路降到 $-1$。</p>
 </div>
 
+<figure>
+<img src="fig-arctan.svg" alt="綠色 tan x 在負二分之π到二分之π之間，藍色 arctan x 夾在兩條紅色虛線 y=±π/2 之間">
+<figcaption>$\tan x$ 在 $\left(-\frac\pi2,\frac\pi2\right)$ 的一段（綠）鏡射成 $\tan^{-1}x$（藍）。原本的兩條垂直漸近線 $x=\pm\frac\pi2$，翻過來變成水平漸近線 $y=\pm\frac\pi2$</figcaption>
+</figure>
+
 <section class="q" id="q13">
 <p class="problem"><span class="tag">題 13</span>畫出 $y=\arccos(x)$ 的圖形。</p>
 <div class="solution"><span class="tag">詳解</span>
@@ -502,6 +519,9 @@ $$(x-2)^2=y+4\;\Longrightarrow\;x-2=\pm\sqrt{y+4}$$
 <p class="problem"><span class="tag">題 14</span>化簡 $\cos\left(\tan^{-1}(x)\right)$。</p>
 <div class="solution"><span class="tag">詳解</span>
 <p>令 $\theta=\tan^{-1}x$，則 $\tan\theta=x=\dfrac x1$，$-\frac\pi2\lt\theta\lt\frac\pi2$。</p>
+<figure>
+<img src="fig-triangle.svg" alt="直角三角形，角 θ 的鄰邊 1、對邊 x、斜邊根號 1 加 x 平方">
+</figure>
 <p>畫直角三角形：對邊 $x$、鄰邊 $1$，斜邊 $\sqrt{1+x^2}$。所以 $\cos\theta=\dfrac{\text{鄰邊}}{\text{斜邊}}=\dfrac{1}{\sqrt{1+x^2}}$。</p>
 <p>$\theta$ 在 $\left(-\frac\pi2,\frac\pi2\right)$，$\cos\theta\gt0$，取正號沒問題（$x$ 是負的也一樣）。</p>
 <p class="ans">$\cos\left(\tan^{-1}x\right)=\dfrac{1}{\sqrt{1+x^2}}$</p>
@@ -571,6 +591,7 @@ $$\sin2\theta=2\cdot\frac45\cdot\frac35=\frac{24}{25}$$
 </details>
 </section>
 </div>
+
 
 <!-- ================================================================ -->
 <h2 id="summary">本週必背總整理</h2>

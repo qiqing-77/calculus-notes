@@ -108,6 +108,11 @@ $$f(x)^{g(x)}=e^{g(x)\ln f(x)}$$
 <div class="solution"><span class="tag">詳解</span>
 <p>(a) $0^0$ 型。$x^x=e^{x\ln x}$，由題 2(b)，$x\ln x\to0$：</p>
 $$\lim_{x\to0^+}x^x=e^{0}=1$$
+<figure class="pair">
+<img src="fig-xlnx.svg" alt="y = x ln x 在 0 到 1.6 的圖形，往左趨近原點，最低點約在 x = 1/e">
+<img src="fig-xx.svg" alt="y = x 的 x 次方在 0 到 1.6 的圖形，往左趨近高度 1">
+<figcaption>左：$x\ln x\to0$。右：指數趨近 $0$，所以 $x^x=e^{x\ln x}\to e^0=1$</figcaption>
+</figure>
 <p class="ans">$1$</p>
 <p>(b) 底數 $\to\infty$，指數 $\frac1x\to0$，$\infty^0$ 型。取對數：</p>
 $$\ln\left(2^x+3^x+5^x\right)^{1/x}=\frac{\ln(2^x+3^x+5^x)}{x}\quad(\tfrac\infty\infty\text{ 型})$$
@@ -136,7 +141,7 @@ $$\overset{L}{=}\lim_{x\to0}\frac{\frac{2x}{1+x^4}}{3\sin3x}=\lim_{x\to0}\frac{2
 $$\lim_{x\to0}\frac{\ln(\cos x)}{\sin(x^2)}\overset{L}{=}\lim_{x\to0}\frac{-\tan x}{2x\cos(x^2)}=\lim_{x\to0}\left(-\frac{\tan x}{x}\cdot\frac{1}{2\cos(x^2)}\right)=-1\cdot\frac12$$
 <p>所以原式 $=e^{-1/2}$。和題 3(c) 答案相同並非巧合：$x\to0$ 時 $\sin(x^2)$ 和 $x^2$ 幾乎一樣。</p>
 <p class="ans">$e^{-1/2}=\dfrac1{\sqrt e}$</p>
-<p>(c) $\infty\cdot0$ 型，照提示寫成 $\frac00$。分子 $\left(\frac1x-\sin\frac1x\right)'=-\frac1{x^2}+\frac{1}{x^2}\cos\frac1x=\frac{\cos\frac1x-1}{x^2}$，分母 $(x^{-3})'=-3x^{-4}$：</p>
+<p>(c) $\infty\cdot0$ 型（$\frac1x-\sin\frac1x\to0$），照提示寫成 $\frac00$。分子 $\left(\frac1x-\sin\frac1x\right)'=-\frac1{x^2}+\frac{1}{x^2}\cos\frac1x=\frac{\cos\frac1x-1}{x^2}$，分母 $(x^{-3})'=-3x^{-4}$：</p>
 $$\overset{L}{=}\lim_{x\to\infty}\frac{\left(\cos\frac1x-1\right)/x^2}{-3/x^4}=\lim_{x\to\infty}\frac{1-\cos\frac1x}{3x^{-2}}$$
 <p>還是 $\frac00$。分子 $\left(1-\cos\frac1x\right)'=-\frac1{x^2}\sin\frac1x$，分母 $(3x^{-2})'=-6x^{-3}$：</p>
 $$\overset{L}{=}\lim_{x\to\infty}\frac{\frac{1}{x^2}\sin\frac1x}{6x^{-3}}=\lim_{x\to\infty}\frac{x\sin\frac1x}{6}=\lim_{x\to\infty}\frac16\cdot\frac{\sin\frac1x}{\frac1x}=\frac16$$
@@ -258,6 +263,7 @@ $$\lim_{x\to0}\frac{x^2+3}{x+1}=\frac{3}{1}=3$$
 </details>
 </section>
 </div>
+
 
 <!-- ================================================================ -->
 <h2 id="summary">本週必背總整理</h2>

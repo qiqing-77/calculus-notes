@@ -17,7 +17,7 @@
 <p class="subtitle">AP Calculus I（115 學年）Lecture Note 12 教學與題解</p>
 
 <div class="erratum">
-<p><span class="tag">講義筆誤</span>p.101（§12.3.1 Exercise）：$x=y^3$ 與 $x=4y$ 圍成的區域繞 $x$ 軸，體積應為 $\frac{256\pi}{15}$（只算第一象限那塊是 $\frac{128\pi}{15}$），不是 $\frac{512\pi}{21}$。用圓盤法與殼層法兩種方法算都一致。見題 18。</p>
+<p><span class="tag">講義筆誤</span>p.101（§12.3.1 Exercise）：$x=y^3$ 與 $x=4y$ 圍成的區域繞 $x$ 軸，體積應為 $\frac{256\pi}{15}$（只算第一象限那塊是 $\frac{128\pi}{15}$），不是 $\frac{512\pi}{21}$。用圓盤法與殼層法兩種方法算都一致。$\frac{512\pi}{21}$ 其實是第一象限那塊繞 <strong>$y$ 軸</strong>的體積 $\pi\int_0^2\big[(4y)^2-(y^3)^2\big]dy$，推測是轉軸弄混。見<a href="#q18">題 18</a>。</p>
 </div>
 
 <p>前兩週學了積分怎麼算（查表、FTC、變數變換），這週拿它來做事。主角只有一個想法：<strong>切成細條、每條近似、加起來取極限</strong>。切的是長方形就得到面積，切的是薄圓片就得到體積。中間插一段三角函數乘積的積分，因為算體積時常會碰到。</p>
@@ -219,7 +219,7 @@ $$\int\tan^5x\,dx=\frac{\tan^4x}4-\frac{\tan^2x}2+\ln|\sec x|+C.$$
 <p class="problem"><span class="tag">題 12</span>求 $\displaystyle\int\tan^2x\sec x\,dx$。</p>
 <div class="solution"><span class="tag">詳解</span>
 <p>$\sec$ 是奇次、$\tan$ 是偶次，上面兩招都用不上。換成全是 $\sec$：$\tan^2x\sec x=\sec^3x-\sec x$。</p>
-<p>$\int\sec x\,dx=\ln|\sec x+\tan x|$ 是表上的。$\int\sec^3x\,dx$ 不在表上，用<a href="../week10/index.html#s10-2">上週「認出乘積的導數」</a>的想法：</p>
+<p>$\int\sec x\,dx=\ln|\sec x+\tan x|$ 是表上的。$\int\sec^3x\,dx$ 不在表上，用 <a href="../week10/index.html#s10-2">Week 10「認出乘積的導數」</a>的想法：</p>
 $$(\sec x\tan x)'=\sec x\tan x\cdot\tan x+\sec x\cdot\sec^2x=\sec x\tan^2x+\sec^3x.$$
 <p>右邊恰好有我們要的 $\tan^2x\sec x$。把 $\sec^3x$ 寫成 $\tan^2x\sec x+\sec x$：</p>
 $$(\sec x\tan x)'=2\tan^2x\sec x+\sec x\quad\Longrightarrow\quad\tan^2x\sec x=\frac12(\sec x\tan x)'-\frac12\sec x.$$
@@ -373,10 +373,12 @@ $$V=\pi\int_0^3(x^4-4x^3-5x^2+24x)\,dx=\pi\left[\frac{x^5}5-x^4-\frac53x^3+12x^2
 <p class="problem"><span class="tag">題 18</span>$x=y^3$ 與 $x=4y$ 所圍的區域繞 $x$ 軸旋轉，求體積。（講義答案 $\frac{512\pi}{21}$ 有誤，見頁首）</p>
 <div class="solution"><span class="tag">詳解</span>
 <p>交點：$y^3=4y\Rightarrow y=0,\pm2$，對應點 $(0,0)$、$(8,2)$、$(-8,-2)$。區域分成兩塊：第一象限一塊、第三象限一塊，兩塊對原點對稱。</p>
+<figure><img src="fig-q18.svg" alt="x=y³ 與 x=4y 圍成兩塊區域，一塊在第一象限、一塊在第三象限，對原點對稱"><figcaption>兩塊各自繞 $x$ 軸轉，一個落在 $x\gt0$、一個落在 $x\lt0$</figcaption></figure>
 <p><strong>第一象限那塊</strong>：$0\le x\le8$，寫成 $y$ 的函數是 $y=x^{1/3}$ 與 $y=\frac x4$。代 $x=1$：$1\gt\frac14$，所以 $y=x^{1/3}$ 在上（離 $x$ 軸遠）。墊圈法：</p>
 $$V_1=\pi\int_0^8\left(x^{2/3}-\frac{x^2}{16}\right)dx=\pi\left[\frac35x^{5/3}-\frac{x^3}{48}\right]_0^8=\pi\left(\frac{96}5-\frac{32}3\right)=\frac{128\pi}{15}.$$
-<p>驗算：用下面的殼層法繞 $x$ 軸（把 $x,y$ 角色互換），$V_1=2\pi\int_0^2y(4y-y^3)\,dy=2\pi\left(\frac{32}3-\frac{32}5\right)=\frac{128\pi}{15}$，一致。</p>
+<p>驗算：用下面定理 12.3.2 的殼層法，把 $x,y$ 角色互換後繞 $x$ 軸，$V_1=2\pi\int_0^2y(4y-y^3)\,dy=2\pi\left(\frac{32}3-\frac{32}5\right)=\frac{128\pi}{15}$，一致。</p>
 <p><strong>第三象限那塊</strong>：是第一象限那塊對原點的鏡像，繞 $x$ 軸後得到 $x\lt0$ 那一邊的同形立體，體積也是 $\frac{128\pi}{15}$。兩個立體不重疊（一個在 $x\gt0$、一個在 $x\lt0$），所以總體積相加。</p>
+<div class="remark"><p>講義答案 $\frac{512\pi}{21}$ 是第一象限那塊繞 $y$ 軸的結果：橫切，外半徑 $4y$、內半徑 $y^3$，$\pi\int_0^2(16y^2-y^6)\,dy=\pi\left(\frac{128}3-\frac{128}7\right)=\frac{512\pi}{21}$。題目寫明繞 $x$ 軸，所以以 $\frac{256\pi}{15}$ 為準。</p></div>
 <p class="ans">$\dfrac{256\pi}{15}$（只算第一象限那塊是 $\dfrac{128\pi}{15}$）</p>
 </div>
 </section>
@@ -476,6 +478,15 @@ $$V=\pi\int_{-r}^r(r^2-x^2)\,dx=\pi\left(2r^3-\frac23r^3\right)=\frac43\pi r^3.$
 $$V=2\pi\int_0^4(4-x)\sqrt x\,dx=2\pi\left[\frac83x^{3/2}-\frac25x^{5/2}\right]_0^4=2\pi\left(\frac{64}3-\frac{64}5\right)=\frac{256\pi}{15}.$$
 <p>驗算：橫切用圓盤法，$y\in[0,2]$，在高度 $y$ 處區域從 $x=y^2$ 到 $x=4$，半徑 $4-y^2$：$\pi\int_0^2(4-y^2)^2dy=\pi\left(32-\frac{64}3+\frac{32}5\right)=\frac{256\pi}{15}$。</p>
 <p class="ans">$\dfrac{256\pi}{15}$</p>
+</details>
+</section>
+<section class="pq" id="p12-3-4">
+<p class="problem"><span class="tag">練習 12.3-4</span>一個立體的底面是圓盤 $x^2+y^2\le1$，垂直 $x$ 軸切下的每個截面都是正方形（一邊落在底面上）。求體積。</p>
+<details class="solution"><summary>詳解</summary>
+<p>不是旋轉體，用 $V=\int A(x)\,dx$。在 $x$ 處，底面上那條弦從 $y=-\sqrt{1-x^2}$ 到 $\sqrt{1-x^2}$，長 $2\sqrt{1-x^2}$，就是正方形的邊長：</p>
+$$A(x)=\left(2\sqrt{1-x^2}\right)^2=4(1-x^2).$$
+$$V=\int_{-1}^14(1-x^2)\,dx=4\left(2-\frac23\right)=\frac{16}3.$$
+<p class="ans">$\dfrac{16}3$</p>
 </details>
 </section>
 </div>
@@ -593,6 +604,7 @@ $$\text{avg}(f)=\frac1{4-1}\int_1^4\frac{e^{\sqrt x}}{\sqrt x}\,dx=\frac13\int_1
 <p>(a) $\int_1^4(x^2+3x+2)\,dx=\left[\frac{x^3}3+\frac32x^2+2x\right]_1^4=21+\frac{45}2+6=\frac{99}2$，除以 $3$ 得 $\frac{33}2$。</p>
 <p>(b) $c^2+3c+2=\frac{33}2\Rightarrow2c^2+6c-29=0\Rightarrow c=\frac{-6\pm\sqrt{36+232}}4=\frac{-3\pm\sqrt{67}}2$。</p>
 <p>負根不在區間內。正根 $\frac{-3+\sqrt{67}}2\approx2.59$，在 $[1,4]$ 裡。</p>
+<figure><img src="fig-q28.svg" alt="曲線 y=x²+3x+2 在 1 到 4 之間的面積，與等面積、高 33/2 的長方形，曲線在 x=c 處穿過長方形頂邊"><figcaption>長方形和曲線下的面積相等；曲線在 $x=c$ 剛好穿過長方形頂邊</figcaption></figure>
 <p class="ans">(a) $\dfrac{33}2$　(b) $c=\dfrac{-3+\sqrt{67}}2$</p>
 </div>
 </section>

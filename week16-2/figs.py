@@ -76,4 +76,21 @@ p.text(-1.4, 0.15, "y = 0", color=BLUE, italic=True)
 p.text(0.1, 0.8, "泰勒級數 ≡ 0", color=RED, size=13)
 p.save(out("fig-flat.svg"))
 
+# 5. 交錯級數 1 − 1/2 + 1/3 − ⋯ 的部分和：一上一下，擺幅越來越小，夾向 ln 2
+p = Plot((0, 18), (0.35, 1.08), width=420, height=240, equal=False)
+p.segment(0, math.log(2), 18, math.log(2), color=GRAY, dash=True, width=1.1)
+p.axes(xticks=[2, 4, 6, 8, 10, 12, 14], yticks=[(0.5, "0.5"), (1, "1")], xlabel="n", ylabel="Sₙ")
+s, pts = 0.0, []
+for k in range(1, 15):
+    s += (-1) ** (k - 1) / k
+    pts.append((k, s))
+for (a, b), (c, d) in zip(pts, pts[1:]):
+    p.segment(a, b, c, d, color=BLUE, width=1.4)
+for a, b in pts:
+    p.point(a, b, color=RED if a % 2 else GREEN, r=3.5)
+p.text(17.9, math.log(2) + 0.025, "ln 2 ≈ 0.693", color=GRAY, anchor="end")
+p.text(1.4, 1.02, "S₁ = 1", color=RED)
+p.text(2.3, 0.44, "S₂ = 1/2", color=GREEN)
+p.save(out("fig-alt.svg"))
+
 print("ok")
