@@ -143,3 +143,40 @@ p.text(7.9, L2, "y = ln 2", color=GRAY, anchor="end", dy=-8)
 p.text(-0.5, 4.6, "x = −½", color=GRAY, anchor="end", dx=-6, dy=4)
 p.text(1, 4.6, "x = 1", color=GRAY, dx=6, dy=4)
 p.save(out("fig-1091-q7.svg"))
+
+# ---------------- 115-1 HW2 ----------------
+
+
+def poly(p, pts, color, fill=None, width=2.2, opacity=0.18):
+    """畫折線；給 fill 時封閉並塗半透明色。"""
+    d = "M" + " L".join(f"{_f(p.X(x))},{_f(p.Y(y))}" for x, y in pts)
+    if fill:
+        p.items.append(f'<path d="{d} Z" fill="{fill}" fill-opacity="{opacity}" stroke="none" clip-path="url(#clip)"/>')
+    else:
+        p.items.append(p._path(d, color, width, False))
+
+
+# 第 4 題：C1、C2、L、線段 PQ 與兩塊區域
+c1 = lambda x: x * (x - 7) / 10
+c2 = lambda y: y * y / 4 + 7 / 4
+N = 200
+reg_a = [(2 + 2 * i / N, c1(2 + 2 * i / N)) for i in range(N + 1)] + [(4, 3)]
+reg_b = [(c2(-1 + 4 * i / N), -1 + 4 * i / N) for i in range(N + 1)]
+p = Plot((-0.6, 6.2), (-2.4, 4.4), width=420, height=420)
+p.axes(xticks=[2, 4], yticks=[-1, 3])
+poly(p, reg_a, None, fill=BLUE)
+poly(p, reg_b, None, fill=ORANGE)
+p.func(c1, xr=(-0.6, 6.2), color=BLUE)
+poly(p, [(c2(-2.4 + 6.8 * i / N), -2.4 + 6.8 * i / N) for i in range(N + 1)], ORANGE)
+p.vline(4, color=GREEN)
+p.segment(2, -1, 4, 3, color=RED, width=2)
+p.point(2, -1, color=RED)
+p.point(4, 3, color=RED)
+p.text(2, -1, "P (2, −1)", color=RED, anchor="end", dx=-8, dy=16)
+p.text(4, 3, "Q (4, 3)", color=RED, dx=8, dy=-6)
+p.text(5.9, c1(5.9), "C₁", color=BLUE, dx=-4, dy=18)
+p.text(c2(3.9), 3.9, "C₂", color=ORANGE, dx=-26, dy=4)
+p.text(4, -2.2, "L: x = 4", color=GREEN, dx=6)
+p.text(3.35, 0.2, "(a)", color=BLUE, anchor="middle")
+p.text(2.45, 1.25, "(b)", color=ORANGE, anchor="middle")
+p.save(out("fig-hw2-q4.svg"))

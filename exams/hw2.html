@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HW2 詳解</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/math.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<p class="back"><a href="../index.html">← 目錄</a></p>
+<h1>115 學年第 1 學期　Homework 2</h1>
+<p class="subtitle">AP Calculus I 第二次作業（繳交期限 2026/12/13），自行解題的詳解</p>
+
+<div class="erratum">
+<p><span class="tag">題目本身的問題</span>這份作業沒有官方解答，以下詳解是自己算的，每題都用 sympy 和手算各核對過一次。題目有幾處要注意：</p>
+<ol>
+<li>第 6(c) 題和第 7(d) 題是同一個積分 $\displaystyle\int_0^1\frac{x^2+1}{(x^2-2x+2)^2}\,dx$。這裡 6(c) 用三角代換，7(d) 用部分分式，兩種做法答案相同。</li>
+<li>第 6 題寫「using the indicated trigonometric substitution」，但題目沒有指定代換。這裡用每題最自然的代換。</li>
+<li>第 4 題「$P$ lies on both $C_1$ and ${}_2$」漏了 $C$，應為 $C_2$。</li>
+<li>第 2(d) 題的提示 $e^{-(x+1)^2}\le e^{-t^2}\le e^{-x^2}$ 只在 $x\ge0$ 時成立（$x$ 是負數時 $t^2$ 在 $[x,x+1]$ 上不一定遞增）。求 $x\to\infty$ 的極限只需要 $x\ge0$ 的部分，不影響答案，但寫的時候要註明。</li>
+<li>選做題 11(b)(d) 寫的「Problem 9 (d)(e)」應為第 10 題，第 9 題沒有小題。選做題 8–15 不計分，這頁沒有收錄。</li>
+</ol>
+</div>
+
+<p>每題下方灰字是對應的<a href="../index.html">主題複習路線</a>段號和講義小節。範圍是 Week 9 到 Week 14：定積分、微積分基本定理、變數變換、面積、分部積分、三角代換、部分分式。這門課按步驟給分，答案對但跳步一樣會扣分，所以這裡每一步都寫出依據：用了哪個定理、條件為什麼成立、上下限怎麼跟著換。</p>
+
+<!-- ================================================================ -->
+<h2 id="q1">第 1 題　定積分</h2>
+
+<section class="q" id="q1a">
+<p class="problem"><span class="tag">1(a)</span>$\displaystyle\int_{2/\pi}^{4/\pi}\frac{1}{A^2}\sin\Bigl(\frac1A\Bigr)\,dA$</p>
+<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-2">§11.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：$\frac1{A^2}$ 剛好是 $\frac1A$ 的導數差一個負號，令 $u=\frac1A$。</p>
+<p>令 $u=\dfrac1A$，則 $du=-\dfrac{1}{A^2}\,dA$。上下限：$A=\frac2\pi\Rightarrow u=\frac\pi2$；$A=\frac4\pi\Rightarrow u=\frac\pi4$。</p>
+$$\int_{2/\pi}^{4/\pi}\frac{1}{A^2}\sin\Bigl(\frac1A\Bigr)dA=\int_{\pi/2}^{\pi/4}(-\sin u)\,du=\int_{\pi/4}^{\pi/2}\sin u\,du=\Bigl[-\cos u\Bigr]_{\pi/4}^{\pi/2}=0+\frac{\sqrt2}2$$
+<p class="ans">$\dfrac{\sqrt2}{2}$</p>
+<p>容易錯的地方：換完上下限變成 $\frac\pi2\to\frac\pi4$（上限比下限小），負號和上下限對調要一起處理，只處理一個就會差一個負號。</p>
+</div>
+</section>
+
+<section class="q" id="q1b">
+<p class="problem"><span class="tag">1(b)</span>$\displaystyle\int_{\pi/4}^{\pi/2}\frac{\sin(2B)}{\sin B}\,dB$</p>
+<p class="topic">主題 23 微積分基本定理｜<a href="../week10/index.html#s10-3">§10.3</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：二倍角公式 $\sin2B=2\sin B\cos B$ 化簡後直接積。</p>
+<p>在 $\left[\frac\pi4,\frac\pi2\right]$ 上 $\sin B\ge\frac{\sqrt2}2\gt0$，可以約分：$\dfrac{\sin2B}{\sin B}=\dfrac{2\sin B\cos B}{\sin B}=2\cos B$。</p>
+$$\int_{\pi/4}^{\pi/2}2\cos B\,dB=\Bigl[2\sin B\Bigr]_{\pi/4}^{\pi/2}=2-\sqrt2$$
+<p class="ans">$2-\sqrt2$</p>
+</div>
+</section>
+
+<section class="q" id="q1c">
+<p class="problem"><span class="tag">1(c)</span>$\displaystyle\int_1^2\frac{(C-1)^3}{C^2}\,dC$</p>
+<p class="topic">主題 23 微積分基本定理｜<a href="../week10/index.html#s10-3">§10.3</a>　主題 22 不定積分｜<a href="../week10/index.html#s10-2">§10.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：分子展開後逐項除以 $C^2$，變成冪函數和 $\frac1C$。</p>
+$$\frac{(C-1)^3}{C^2}=\frac{C^3-3C^2+3C-1}{C^2}=C-3+\frac3C-\frac1{C^2}$$
+<p>在 $[1,2]$ 上 $C\gt0$，$\int\frac3C\,dC=3\ln C$：</p>
+$$\int_1^2\Bigl(C-3+\frac3C-\frac1{C^2}\Bigr)dC=\Bigl[\frac{C^2}2-3C+3\ln C+\frac1C\Bigr]_1^2=\Bigl(2-6+3\ln2+\frac12\Bigr)-\Bigl(\frac12-3+0+1\Bigr)$$
+<p>$=-\frac72+3\ln2+\frac32=3\ln2-2$。</p>
+<p class="ans">$3\ln2-2$</p>
+</div>
+</section>
+
+<section class="q" id="q1d">
+<p class="problem"><span class="tag">1(d)</span>$\displaystyle\int_{-1}^{2}(D-2|D|)\,dD$</p>
+<p class="topic">主題 19 定積分｜<a href="../week09/index.html#s9-4-2">§9.4.2 區間可加性</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：絕對值在 $D=0$ 變號，用區間可加性在 $0$ 切開。</p>
+<p>$D\le0$ 時 $|D|=-D$，被積函數是 $D+2D=3D$；$D\ge0$ 時 $|D|=D$，被積函數是 $D-2D=-D$。</p>
+$$\int_{-1}^{2}(D-2|D|)\,dD=\int_{-1}^{0}3D\,dD+\int_{0}^{2}(-D)\,dD=\Bigl[\frac{3D^2}2\Bigr]_{-1}^{0}+\Bigl[-\frac{D^2}2\Bigr]_0^2=-\frac32-2$$
+<p class="ans">$-\dfrac72$</p>
+<p>用面積檢查：兩段都在 $x$ 軸下方，三角形面積分別是 $\frac12\cdot1\cdot3$ 和 $\frac12\cdot2\cdot2$，加起來 $\frac72$，取負號。</p>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q2">第 2 題　積分定義的函數</h2>
+<p>$g(x)=\displaystyle\int_x^{x+1}e^{-t^2}\,dt$，$x\in\mathbb R$。</p>
+
+<section class="q" id="q2a">
+<p class="problem"><span class="tag">2(a)</span>求 $g'(x)$。</p>
+<p class="topic">主題 23 微積分基本定理｜<a href="../week10/index.html#s10-4">§10.4 FTC II</a>　主題 9 連鎖律｜<a href="../week04/index.html#s4-8">§4.8</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：上下限都是 $x$ 的函數，先在固定點切開，寫成兩個「上限是變數」的積分，再用 FTC II 和連鎖律。</p>
+<p>令 $F(u)=\displaystyle\int_0^u e^{-t^2}\,dt$。$e^{-t^2}$ 在 $\mathbb R$ 上連續，由 FTC II，$F$ 在 $\mathbb R$ 上可微且 $F'(u)=e^{-u^2}$。由區間可加性</p>
+$$g(x)=\int_0^{x+1}e^{-t^2}\,dt-\int_0^{x}e^{-t^2}\,dt=F(x+1)-F(x)$$
+<p>由連鎖律，$\frac{d}{dx}F(x+1)=F'(x+1)\cdot1$，所以</p>
+<p class="ans">$g'(x)=e^{-(x+1)^2}-e^{-x^2}$</p>
+</div>
+</section>
+
+<section class="q" id="q2b">
+<p class="problem"><span class="tag">2(b)</span>求 $g$ 的遞增、遞減區間，並找出 $x_0$ 使 $g$ 在 $x=x_0$ 有絕對極大。</p>
+<p class="topic">主題 13 均值定理與增減｜<a href="../week06/index.html#s6-3">§6.3</a>　主題 14 極值｜<a href="../week07/index.html#s7-1">§7.1</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：$g'$ 的正負。$e^{s}$ 嚴格遞增，所以比較兩個指數的大小就是比較指數部分。</p>
+<p>$e^s$ 是嚴格遞增函數，因此</p>
+$$g'(x)\gt0\iff e^{-(x+1)^2}\gt e^{-x^2}\iff-(x+1)^2\gt-x^2\iff x^2+2x+1\lt x^2\iff x\lt-\tfrac12$$
+<p>同理 $g'(x)\lt0\iff x\gt-\frac12$，$g'\left(-\frac12\right)=0$。</p>
+<p><strong>關鍵一步</strong>（遞增遞減與絕對極大要由均值定理推出，只說「導數變號」不夠）：$g$ 在 $\mathbb R$ 上可微，所以在任何閉區間上連續、在內部可微。</p>
+<ul>
+<li>若 $x_1\lt x_2\le-\frac12$，均值定理給出 $c\in(x_1,x_2)$ 使 $g(x_2)-g(x_1)=g'(c)(x_2-x_1)$。$c\lt-\frac12$，$g'(c)\gt0$，所以 $g(x_2)\gt g(x_1)$：$g$ 在 $\left(-\infty,-\frac12\right]$ 嚴格遞增。</li>
+<li>若 $-\frac12\le x_1\lt x_2$，同樣得 $c\gt-\frac12$，$g'(c)\lt0$，$g(x_2)\lt g(x_1)$：$g$ 在 $\left[-\frac12,\infty\right)$ 嚴格遞減。</li>
+</ul>
+<p>因此 $x\lt-\frac12$ 時 $g(x)\lt g\left(-\frac12\right)$，$x\gt-\frac12$ 時也是 $g(x)\lt g\left(-\frac12\right)$。$g\left(-\frac12\right)$ 比其他所有函數值都大，是絕對極大。</p>
+<p class="ans">遞增區間 $\left(-\infty,-\dfrac12\right]$，遞減區間 $\left[-\dfrac12,\infty\right)$；$x_0=-\dfrac12$</p>
+<div class="remark"><p>直覺：$e^{-t^2}$ 是對稱於 $t=0$ 的鐘形曲線，$g(x)$ 是寬度 $1$ 的窗口 $[x,x+1]$ 底下的面積。窗口正好置中在峰頂時面積最大，也就是 $[-\frac12,\frac12]$。</p></div>
+</div>
+</section>
+
+<section class="q" id="q2c">
+<p class="problem"><span class="tag">2(c)</span>證明對所有實數 $x$，$g(x)\le1$。</p>
+<p class="topic">主題 19 定積分｜<a href="../week09/index.html#s9-4-2">§9.4.2 比較性質</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：被積函數 $\le1$，積分區間長度是 $1$，用積分的比較性質。</p>
+<p>對所有 $t\in\mathbb R$，$-t^2\le0$，又 $e^s$ 遞增，所以 $0\lt e^{-t^2}\le e^0=1$。</p>
+<p>固定 $x$，$x\lt x+1$，兩個函數 $e^{-t^2}$ 與 $1$ 在 $[x,x+1]$ 上連續且 $e^{-t^2}\le1$，由積分的比較性質</p>
+$$g(x)=\int_x^{x+1}e^{-t^2}\,dt\le\int_x^{x+1}1\,dt=(x+1)-x=1$$
+<p class="ans">$g(x)\le1$ 對所有 $x\in\mathbb R$ 成立　■</p>
+<p>另一種寫法：用 (b)，$g(x)\le g\left(-\frac12\right)=\int_{-1/2}^{1/2}e^{-t^2}dt\le\int_{-1/2}^{1/2}1\,dt=1$。兩種都要用到比較性質。</p>
+</div>
+</section>
+
+<section class="q" id="q2d">
+<p class="problem"><span class="tag">2(d)</span>求 $\displaystyle\lim_{x\to\infty}g(x)$。（提示：$x\le t\le x+1$ 時 $e^{-(x+1)^2}\le e^{-t^2}\le e^{-x^2}$。）</p>
+<p class="topic">主題 4 夾擠｜<a href="../week02/index.html#s2-4">§2.4</a>　主題 19｜<a href="../week09/index.html#s9-4-2">§9.4.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：先證明提示（要 $x\ge0$），積分後把 $g(x)$ 夾在兩個會趨近 $0$ 的式子之間。</p>
+<p><strong>證明提示</strong>：設 $x\ge0$、$t\in[x,x+1]$。$0\le x\le t\le x+1$，平方保持大小（三個數都非負），得 $x^2\le t^2\le(x+1)^2$，乘 $-1$ 再取 $e$ 的次方（$e^s$ 遞增）：</p>
+$$e^{-(x+1)^2}\le e^{-t^2}\le e^{-x^2}$$
+<p><strong>積分</strong>：左右兩邊對 $t$ 是常數，在長度 $1$ 的區間 $[x,x+1]$ 上積分，由比較性質</p>
+$$e^{-(x+1)^2}\le g(x)\le e^{-x^2},\qquad x\ge0$$
+<p><strong>取極限</strong>：$x\to\infty$ 時 $x^2\to\infty$、$(x+1)^2\to\infty$，而 $\displaystyle\lim_{s\to\infty}e^{-s}=0$，所以兩邊都 $\to0$。由夾擠定理：</p>
+<p class="ans">$\displaystyle\lim_{x\to\infty}g(x)=0$</p>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q3">第 3 題　變數變換</h2>
+
+<section class="q" id="q3a">
+<p class="problem"><span class="tag">3(a)</span>$\displaystyle\int_0^1x(x+2)^{99}\,dx$</p>
+<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-2">§11.2</a>　<a href="../week11/index.html#s11-2-1">§11.2.1 怎麼選 u</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：展開 $(x+2)^{99}$ 不可能，令 $u=x+2$，把麻煩的冪次變成單純的 $u^{99}$，外面的 $x$ 改寫成 $u-2$。</p>
+<p>令 $u=x+2$，$du=dx$，$x=u-2$。上下限：$x=0\Rightarrow u=2$，$x=1\Rightarrow u=3$。</p>
+$$\int_0^1x(x+2)^{99}dx=\int_2^3(u-2)u^{99}du=\int_2^3\bigl(u^{100}-2u^{99}\bigr)du=\Bigl[\frac{u^{101}}{101}-\frac{u^{100}}{50}\Bigr]_2^3$$
+<p>分別整理兩端（通分母 $5050=101\cdot50$）：</p>
+$$\frac{3^{101}}{101}-\frac{3^{100}}{50}=3^{100}\cdot\frac{150-101}{5050}=\frac{49\cdot3^{100}}{5050},\qquad\frac{2^{101}}{101}-\frac{2^{100}}{50}=2^{100}\cdot\frac{100-101}{5050}=-\frac{2^{100}}{5050}$$
+<p class="ans">$\dfrac{49\cdot3^{100}+2^{100}}{5050}$</p>
+</div>
+</section>
+
+<section class="q" id="q3b">
+<p class="problem"><span class="tag">3(b)</span>$\displaystyle\int_1^4\frac{dx}{\sqrt x\,(1+x)}$</p>
+<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-2">§11.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：$\frac{dx}{\sqrt x}$ 是 $2\,d(\sqrt x)$，令 $u=\sqrt x$，分母的 $1+x$ 變成 $1+u^2$，出現 $\tan^{-1}$。</p>
+<p>令 $u=\sqrt x$（$x\gt0$），$du=\dfrac{1}{2\sqrt x}dx$，即 $\dfrac{dx}{\sqrt x}=2\,du$，且 $x=u^2$。上下限：$x=1\Rightarrow u=1$，$x=4\Rightarrow u=2$。</p>
+$$\int_1^4\frac{dx}{\sqrt x(1+x)}=\int_1^2\frac{2\,du}{1+u^2}=\Bigl[2\tan^{-1}u\Bigr]_1^2=2\tan^{-1}2-2\cdot\frac\pi4$$
+<p class="ans">$2\tan^{-1}2-\dfrac\pi2$（約 $0.6435$）</p>
+</div>
+</section>
+
+<section class="q" id="q3c">
+<p class="problem"><span class="tag">3(c)</span>$\displaystyle\int_0^1\frac{1}{e^x+e^{-x}}\,dx$（提示：令 $e^x=u$。）</p>
+<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-2">§11.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：分子分母同乘 $e^x$ 消掉負指數，分子正好是 $du$。</p>
+$$\frac{1}{e^x+e^{-x}}=\frac{e^x}{e^{2x}+1}$$
+<p>令 $u=e^x$，$du=e^x\,dx$。上下限：$x=0\Rightarrow u=1$，$x=1\Rightarrow u=e$。</p>
+$$\int_0^1\frac{e^x}{(e^x)^2+1}dx=\int_1^e\frac{du}{u^2+1}=\Bigl[\tan^{-1}u\Bigr]_1^e=\tan^{-1}e-\frac\pi4$$
+<p class="ans">$\tan^{-1}e-\dfrac\pi4$（約 $0.4329$）</p>
+</div>
+</section>
+
+<section class="q" id="q3d">
+<p class="problem"><span class="tag">3(d)</span>$\displaystyle\int_{-2}^{2}(x+3)\sqrt{4-x^2}\,dx$</p>
+<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-2">§11.2</a>　主題 19 奇函數與面積｜<a href="../week09/index.html#s9-4-2">§9.4.2 定理 9.4.1</a>、<a href="../week09/index.html#s9-4-1">§9.4.1</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：拆成兩項。$x\sqrt{4-x^2}$ 用 $u=4-x^2$ 代換（或看成奇函數）；$\sqrt{4-x^2}$ 是半圓，用面積。</p>
+$$\int_{-2}^{2}(x+3)\sqrt{4-x^2}\,dx=\underbrace{\int_{-2}^{2}x\sqrt{4-x^2}\,dx}_{I_1}+3\underbrace{\int_{-2}^{2}\sqrt{4-x^2}\,dx}_{I_2}$$
+<p><strong>$I_1$</strong>：令 $u=4-x^2$，$du=-2x\,dx$。上下限：$x=-2\Rightarrow u=0$，$x=2\Rightarrow u=0$。上下限相同，</p>
+$$I_1=\int_0^0\Bigl(-\frac12\Bigr)\sqrt u\,du=0$$
+<p>（也可以說：$f(x)=x\sqrt{4-x^2}$ 滿足 $f(-x)=-f(x)$，是 $[-2,2]$ 上的連續奇函數，由定理 9.4.1 積分為 $0$。）</p>
+<p><strong>$I_2$</strong>：$y=\sqrt{4-x^2}$ 等價於 $x^2+y^2=4$、$y\ge0$，是半徑 $2$ 的上半圓。$I_2$ 是它與 $x$ 軸圍成的面積（函數非負，定積分就是面積）：</p>
+$$I_2=\frac12\pi\cdot2^2=2\pi$$
+<p class="ans">$0+3\cdot2\pi=6\pi$</p>
+<div class="remark"><p>不想用幾何的話，$I_2$ 可以用三角代換 $x=2\sin\theta$（<a href="../week13/index.html#s13-4-1">§13.4.1</a>）：$I_2=\int_{-\pi/2}^{\pi/2}4\cos^2\theta\,d\theta=\bigl[2\theta+\sin2\theta\bigr]_{-\pi/2}^{\pi/2}=2\pi$，結果相同。</p></div>
+</div>
+</section>
+
+<section class="q" id="q3e">
+<p class="problem"><span class="tag">3(e)</span>$\displaystyle\int_0^{\pi/2}\sin^3x\,dx$（提示：$\sin^3x=(1-\cos^2x)\sin x$。）</p>
+<p class="topic">主題 28 三角函數的積分｜<a href="../week12/index.html#s12-2-1">§12.2.1 $\sin^m x\cos^n x$</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：$\sin$ 的次方是奇數，留一個 $\sin x$ 當 $du$，其餘換成 $\cos$。</p>
+<p>令 $u=\cos x$，$du=-\sin x\,dx$。上下限：$x=0\Rightarrow u=1$，$x=\frac\pi2\Rightarrow u=0$。</p>
+$$\int_0^{\pi/2}(1-\cos^2x)\sin x\,dx=\int_1^0(1-u^2)(-du)=\int_0^1(1-u^2)\,du=\Bigl[u-\frac{u^3}3\Bigr]_0^1=\frac23$$
+<p class="ans">$\dfrac23$</p>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q4">第 4 題　曲線間面積</h2>
+<p>$C_1:\ y=\dfrac1{10}x(x-7)$，$C_2:\ x=\dfrac14y^2+\dfrac74$，$L:\ x=4$；$P=(2,-1)$ 在 $C_1$、$C_2$ 上，$Q=(4,3)$ 在 $C_2$、$L$ 上。</p>
+
+<figure>
+<img src="fig-hw2-q4.svg" alt="開口向上的拋物線 C1 通過原點和 P(2,-1)；開口向右的拋物線 C2 通過 P 和 Q(4,3)；鉛直線 L 是 x=4。藍色區域 (a) 在線段 PQ 下方、C1 上方、L 左方；橘色區域 (b) 在 C2 右方、線段 PQ 左方">
+<figcaption>藍色是 (a) 的區域，上界線段 $PQ$、下界 $C_1$、右界 $L$；橘色是 (b) 的區域，左界 $C_2$、右界線段 $PQ$</figcaption>
+</figure>
+
+<section class="q" id="q4a">
+<p class="problem"><span class="tag">4(a)</span>求 $C_1$、$L$ 和線段 $PQ$ 所圍區域的面積。</p>
+<p class="topic">主題 27 曲線間面積｜<a href="../week12/index.html#s12-1">§12.1</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：區域的上下界都是 $x$ 的函數，對 $x$ 積分「上減下」。要先確認哪條在上面、交點在哪。</p>
+<p><strong>線段 $PQ$</strong>：斜率 $\dfrac{3-(-1)}{4-2}=2$，直線 $y=2x-5$，線段對應 $2\le x\le4$。</p>
+<p><strong>上下關係</strong>：</p>
+$$(2x-5)-\frac{x^2-7x}{10}=\frac{-x^2+27x-50}{10}=-\frac{(x-2)(x-25)}{10}$$
+<p>$2\le x\le4$ 時 $x-2\ge0$、$x-25\lt0$，所以上式 $\ge0$：線段在 $C_1$ 上方，兩者只在 $x=2$（點 $P$）相交。$L$ 在 $x=4$ 從 $C_1$ 上的 $(4,-\frac65)$ 連到 $Q$，封住右邊。</p>
+$$\text{面積}=\int_2^4\frac{-x^2+27x-50}{10}\,dx=\frac1{10}\Bigl[-\frac{x^3}3+\frac{27x^2}2-50x\Bigr]_2^4=\frac1{10}\Bigl[\Bigl(-\frac{64}3+16\Bigr)-\Bigl(-\frac83-46\Bigr)\Bigr]$$
+<p>$=\dfrac1{10}\left(-\dfrac{56}3+62\right)=\dfrac1{10}\cdot\dfrac{130}3$。</p>
+<p class="ans">$\dfrac{13}{3}$</p>
+</div>
+</section>
+
+<section class="q" id="q4b">
+<p class="problem"><span class="tag">4(b)</span>求 $C_2$ 和線段 $PQ$ 所圍區域的面積。</p>
+<p class="topic">主題 27 曲線間面積｜<a href="../week12/index.html#s12-1">§12.1 對 y 積分</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：$C_2$ 是 $x$ 寫成 $y$ 的函數，改成對 $y$ 積分「右減左」，一個積分就做完。</p>
+<p>直線 $PQ$ 寫成 $x=\dfrac{y+5}2$。和 $C_2$ 聯立：$\dfrac{y+5}2=\dfrac{y^2+7}4\iff y^2-2y-3=0\iff y=-1$ 或 $y=3$，正好是 $P$、$Q$。</p>
+$$\frac{y+5}2-\frac{y^2+7}4=\frac{-y^2+2y+3}4=-\frac{(y-3)(y+1)}4\ge0,\qquad-1\le y\le3$$
+<p>所以線段在右、$C_2$ 在左。</p>
+$$\text{面積}=\int_{-1}^3\frac{-y^2+2y+3}4\,dy=\frac14\Bigl[-\frac{y^3}3+y^2+3y\Bigr]_{-1}^3=\frac14\Bigl[9-\Bigl(-\frac53\Bigr)\Bigr]=\frac14\cdot\frac{32}3$$
+<p class="ans">$\dfrac83$</p>
+<div class="tip"><p><span class="tag">套路</span>拋物線和一條弦圍成的弓形：若兩者的差是 $a(y-\alpha)(y-\beta)$，面積是 $\dfrac{|a|(\beta-\alpha)^3}{6}$。這裡 $\frac14\cdot\frac{4^3}6=\frac83$，可以拿來對答案，作業上仍要寫積分過程。</p></div>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q5">第 5 題　分部積分</h2>
+<p>公式：$\displaystyle\int_a^bu\,dv=\Bigl[uv\Bigr]_a^b-\int_a^bv\,du$。</p>
+
+<section class="q" id="q5a">
+<p class="problem"><span class="tag">5(a)</span>$\displaystyle\int_1^2x^3\ln x\,dx$</p>
+<p class="topic">主題 31 分部積分｜<a href="../week13/index.html#s13-1">§13.1</a>　<a href="../week13/index.html#s13-2">§13.2 L-I-A-T-E</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：L-I-A-T-E，對數排第一，$u=\ln x$。</p>
+<p>$u=\ln x$，$dv=x^3dx$；$du=\dfrac1x\,dx$，$v=\dfrac{x^4}4$。</p>
+$$\int_1^2x^3\ln x\,dx=\Bigl[\frac{x^4}4\ln x\Bigr]_1^2-\int_1^2\frac{x^4}4\cdot\frac1x\,dx=4\ln2-0-\Bigl[\frac{x^4}{16}\Bigr]_1^2=4\ln2-\Bigl(1-\frac1{16}\Bigr)$$
+<p class="ans">$4\ln2-\dfrac{15}{16}$</p>
+</div>
+</section>
+
+<section class="q" id="q5b">
+<p class="problem"><span class="tag">5(b)</span>$\displaystyle\int_0^1x\tan^{-1}x\,dx$</p>
+<p class="topic">主題 31 分部積分｜<a href="../week13/index.html#s13-2">§13.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：反三角排第二，$u=\tan^{-1}x$；剩下的有理式用「加一減一」拆開。</p>
+<p>$u=\tan^{-1}x$，$dv=x\,dx$；$du=\dfrac{dx}{1+x^2}$，$v=\dfrac{x^2}2$。</p>
+$$\int_0^1x\tan^{-1}x\,dx=\Bigl[\frac{x^2}2\tan^{-1}x\Bigr]_0^1-\frac12\int_0^1\frac{x^2}{1+x^2}\,dx=\frac12\cdot\frac\pi4-\frac12\int_0^1\Bigl(1-\frac1{1+x^2}\Bigr)dx$$
+$$=\frac\pi8-\frac12\Bigl[x-\tan^{-1}x\Bigr]_0^1=\frac\pi8-\frac12\Bigl(1-\frac\pi4\Bigr)$$
+<p class="ans">$\dfrac\pi4-\dfrac12$</p>
+<div class="tip"><p><span class="tag">套路</span>取 $v=\dfrac{x^2+1}2$（$v$ 可以差一個常數），$v\,du=\dfrac12dx$，第二個積分直接變成 $\frac12$：$\bigl[\frac{x^2+1}2\tan^{-1}x\bigr]_0^1-\frac12=\frac\pi4-\frac12$。</p></div>
+</div>
+</section>
+
+<section class="q" id="q5c">
+<p class="problem"><span class="tag">5(c)</span>$\displaystyle\int_0^1x^2e^{3x}\,dx$</p>
+<p class="topic">主題 31 分部積分｜<a href="../week13/index.html#s13-2-1">§13.2.1 多項式 × 指數</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：多項式當 $u$，每做一次分部積分次數降一，$x^2$ 要做兩次。</p>
+<p>第一次：$u=x^2$，$dv=e^{3x}dx$；$du=2x\,dx$，$v=\frac13e^{3x}$。</p>
+$$\int_0^1x^2e^{3x}dx=\Bigl[\frac{x^2e^{3x}}3\Bigr]_0^1-\frac23\int_0^1xe^{3x}dx=\frac{e^3}3-\frac23\int_0^1xe^{3x}dx$$
+<p>第二次：$u=x$，$dv=e^{3x}dx$；$du=dx$，$v=\frac13e^{3x}$。</p>
+$$\int_0^1xe^{3x}dx=\Bigl[\frac{xe^{3x}}3\Bigr]_0^1-\frac13\int_0^1e^{3x}dx=\frac{e^3}3-\frac19\bigl(e^3-1\bigr)=\frac{2e^3+1}9$$
+<p>代回：$\dfrac{e^3}3-\dfrac23\cdot\dfrac{2e^3+1}9=\dfrac{9e^3-4e^3-2}{27}$。</p>
+<p class="ans">$\dfrac{5e^3-2}{27}$</p>
+<div class="tip"><p><span class="tag">套路</span>表格法：$u$ 欄 $x^2,\,2x,\,2,\,0$；$dv$ 欄積分 $\frac13e^{3x},\,\frac19e^{3x},\,\frac1{27}e^{3x}$；正負交錯相乘：反導函數 $e^{3x}\left(\frac{x^2}3-\frac{2x}9+\frac2{27}\right)$。</p></div>
+</div>
+</section>
+
+<section class="q" id="q5d">
+<p class="problem"><span class="tag">5(d)</span>$\displaystyle\int_1^{e^\pi}\sin(\ln x)\,dx$（提示：令 $u=\ln x$。）</p>
+<p class="topic">主題 31 分部積分｜<a href="../week13/index.html#s13-2-3">§13.2.3 三角 × 指數，積兩次繞回來</a>　主題 25｜<a href="../week11/index.html#s11-2">§11.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：先代換成 $e^u\sin u$，再分部積分兩次，原積分會繞回來，移項解出。</p>
+<p>令 $u=\ln x$，$x=e^u$，$dx=e^u\,du$。上下限：$x=1\Rightarrow u=0$，$x=e^\pi\Rightarrow u=\pi$。</p>
+$$I=\int_1^{e^\pi}\sin(\ln x)\,dx=\int_0^\pi e^u\sin u\,du$$
+<p>第一次：$p=\sin u$，$dq=e^u du$；$dp=\cos u\,du$，$q=e^u$。</p>
+$$I=\Bigl[e^u\sin u\Bigr]_0^\pi-\int_0^\pi e^u\cos u\,du=0-\int_0^\pi e^u\cos u\,du$$
+<p>第二次：$p=\cos u$，$dq=e^u du$；$dp=-\sin u\,du$，$q=e^u$。</p>
+$$\int_0^\pi e^u\cos u\,du=\Bigl[e^u\cos u\Bigr]_0^\pi+\int_0^\pi e^u\sin u\,du=(-e^\pi-1)+I$$
+<p>代回得 $I=e^\pi+1-I$，所以 $2I=e^\pi+1$。</p>
+<p class="ans">$\dfrac{e^\pi+1}2$</p>
+<p>兩次分部積分要選同一類當 $p$（這裡都選三角函數），否則第二次會把第一次抵消，回到 $I=I$。</p>
+</div>
+</section>
+
+<section class="q" id="q5e">
+<p class="problem"><span class="tag">5(e)</span>$\displaystyle\int_0^1x^3e^{x^2}\,dx$（提示：先用代換求 $\int xe^{x^2}dx$，再寫 $x^3e^{x^2}=x^2\cdot xe^{x^2}$。）</p>
+<p class="topic">主題 31 分部積分｜<a href="../week13/index.html#s13-2-4">§13.2.4 雜例</a>　主題 25｜<a href="../week11/index.html#s11-1">§11.1</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：$e^{x^2}$ 本身積不出來，但 $xe^{x^2}$ 可以，所以把一個 $x$ 分給 $dv$。</p>
+<p><strong>先求 $\int xe^{x^2}dx$</strong>：令 $w=x^2$，$dw=2x\,dx$，$\displaystyle\int xe^{x^2}dx=\frac12\int e^w\,dw=\frac12e^{x^2}+C$。</p>
+<p><strong>分部積分</strong>：$u=x^2$，$dv=xe^{x^2}dx$；$du=2x\,dx$，$v=\frac12e^{x^2}$。</p>
+$$\int_0^1x^3e^{x^2}dx=\Bigl[\frac{x^2e^{x^2}}2\Bigr]_0^1-\int_0^1xe^{x^2}dx=\frac e2-\Bigl[\frac{e^{x^2}}2\Bigr]_0^1=\frac e2-\frac{e-1}2$$
+<p class="ans">$\dfrac12$</p>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q6">第 6 題　三角代換</h2>
+<p>每題都要寫三件事：代換式和 $\theta$ 的範圍、根號化簡時為什麼取正、上下限換成多少。</p>
+
+<section class="q" id="q6a">
+<p class="problem"><span class="tag">6(a)</span>$\displaystyle\int_0^{2\sqrt3}\frac{x^3}{\sqrt{16-x^2}}\,dx$</p>
+<p class="topic">主題 32 三角代換｜<a href="../week13/index.html#s13-4-1">§13.4.1 $\sqrt{a^2-x^2}$ 型</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：$\sqrt{16-x^2}$，令 $x=4\sin\theta$。</p>
+<p>令 $x=4\sin\theta$，$\theta\in\left[-\frac\pi2,\frac\pi2\right]$，$dx=4\cos\theta\,d\theta$。此範圍 $\cos\theta\ge0$，所以 $\sqrt{16-x^2}=\sqrt{16\cos^2\theta}=4\cos\theta$。上下限：$x=0\Rightarrow\theta=0$；$x=2\sqrt3\Rightarrow\sin\theta=\frac{\sqrt3}2\Rightarrow\theta=\frac\pi3$。在 $[0,\frac\pi3]$ 上 $\cos\theta\ge\frac12\gt0$，分母不為 $0$。</p>
+$$\int_0^{2\sqrt3}\frac{x^3}{\sqrt{16-x^2}}dx=\int_0^{\pi/3}\frac{64\sin^3\theta}{4\cos\theta}\cdot4\cos\theta\,d\theta=64\int_0^{\pi/3}(1-\cos^2\theta)\sin\theta\,d\theta$$
+<p>令 $w=\cos\theta$，$dw=-\sin\theta\,d\theta$；$\theta=0\Rightarrow w=1$，$\theta=\frac\pi3\Rightarrow w=\frac12$：</p>
+$$64\int_{1/2}^{1}(1-w^2)\,dw=64\Bigl[w-\frac{w^3}3\Bigr]_{1/2}^1=64\Bigl(\frac23-\frac{11}{24}\Bigr)=64\cdot\frac5{24}$$
+<p class="ans">$\dfrac{40}3$</p>
+<div class="tip"><p><span class="tag">套路</span>也可以不用三角代換：令 $u=16-x^2$，$x^2=16-u$，$x\,dx=-\frac12du$，得 $\frac12\int_4^{16}\frac{16-u}{\sqrt u}du=\frac12\bigl[32\sqrt u-\frac23u^{3/2}\bigr]_4^{16}=\frac{40}3$，可以用來對答案。</p></div>
+</div>
+</section>
+
+<section class="q" id="q6b">
+<p class="problem"><span class="tag">6(b)</span>$\displaystyle\int_{\sqrt2}^{2}\frac{1}{x^3\sqrt{x^2-1}}\,dx$</p>
+<p class="topic">主題 32 三角代換｜<a href="../week13/index.html#s13-4-3">§13.4.3 $\sqrt{x^2-a^2}$ 型</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：$\sqrt{x^2-1}$，令 $x=\sec\theta$，用 $\sec^2\theta-1=\tan^2\theta$。</p>
+<p>令 $x=\sec\theta$，$\theta\in\left[0,\frac\pi2\right)$，$dx=\sec\theta\tan\theta\,d\theta$。此範圍 $\tan\theta\ge0$，所以 $\sqrt{x^2-1}=\sqrt{\tan^2\theta}=\tan\theta$。上下限：$x=\sqrt2\Rightarrow\cos\theta=\frac1{\sqrt2}\Rightarrow\theta=\frac\pi4$；$x=2\Rightarrow\cos\theta=\frac12\Rightarrow\theta=\frac\pi3$。</p>
+$$\int_{\sqrt2}^{2}\frac{dx}{x^3\sqrt{x^2-1}}=\int_{\pi/4}^{\pi/3}\frac{\sec\theta\tan\theta}{\sec^3\theta\tan\theta}\,d\theta=\int_{\pi/4}^{\pi/3}\cos^2\theta\,d\theta=\int_{\pi/4}^{\pi/3}\frac{1+\cos2\theta}2\,d\theta$$
+$$=\Bigl[\frac\theta2+\frac{\sin2\theta}4\Bigr]_{\pi/4}^{\pi/3}=\Bigl(\frac\pi6+\frac{\sqrt3}8\Bigr)-\Bigl(\frac\pi8+\frac14\Bigr)$$
+<p class="ans">$\dfrac{\pi}{24}+\dfrac{\sqrt3}8-\dfrac14=\dfrac{\pi+3\sqrt3-6}{24}$（約 $0.0974$）</p>
+</div>
+</section>
+
+<section class="q" id="q6c">
+<p class="problem"><span class="tag">6(c)</span>$\displaystyle\int_0^1\frac{x^2+1}{(x^2-2x+2)^2}\,dx$</p>
+<p class="topic">主題 32 三角代換｜<a href="../week13/index.html#s13-4-4">§13.4.4 先配方再三角代換</a>、<a href="../week13/index.html#s13-4-2">§13.4.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：分母配方成 $(x-1)^2+1$，令 $x-1=\tan\theta$，分母變成 $\sec^4\theta$。</p>
+<p>$x^2-2x+2=(x-1)^2+1$。令 $x-1=\tan\theta$，$\theta\in\left(-\frac\pi2,\frac\pi2\right)$，$dx=\sec^2\theta\,d\theta$，$(x-1)^2+1=\sec^2\theta$。上下限：$x=0\Rightarrow\tan\theta=-1\Rightarrow\theta=-\frac\pi4$；$x=1\Rightarrow\theta=0$。</p>
+<p>分子：$x^2+1=(x-1)^2+2(x-1)+2=\tan^2\theta+2\tan\theta+2=\sec^2\theta+2\tan\theta+1$。</p>
+$$\int_0^1\frac{x^2+1}{(x^2-2x+2)^2}dx=\int_{-\pi/4}^{0}\frac{\sec^2\theta+2\tan\theta+1}{\sec^4\theta}\sec^2\theta\,d\theta=\int_{-\pi/4}^{0}\bigl(1+2\sin\theta\cos\theta+\cos^2\theta\bigr)d\theta$$
+<p>（$\frac{2\tan\theta}{\sec^2\theta}=2\tan\theta\cos^2\theta=2\sin\theta\cos\theta$。）用 $2\sin\theta\cos\theta=\sin2\theta$、$\cos^2\theta=\frac{1+\cos2\theta}2$：</p>
+$$=\int_{-\pi/4}^{0}\Bigl(\frac32+\sin2\theta+\frac{\cos2\theta}2\Bigr)d\theta=\Bigl[\frac{3\theta}2-\frac{\cos2\theta}2+\frac{\sin2\theta}4\Bigr]_{-\pi/4}^{0}$$
+$$=\Bigl(0-\frac12+0\Bigr)-\Bigl(-\frac{3\pi}8-0-\frac14\Bigr)=\frac{3\pi}8-\frac14$$
+<p class="ans">$\dfrac{3\pi}8-\dfrac14$（約 $0.9281$）</p>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q7">第 7 題　部分分式</h2>
+
+<section class="q" id="q7a">
+<p class="problem"><span class="tag">7(a)</span>$\displaystyle\int_0^2\frac{x^3-x^2-4x+12}{(x+2)^2(x^2+4)}\,dx$</p>
+<p class="topic">主題 33 部分分式｜<a href="../week14/index.html#s14-0-2">§14.0.2 二次因式</a>、<a href="../week14/index.html#s14-0-3">§14.0.3</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：分子 3 次 $\lt$ 分母 4 次，不用長除。重根 $(x+2)^2$ 要放兩項，不可約的 $x^2+4$ 分子放一次式。</p>
+$$\frac{x^3-x^2-4x+12}{(x+2)^2(x^2+4)}=\frac{A}{x+2}+\frac{B}{(x+2)^2}+\frac{Cx+D}{x^2+4}$$
+<p>通分：$x^3-x^2-4x+12=A(x+2)(x^2+4)+B(x^2+4)+(Cx+D)(x+2)^2$。</p>
+<ul>
+<li>代 $x=-2$：$-8-4+8+12=8B$，$B=1$。</li>
+<li>比較 $x^3$ 係數：$A+C=1$。</li>
+<li>比較 $x$ 係數：$4A+4C+4D=-4$，即 $A+C+D=-1$，得 $D=-2$。</li>
+<li>比較常數：$8A+4B+4D=12$，即 $8A+4-8=12$，$A=2$，$C=-1$。</li>
+<li>檢查 $x^2$ 係數：$2A+B+4C+D=4+1-4-2=-1$ ✓</li>
+</ul>
+$$\int_0^2\Bigl[\frac{2}{x+2}+\frac{1}{(x+2)^2}-\frac{x}{x^2+4}-\frac{2}{x^2+4}\Bigr]dx=\Bigl[2\ln(x+2)-\frac1{x+2}-\frac12\ln(x^2+4)-\tan^{-1}\frac x2\Bigr]_0^2$$
+<p>逐項：$2\ln\frac42=2\ln2$；$-\frac14+\frac12=\frac14$；$-\frac12\ln\frac84=-\frac12\ln2$；$-\left(\frac\pi4-0\right)$。（$[0,2]$ 上 $x+2\gt0$，絕對值可省。）</p>
+<p class="ans">$\dfrac32\ln2+\dfrac14-\dfrac\pi4$（約 $0.5043$）</p>
+</div>
+</section>
+
+<section class="q" id="q7b">
+<p class="problem"><span class="tag">7(b)</span>$\displaystyle\int_0^{\ln2}\frac{e^x}{(e^x+1)^2(e^{2x}+1)}\,dx$（提示：令 $u=e^x$。）</p>
+<p class="topic">主題 33 部分分式｜<a href="../week14/index.html#s14-0-4">§14.0.4 先代換，再部分分式</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：代換後變成有理函數，結構和 7(a) 一樣：一個重根加一個不可約二次式。</p>
+<p>令 $u=e^x$，$du=e^x\,dx$，$e^{2x}=u^2$。上下限：$x=0\Rightarrow u=1$，$x=\ln2\Rightarrow u=2$。</p>
+$$\int_0^{\ln2}\frac{e^x\,dx}{(e^x+1)^2(e^{2x}+1)}=\int_1^2\frac{du}{(u+1)^2(u^2+1)}$$
+<p>設 $\dfrac{1}{(u+1)^2(u^2+1)}=\dfrac{A}{u+1}+\dfrac{B}{(u+1)^2}+\dfrac{Cu+D}{u^2+1}$，通分：$1=A(u+1)(u^2+1)+B(u^2+1)+(Cu+D)(u+1)^2$。</p>
+<ul>
+<li>代 $u=-1$：$1=2B$，$B=\frac12$。</li>
+<li>$u^3$ 係數：$A+C=0$。</li>
+<li>$u^2$ 係數：$A+B+2C+D=0$；常數：$A+B+D=1$。兩式相減：$2C=-1$，$C=-\frac12$，$A=\frac12$，$D=1-\frac12-\frac12=0$。</li>
+<li>檢查 $u$ 係數：$A+C+2D=0$ ✓</li>
+</ul>
+$$\int_1^2\Bigl[\frac{1/2}{u+1}+\frac{1/2}{(u+1)^2}-\frac{u/2}{u^2+1}\Bigr]du=\Bigl[\frac12\ln(u+1)-\frac1{2(u+1)}-\frac14\ln(u^2+1)\Bigr]_1^2$$
+<p>逐項：$\frac12\ln\frac32$；$-\frac16+\frac14=\frac1{12}$；$-\frac14\ln\frac52$。合併：$\frac12\ln3-\frac12\ln2-\frac14\ln5+\frac14\ln2+\frac1{12}=\frac12\ln3-\frac14\ln10+\frac1{12}$。</p>
+<p class="ans">$\dfrac1{12}+\dfrac12\ln3-\dfrac14\ln10$（約 $0.0570$）</p>
+</div>
+</section>
+
+<section class="q" id="q7c">
+<p class="problem"><span class="tag">7(c)</span>$\displaystyle\int_3^4\ln(x^2-x-2)\,dx$</p>
+<p class="topic">主題 31 分部積分｜<a href="../week13/index.html#s13-2-2">§13.2.2 只有一個函數也能 IBP</a>　主題 33｜<a href="../week14/index.html#s14-0-1">§14.0.1 先長除法</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：只有一個 $\ln$，取 $dv=dx$ 分部積分；剩下的有理函數分子次數不小於分母，先除再拆。</p>
+<p>$[3,4]$ 上 $x^2-x-2=(x-2)(x+1)\gt0$，$\ln$ 有定義。$u=\ln(x^2-x-2)$，$dv=dx$；$du=\dfrac{2x-1}{x^2-x-2}dx$，$v=x$。</p>
+$$\int_3^4\ln(x^2-x-2)\,dx=\Bigl[x\ln(x^2-x-2)\Bigr]_3^4-\int_3^4\frac{2x^2-x}{x^2-x-2}\,dx=(4\ln10-3\ln4)-\int_3^4\frac{2x^2-x}{x^2-x-2}\,dx$$
+<p><strong>長除</strong>：$2x^2-x=2(x^2-x-2)+(x+4)$，所以 $\dfrac{2x^2-x}{x^2-x-2}=2+\dfrac{x+4}{(x-2)(x+1)}$。</p>
+<p><strong>拆分</strong>：$\dfrac{x+4}{(x-2)(x+1)}=\dfrac{P}{x-2}+\dfrac{R}{x+1}$，$x+4=P(x+1)+R(x-2)$。代 $x=2$：$6=3P$，$P=2$；代 $x=-1$：$3=-3R$，$R=-1$。</p>
+$$\int_3^4\Bigl[2+\frac{2}{x-2}-\frac{1}{x+1}\Bigr]dx=\Bigl[2x+2\ln(x-2)-\ln(x+1)\Bigr]_3^4=2+2\ln2-(\ln5-\ln4)=2+4\ln2-\ln5$$
+<p>合併：$4\ln10-6\ln2-(2+4\ln2-\ln5)=4\ln2+4\ln5-10\ln2+\ln5-2$。</p>
+<p class="ans">$5\ln5-6\ln2-2=\ln\dfrac{3125}{64}-2$（約 $1.8883$）</p>
+<div class="tip"><p><span class="tag">套路</span>更快的做法：$x\gt2$ 時 $\ln(x^2-x-2)=\ln(x-2)+\ln(x+1)$，分開積，各自用 $\int\ln w\,dw=w\ln w-w$。$[(x-2)\ln(x-2)-(x-2)]_3^4=2\ln2-1$，$[(x+1)\ln(x+1)-(x+1)]_3^4=5\ln5-8\ln2-1$，相加得同一個答案。</p></div>
+</div>
+</section>
+
+<section class="q" id="q7d">
+<p class="problem"><span class="tag">7(d)</span>$\displaystyle\int_0^1\frac{x^2+1}{(x^2-2x+2)^2}\,dx$（與 6(c) 相同）</p>
+<p class="topic">主題 33 部分分式｜<a href="../week14/index.html#s14-0-2">§14.0.2 二次因式</a>　主題 32｜<a href="../week13/index.html#s13-4-2">§13.4.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：分母是不可約二次式的平方，拆成 $\dfrac{Ax+B}{q}+\dfrac{Cx+D}{q^2}$，$q=x^2-2x+2$。</p>
+<p>分子對 $q$ 做除法：$x^2+1=1\cdot q+(2x-1)$，所以</p>
+$$\frac{x^2+1}{q^2}=\frac1q+\frac{2x-1}{q^2}=\frac1{(x-1)^2+1}+\frac{2x-2}{q^2}+\frac1{q^2}$$
+<p>（把 $2x-1$ 寫成 $q'=2x-2$ 加 $1$。）三項分別積：</p>
+<ol>
+<li>$\displaystyle\int_0^1\frac{dx}{(x-1)^2+1}=\Bigl[\tan^{-1}(x-1)\Bigr]_0^1=0-\Bigl(-\frac\pi4\Bigr)=\frac\pi4$。</li>
+<li>令 $w=q$，$dw=(2x-2)dx$；$x=0\Rightarrow w=2$，$x=1\Rightarrow w=1$：$\displaystyle\int_2^1\frac{dw}{w^2}=\Bigl[-\frac1w\Bigr]_2^1=-1+\frac12=-\frac12$。</li>
+<li>$\displaystyle\int_0^1\frac{dx}{\bigl((x-1)^2+1\bigr)^2}$：令 $x-1=\tan\theta$，$\theta\in\left[-\frac\pi4,0\right]$，$dx=\sec^2\theta\,d\theta$：$\displaystyle\int_{-\pi/4}^0\frac{\sec^2\theta}{\sec^4\theta}d\theta=\int_{-\pi/4}^0\cos^2\theta\,d\theta=\Bigl[\frac\theta2+\frac{\sin2\theta}4\Bigr]_{-\pi/4}^0=\frac\pi8+\frac14$。</li>
+</ol>
+<p>相加：$\dfrac\pi4-\dfrac12+\dfrac\pi8+\dfrac14$。</p>
+<p class="ans">$\dfrac{3\pi}8-\dfrac14$，和 6(c) 相同</p>
+<div class="remark"><p>第 3 項 $\int\frac{dx}{(x^2+a^2)^2}$ 這種「二次式平方分之一」，部分分式本身拆不掉，一定要再用一次三角代換或遞迴公式。所以這題最後還是會用到 6(c) 的工具，只是用在比較小的一塊上。</p></div>
+</div>
+</section>
+
+</main>
+</body>
+</html>
