@@ -14,7 +14,7 @@
 <main>
 <p class="back"><a href="../index.html">← 目錄</a></p>
 <h1>115 學年第 1 學期　Homework 2</h1>
-<p class="subtitle">AP Calculus I 第二次作業（繳交期限 2026/12/13），自行解題的詳解</p>
+<p class="subtitle">AP Calculus I 第二次作業（繳交期限原為 2026/12/13，延到 2026/12/20），自行解題的詳解</p>
 
 <div class="erratum">
 <p><span class="tag">題目本身的問題</span>這份作業沒有官方解答，以下詳解是自己算的，每題都用 sympy 和手算各核對過一次。題目有幾處要注意：</p>
@@ -23,7 +23,7 @@
 <li>第 6 題寫「using the indicated trigonometric substitution」，但題目沒有指定代換。這裡用每題最自然的代換。</li>
 <li>第 4 題「$P$ lies on both $C_1$ and ${}_2$」漏了 $C$，應為 $C_2$。</li>
 <li>第 2(d) 題的提示 $e^{-(x+1)^2}\le e^{-t^2}\le e^{-x^2}$ 只在 $x\ge0$ 時成立（$x$ 是負數時 $t^2$ 在 $[x,x+1]$ 上不一定遞增）。求 $x\to\infty$ 的極限只需要 $x\ge0$ 的部分，不影響答案，但寫的時候要註明。</li>
-<li>選做題 11(b)(d) 寫的「Problem 9 (d)(e)」應為第 10 題，第 9 題沒有小題。選做題 8–15 不計分，這頁沒有收錄。</li>
+<li>選做題 11(b)(d) 寫的「Problem 9 (d)(e)」應為第 10 題，第 9 題沒有小題；11(d) 寫的「10 (c)」應為 11(c)。選做題 8–15 不計分，這頁沒有收錄。</li>
 </ol>
 </div>
 
@@ -150,7 +150,7 @@ $$e^{-(x+1)^2}\le g(x)\le e^{-x^2},\qquad x\ge0$$
 <p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-2">§11.2</a>　<a href="../week11/index.html#s11-2-1">§11.2.1 怎麼選 u</a></p>
 <div class="solution"><span class="tag">詳解</span>
 <p><strong>考點</strong>：展開 $(x+2)^{99}$ 不可能，令 $u=x+2$，把麻煩的冪次變成單純的 $u^{99}$，外面的 $x$ 改寫成 $u-2$。</p>
-<p>令 $u=x+2$，$du=dx$，$x=u-2$。上下限：$x=0\Rightarrow u=2$，$x=1\Rightarrow u=3$。</p>
+<p>令 $u=x+2$，$du=dx$，$x=u-2$。$u=x+2$ 導數連續，$(u-2)u^{99}$ 是多項式、處處連續，代換公式適用。上下限：$x=0\Rightarrow u=2$，$x=1\Rightarrow u=3$。</p>
 $$\int_0^1x(x+2)^{99}dx=\int_2^3(u-2)u^{99}du=\int_2^3\bigl(u^{100}-2u^{99}\bigr)du=\Bigl[\frac{u^{101}}{101}-\frac{u^{100}}{50}\Bigr]_2^3$$
 <p>分別整理兩端（通分母 $5050=101\cdot50$）：</p>
 $$\frac{3^{101}}{101}-\frac{3^{100}}{50}=3^{100}\cdot\frac{150-101}{5050}=\frac{49\cdot3^{100}}{5050},\qquad\frac{2^{101}}{101}-\frac{2^{100}}{50}=2^{100}\cdot\frac{100-101}{5050}=-\frac{2^{100}}{5050}$$
@@ -175,7 +175,7 @@ $$\int_1^4\frac{dx}{\sqrt x(1+x)}=\int_1^2\frac{2\,du}{1+u^2}=\Bigl[2\tan^{-1}u\
 <div class="solution"><span class="tag">詳解</span>
 <p><strong>考點</strong>：分子分母同乘 $e^x$ 消掉負指數，分子正好是 $du$。</p>
 $$\frac{1}{e^x+e^{-x}}=\frac{e^x}{e^{2x}+1}$$
-<p>令 $u=e^x$，$du=e^x\,dx$。上下限：$x=0\Rightarrow u=1$，$x=1\Rightarrow u=e$。</p>
+<p>令 $u=e^x$，$du=e^x\,dx$。$u=e^x$ 導數連續，$\frac1{u^2+1}$ 在 $\mathbb R$ 上連續，代換公式適用。上下限：$x=0\Rightarrow u=1$，$x=1\Rightarrow u=e$。</p>
 $$\int_0^1\frac{e^x}{(e^x)^2+1}dx=\int_1^e\frac{du}{u^2+1}=\Bigl[\tan^{-1}u\Bigr]_1^e=\tan^{-1}e-\frac\pi4$$
 <p class="ans">$\tan^{-1}e-\dfrac\pi4$（約 $0.4329$）</p>
 </div>
@@ -185,15 +185,15 @@ $$\int_0^1\frac{e^x}{(e^x)^2+1}dx=\int_1^e\frac{du}{u^2+1}=\Bigl[\tan^{-1}u\Bigr
 <p class="problem"><span class="tag">3(d)</span>$\displaystyle\int_{-2}^{2}(x+3)\sqrt{4-x^2}\,dx$</p>
 <p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-2">§11.2</a>　主題 19 奇函數與面積｜<a href="../week09/index.html#s9-4-2">§9.4.2 定理 9.4.1</a>、<a href="../week09/index.html#s9-4-1">§9.4.1</a></p>
 <div class="solution"><span class="tag">詳解</span>
-<p><strong>考點</strong>：拆成兩項。$x\sqrt{4-x^2}$ 用 $u=4-x^2$ 代換（或看成奇函數）；$\sqrt{4-x^2}$ 是半圓，用面積。</p>
+<p><strong>考點</strong>：拆成兩項。$x\sqrt{4-x^2}$ 用 $u=4-x^2$ 代換；$\sqrt{4-x^2}$ 用三角代換 $x=2\sin\theta$。題目指定用代換，兩項都寫代換過程，半圓面積只拿來驗算。</p>
 $$\int_{-2}^{2}(x+3)\sqrt{4-x^2}\,dx=\underbrace{\int_{-2}^{2}x\sqrt{4-x^2}\,dx}_{I_1}+3\underbrace{\int_{-2}^{2}\sqrt{4-x^2}\,dx}_{I_2}$$
-<p><strong>$I_1$</strong>：令 $u=4-x^2$，$du=-2x\,dx$，所以 $x\sqrt{4-x^2}\,dx=-\frac12\sqrt u\,du$。上下限：$x=-2\Rightarrow u=0$，$x=2\Rightarrow u=0$。上下限相同，</p>
+<p><strong>$I_1$</strong>：令 $u=4-x^2$，$u$ 在 $[-2,2]$ 上導數連續，值域 $[0,4]$，$\sqrt u$ 在 $[0,4]$ 上連續，代換公式適用。$du=-2x\,dx$，所以 $x\sqrt{4-x^2}\,dx=-\frac12\sqrt u\,du$。上下限：$x=-2\Rightarrow u=0$，$x=2\Rightarrow u=0$。上下限相同，</p>
 $$I_1=\int_0^0\Bigl(-\frac12\Bigr)\sqrt u\,du=0$$
 <p>（也可以說：$f(x)=x\sqrt{4-x^2}$ 滿足 $f(-x)=-f(x)$，是 $[-2,2]$ 上的連續奇函數，由定理 9.4.1 積分為 $0$。）</p>
-<p><strong>$I_2$</strong>：$y=\sqrt{4-x^2}$ 等價於 $x^2+y^2=4$、$y\ge0$，是半徑 $2$ 的上半圓。$I_2$ 是它與 $x$ 軸圍成的面積（函數非負，定積分就是面積）：</p>
-$$I_2=\frac12\pi\cdot2^2=2\pi$$
+<p><strong>$I_2$</strong>：令 $x=2\sin\theta$，$\theta\in\left[-\frac\pi2,\frac\pi2\right]$（<a href="../week13/index.html#s13-4-1">§13.4.1</a>）。$x=2\sin\theta$ 在此區間上導數連續，$\sqrt{4-x^2}$ 在 $[-2,2]$ 上連續，代換公式適用。$dx=2\cos\theta\,d\theta$；此範圍 $\cos\theta\ge0$，所以 $\sqrt{4-x^2}=\sqrt{4\cos^2\theta}=2\cos\theta$。上下限：$x=-2\Rightarrow\theta=-\frac\pi2$，$x=2\Rightarrow\theta=\frac\pi2$。</p>
+$$I_2=\int_{-\pi/2}^{\pi/2}2\cos\theta\cdot2\cos\theta\,d\theta=\int_{-\pi/2}^{\pi/2}2(1+\cos2\theta)\,d\theta=\Bigl[2\theta+\sin2\theta\Bigr]_{-\pi/2}^{\pi/2}=(\pi+0)-(-\pi+0)=2\pi$$
 <p class="ans">$0+3\cdot2\pi=6\pi$</p>
-<div class="remark"><p>不想用幾何的話，$I_2$ 可以用三角代換 $x=2\sin\theta$（<a href="../week13/index.html#s13-4-1">§13.4.1</a>）：$I_2=\int_{-\pi/2}^{\pi/2}4\cos^2\theta\,d\theta=\bigl[2\theta+\sin2\theta\bigr]_{-\pi/2}^{\pi/2}=2\pi$，結果相同。</p></div>
+<div class="remark"><p>驗算：$y=\sqrt{4-x^2}$ 等價於 $x^2+y^2=4$、$y\ge0$，是半徑 $2$ 的上半圓，面積 $\frac12\pi\cdot2^2=2\pi$，和代換結果相同。作業上只寫面積可能被認為沒有照題目用代換，所以主解用三角代換。</p></div>
 </div>
 </section>
 
@@ -202,7 +202,7 @@ $$I_2=\frac12\pi\cdot2^2=2\pi$$
 <p class="topic">主題 28 三角函數的積分｜<a href="../week12/index.html#s12-2-1">§12.2.1 $\sin^m x\cos^n x$</a></p>
 <div class="solution"><span class="tag">詳解</span>
 <p><strong>考點</strong>：$\sin$ 的次方是奇數，留一個 $\sin x$ 當 $du$，其餘換成 $\cos$。</p>
-<p>令 $u=\cos x$，$du=-\sin x\,dx$。上下限：$x=0\Rightarrow u=1$，$x=\frac\pi2\Rightarrow u=0$。</p>
+<p>令 $u=\cos x$，$du=-\sin x\,dx$。$u=\cos x$ 導數連續，$1-u^2$ 是多項式、處處連續，代換公式適用。上下限：$x=0\Rightarrow u=1$，$x=\frac\pi2\Rightarrow u=0$。</p>
 $$\int_0^{\pi/2}(1-\cos^2x)\sin x\,dx=\int_1^0(1-u^2)(-du)=\int_0^1(1-u^2)\,du=\Bigl[u-\frac{u^3}3\Bigr]_0^1=\frac23$$
 <p class="ans">$\dfrac23$</p>
 </div>
@@ -296,7 +296,7 @@ $$\int_0^1xe^{3x}dx=\Bigl[\frac{xe^{3x}}3\Bigr]_0^1-\frac13\int_0^1e^{3x}dx=\fra
 <p class="topic">主題 31 分部積分｜<a href="../week13/index.html#s13-2-3">§13.2.3 三角 × 指數，積兩次繞回來</a>　主題 25｜<a href="../week11/index.html#s11-2">§11.2</a></p>
 <div class="solution"><span class="tag">詳解</span>
 <p><strong>考點</strong>：先代換成 $e^u\sin u$，再分部積分兩次，原積分會繞回來，移項解出。</p>
-<p>令 $u=\ln x$，$x=e^u$，$dx=e^u\,du$。上下限：$x=1\Rightarrow u=0$，$x=e^\pi\Rightarrow u=\pi$。</p>
+<p>令 $u=\ln x$，$x=e^u$，$dx=e^u\,du$。$x=e^u$ 在 $[0,\pi]$ 上導數連續，$\sin(\ln x)$ 在 $[1,e^\pi]$ 上連續，代換公式適用。上下限：$x=1\Rightarrow u=0$，$x=e^\pi\Rightarrow u=\pi$。</p>
 $$I=\int_1^{e^\pi}\sin(\ln x)\,dx=\int_0^\pi e^u\sin u\,du$$
 <p>第一次：$p=\sin u$，$dq=e^u du$；$dp=\cos u\,du$，$q=e^u$。</p>
 $$I=\Bigl[e^u\sin u\Bigr]_0^\pi-\int_0^\pi e^u\cos u\,du=0-\int_0^\pi e^u\cos u\,du$$
@@ -313,7 +313,7 @@ $$\int_0^\pi e^u\cos u\,du=\Bigl[e^u\cos u\Bigr]_0^\pi+\int_0^\pi e^u\sin u\,du=
 <p class="topic">主題 31 分部積分｜<a href="../week13/index.html#s13-2-4">§13.2.4 雜例</a>　主題 25｜<a href="../week11/index.html#s11-1">§11.1</a></p>
 <div class="solution"><span class="tag">詳解</span>
 <p><strong>考點</strong>：$e^{x^2}$ 本身積不出來，但 $xe^{x^2}$ 可以，所以把一個 $x$ 分給 $dv$。</p>
-<p><strong>先求 $\int xe^{x^2}dx$</strong>：令 $w=x^2$，$dw=2x\,dx$，$\displaystyle\int xe^{x^2}dx=\frac12\int e^w\,dw=\frac12e^{x^2}+C$。</p>
+<p><strong>先求 $\int xe^{x^2}dx$</strong>：令 $w=x^2$，$dw=2x\,dx$（$w=x^2$ 導數連續，$e^w$ 處處連續，代換公式適用），$\displaystyle\int xe^{x^2}dx=\frac12\int e^w\,dw=\frac12e^{x^2}+C$。</p>
 <p><strong>分部積分</strong>：$u=x^2$，$dv=xe^{x^2}dx$；$du=2x\,dx$，$v=\frac12e^{x^2}$。</p>
 $$\int_0^1x^3e^{x^2}dx=\Bigl[\frac{x^2e^{x^2}}2\Bigr]_0^1-\int_0^1xe^{x^2}dx=\frac e2-\Bigl[\frac{e^{x^2}}2\Bigr]_0^1=\frac e2-\frac{e-1}2$$
 <p class="ans">$\dfrac12$</p>
@@ -394,7 +394,7 @@ $$\int_0^2\Bigl[\frac{2}{x+2}+\frac{1}{(x+2)^2}-\frac{x}{x^2+4}-\frac{2}{x^2+4}\
 <p class="topic">主題 33 部分分式｜<a href="../week14/index.html#s14-0-4">§14.0.4 先代換，再部分分式</a></p>
 <div class="solution"><span class="tag">詳解</span>
 <p><strong>考點</strong>：代換後變成有理函數，結構和 7(a) 一樣：一個重根加一個不可約二次式。</p>
-<p>令 $u=e^x$，$du=e^x\,dx$，$e^{2x}=u^2$。上下限：$x=0\Rightarrow u=1$，$x=\ln2\Rightarrow u=2$。</p>
+<p>令 $u=e^x$，$du=e^x\,dx$，$e^{2x}=u^2$。$u=e^x$ 導數連續，$\frac1{(u+1)^2(u^2+1)}$ 在 $[1,2]$ 上連續，代換公式適用。上下限：$x=0\Rightarrow u=1$，$x=\ln2\Rightarrow u=2$。</p>
 $$\int_0^{\ln2}\frac{e^x\,dx}{(e^x+1)^2(e^{2x}+1)}=\int_1^2\frac{du}{(u+1)^2(u^2+1)}$$
 <p>設 $\dfrac{1}{(u+1)^2(u^2+1)}=\dfrac{A}{u+1}+\dfrac{B}{(u+1)^2}+\dfrac{Cu+D}{u^2+1}$，通分：$1=A(u+1)(u^2+1)+B(u^2+1)+(Cu+D)(u+1)^2$（$u^2+1$ 不可約）。右邊展開：</p>
 $$(A+C)u^3+(A+B+2C+D)u^2+(A+C+2D)u+(A+B+D)$$
