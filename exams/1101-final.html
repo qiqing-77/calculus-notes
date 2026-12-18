@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1101 期末考詳解（17–19 班）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/math.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<p class="back"><a href="../index.html">← 目錄</a></p>
+<h1>110 學年第 1 學期　微積分 2 期末考</h1>
+<p class="subtitle">模組 17–19 班，官方解答改寫成詳解</p>
+
+<div class="erratum">
+<p><span class="tag">官方解答錯誤</span>兩處，都不影響最後答案：</p>
+<ol>
+<li>第 2(c) 題：拆完部分分式後，第一行積分寫成 $-\dfrac{9x+31}{x^2+4x+5}$，少了係數 $\dfrac1{25}$，應為 $-\dfrac{9x+31}{25(x^2+4x+5)}$。下一行又寫對了。</li>
+<li>第 6(c) 題：題目求 $x\to0$ 的雙邊極限，官方只算了 $x\to0^+$。左極限也是 $0$（見下面的做法，兩側一起處理），所以答案 $1$ 沒錯，但寫法不完整。</li>
+</ol>
+</div>
+
+<p>每題下方灰字是對應的<a href="../index.html">主題複習路線</a>段號和講義小節。標<span class="lv">超出範圍</span>的是講義沒教的工具，看懂就好。</p>
+<div class="remark"><p>標（*）的題目不用準備：<a href="#q3">第 3 題</a>、<a href="#q5">第 5 題</a>、<a href="#q6">第 6 題</a>老師公告不考；<a href="#q4c">4(c)</a> 要用弧長公式，講義沒教，超出範圍。詳解保留給想看的人，首頁主題路線的練習只列沒有星號的題目。</p></div>
+
+<!-- ================================================================ -->
+<h2 id="q1">第 1 題　定積分（16%）</h2>
+
+<section class="q" id="q1a">
+<p class="problem"><span class="tag">1(a)</span>$\displaystyle\int_1^{\sqrt3}\frac{dx}{x\sqrt{4-x^2}}$（8%）</p>
+<p class="topic">主題 32 三角代換｜<a href="../week13/index.html#s13-4-1">§13.4.1 $\sqrt{a^2-x^2}$ 型</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：看到 $\sqrt{4-x^2}$ 就令 $x=2\sin t$，根號會變成 $2\cos t$。官方給分重點是寫出新的上下限，以及說明 $\cos t\gt0$（所以根號開出來不用加絕對值）。</p>
+<p>令 $x=2\sin t$，$dx=2\cos t\,dt$。上下限：$x=1\Rightarrow\sin t=\frac12\Rightarrow t=\frac\pi6$；$x=\sqrt3\Rightarrow\sin t=\frac{\sqrt3}2\Rightarrow t=\frac\pi3$。在 $\left[\frac\pi6,\frac\pi3\right]$ 上 $\cos t\gt0$，所以 $\sqrt{4-x^2}=\sqrt{4\cos^2t}=2\cos t$。</p>
+$$\int_1^{\sqrt3}\frac{dx}{x\sqrt{4-x^2}}=\int_{\pi/6}^{\pi/3}\frac{2\cos t}{2\sin t\cdot2\cos t}\,dt=\frac12\int_{\pi/6}^{\pi/3}\csc t\,dt$$
+<p>用 $\displaystyle\int\csc t\,dt=\ln|\csc t-\cot t|+C$（微分檢查：$(\csc t-\cot t)'=-\csc t\cot t+\csc^2t=\csc t(\csc t-\cot t)$，除以 $\csc t-\cot t$ 正好是 $\csc t$）。</p>
+<p>$t=\frac\pi3$：$\csc t-\cot t=\frac2{\sqrt3}-\frac1{\sqrt3}=\frac1{\sqrt3}$；$t=\frac\pi6$：$\csc t-\cot t=2-\sqrt3$。</p>
+$$\frac12\Bigl[\ln\frac1{\sqrt3}-\ln(2-\sqrt3)\Bigr]=\frac12\ln\frac{1}{\sqrt3\,(2-\sqrt3)}=\frac12\ln\frac{2+\sqrt3}{\sqrt3}$$
+<p>（最後一步分子分母同乘 $2+\sqrt3$，$(2-\sqrt3)(2+\sqrt3)=1$。）</p>
+<p class="ans">$\dfrac12\ln\dfrac{2+\sqrt3}{\sqrt3}$（約 $0.3838$）</p>
+<p>官方寫成 $-\frac12\ln|\csc t+\cot t|$ 的形式，答案 $-\frac12\ln\frac{\sqrt3}{2+\sqrt3}$，和這裡相同。</p>
+<div class="tip"><p><span class="tag">套路</span>不用三角代換也做得到：分子分母同乘 $x$，令 $u=\sqrt{4-x^2}$，$u^2=4-x^2$，$u\,du=-x\,dx$，積分變成 $\displaystyle\int_1^{\sqrt3}\frac{du}{4-u^2}$，再用部分分式 $\frac1{4-u^2}=\frac14\left(\frac1{2-u}+\frac1{2+u}\right)$。得到 $\frac14\ln\frac{(2+\sqrt3)^2}{3}$，化簡後一樣。</p></div>
+</div>
+</section>
+
+<section class="q" id="q1b">
+<p class="problem"><span class="tag">1(b)</span>$\displaystyle\int_0^1\cos^{-1}\!\sqrt x\,dx$（8%）</p>
+<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-2">§11.2</a>　主題 31 分部積分｜<a href="../week13/index.html#s13-2-2">§13.2.2</a>　主題 32 三角代換｜<a href="../week13/index.html#s13-4-1">§13.4.1</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：三招接力。先令 $t=\sqrt x$ 拿掉根號，再對反三角函數分部積分，剩下的 $\sqrt{1-t^2}$ 型用三角代換。</p>
+<p><strong>代換</strong>：令 $t=\sqrt x$，$x=t^2$，$dx=2t\,dt$；$x=0\Rightarrow t=0$，$x=1\Rightarrow t=1$。</p>
+$$\int_0^1\cos^{-1}\!\sqrt x\,dx=\int_0^1 2t\cos^{-1}t\,dt$$
+<p><strong>分部積分</strong>：$u=\cos^{-1}t$，$dv=2t\,dt$；$du=-\dfrac{dt}{\sqrt{1-t^2}}$，$v=t^2$。</p>
+$$\int_0^1 2t\cos^{-1}t\,dt=\Bigl[t^2\cos^{-1}t\Bigr]_0^1+\int_0^1\frac{t^2}{\sqrt{1-t^2}}\,dt=(1\cdot0-0)+\int_0^1\frac{t^2}{\sqrt{1-t^2}}\,dt$$
+<p><strong>三角代換</strong>：令 $t=\sin u$，$u\in\left[0,\frac\pi2\right]$，$dt=\cos u\,du$，$\sqrt{1-t^2}=\cos u$（此範圍 $\cos u\ge0$）。</p>
+$$\int_0^{\pi/2}\frac{\sin^2u}{\cos u}\cos u\,du=\int_0^{\pi/2}\frac{1-\cos2u}{2}\,du=\Bigl[\frac u2-\frac{\sin2u}4\Bigr]_0^{\pi/2}=\frac\pi4$$
+<p class="ans">$\dfrac\pi4$</p>
+<div class="tip"><p><span class="tag">套路</span>分部積分時取 $v=t^2-1$（$v$ 可以差一個常數）。這樣 $v\,du=(t^2-1)\cdot\frac{-1}{\sqrt{1-t^2}}dt=\sqrt{1-t^2}\,dt$，分母的根號消掉了：</p>
+$$\Bigl[(t^2-1)\cos^{-1}t\Bigr]_0^1-\int_0^1\sqrt{1-t^2}\,dt=\Bigl(0-(-1)\cdot\frac\pi2\Bigr)-\frac\pi4=\frac\pi4$$
+<p>$\int_0^1\sqrt{1-t^2}\,dt$ 是四分之一單位圓的面積 $\frac\pi4$。這個做法還有一個好處：官方做法中間的 $\frac{t^2}{\sqrt{1-t^2}}$ 在 $t=1$ 分母為 $0$，嚴格來說是瑕積分；取 $v=t^2-1$ 就完全避開了。</p></div>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q2">第 2 題　不定積分（14%）</h2>
+<p>三小題是同一件事的拆解：(a)(b) 是 (c) 拆完部分分式後要用到的兩種積分。</p>
+
+<section class="q" id="q2a">
+<p class="problem"><span class="tag">2(a)</span>$\displaystyle\int\frac{x+2}{x^2+4x+5}\,dx$（4%）</p>
+<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-1">§11.1</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：分子是分母導數的一半，$(x^2+4x+5)'=2x+4=2(x+2)$。</p>
+<p>令 $u=x^2+4x+5$，$du=(2x+4)\,dx$，所以 $(x+2)\,dx=\frac12du$。</p>
+$$\int\frac{x+2}{x^2+4x+5}\,dx=\frac12\int\frac{du}u=\frac12\ln|u|+C$$
+<p>$x^2+4x+5=(x+2)^2+1\gt0$，絕對值可以拿掉。</p>
+<p class="ans">$\dfrac12\ln(x^2+4x+5)+C$</p>
+</div>
+</section>
+
+<section class="q" id="q2b">
+<p class="problem"><span class="tag">2(b)</span>$\displaystyle\int\frac{1}{x^2+4x+5}\,dx$（4%）</p>
+<p class="topic">主題 22 不定積分｜<a href="../week10/index.html#s10-2">§10.2</a>　主題 25｜<a href="../week11/index.html#s11-1">§11.1</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：分母配方成「平方加一」，套 $\int\frac{du}{1+u^2}=\tan^{-1}u$。</p>
+$$\int\frac{dx}{(x+2)^2+1}\;\overset{u=x+2}{=}\;\int\frac{du}{u^2+1}=\tan^{-1}u+C$$
+<p class="ans">$\tan^{-1}(x+2)+C$</p>
+</div>
+</section>
+
+<section class="q" id="q2c">
+<p class="problem"><span class="tag">2(c)</span>$\displaystyle\int\frac{x-1}{x^2(x^2+4x+5)}\,dx$（6%）</p>
+<p class="topic">主題 33 部分分式｜<a href="../week14/index.html#s14-0-2">§14.0.2 二次因式</a>、<a href="../week14/index.html#s14-0-3">§14.0.3</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：$x^2$ 是重根，要放 $\frac Ax+\frac B{x^2}$ 兩項；$x^2+4x+5$ 判別式 $16-20\lt0$，不可約，分子放一次式。</p>
+$$\frac{x-1}{x^2(x^2+4x+5)}=\frac Ax+\frac B{x^2}+\frac{Cx+D}{x^2+4x+5}$$
+<p>通分：$x-1=Ax(x^2+4x+5)+B(x^2+4x+5)+(Cx+D)x^2$。比較係數：</p>
+<ul>
+<li>常數：$5B=-1$，$B=-\frac15$。</li>
+<li>$x$：$5A+4B=1$，$5A=1+\frac45=\frac95$，$A=\frac9{25}$。</li>
+<li>$x^3$：$A+C=0$，$C=-\frac9{25}$。</li>
+<li>$x^2$：$4A+B+D=0$，$D=-\frac{36}{25}+\frac5{25}=-\frac{31}{25}$。</li>
+</ul>
+<p>最後一項要拆成 (a)(b) 的形式。分子 $-\frac1{25}(9x+31)$，把 $9x+31$ 寫成 $9(x+2)+13$：</p>
+$$\int\Bigl[\frac9{25}\cdot\frac1x-\frac15\cdot\frac1{x^2}-\frac9{25}\cdot\frac{x+2}{x^2+4x+5}-\frac{13}{25}\cdot\frac1{x^2+4x+5}\Bigr]dx$$
+<p>前兩項直接積（$\int-\frac1{5x^2}dx=\frac1{5x}$），後兩項分別用 (a)、(b) 的結果：</p>
+<p class="ans">$\dfrac9{25}\ln|x|+\dfrac1{5x}-\dfrac9{50}\ln(x^2+4x+5)-\dfrac{13}{25}\tan^{-1}(x+2)+C$</p>
+<div class="remark"><p>官方給分：設對部分分式的形式 1 分，列出聯立方程 1 分，$A,B,C,D$ 各 0.5 分，積分過程與答案各 1 分。常見失分是漏掉 $\frac B{x^2}$ 只寫 $\frac Ax$，那樣係數會解不出來。</p></div>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q3">第 3 題　瑕積分（12%）（*）<span class="lv">不考</span></h2>
+<p>題目：計算下列瑕積分，或說明為什麼發散。</p>
+<p><span class="lv">超出範圍</span>講義只在 <a href="../week11/index.html#s11-8">§11.8</a>、<a href="../week11/index.html#s11-9">§11.9</a>（都是 (*)）提到瑕積分，沒有正式定義。定義是：上限是 $\infty$ 時 $\displaystyle\int_a^\infty f=\lim_{b\to\infty}\int_a^b f$；被積函數在端點 $a$ 爆掉時 $\displaystyle\int_a^c f=\lim_{s\to a^+}\int_s^c f$。極限存在叫收斂，不存在叫發散。</p>
+<p>兩小題的反導函數相同：令 $u=\ln x$，$du=\frac{dx}x$，</p>
+$$\int\frac{dx}{x(\ln x)^2}=\int u^{-2}\,du=-\frac1u+C=-\frac1{\ln x}+C$$
+
+<section class="q" id="q3a">
+<p class="problem"><span class="tag">3(a)</span>$\displaystyle\int_2^\infty\frac{dx}{x(\ln x)^2}$（8%）</p>
+<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-1">§11.1</a>　<span class="lv">超出範圍</span>瑕積分</p>
+<div class="solution"><span class="tag">詳解</span>
+$$\lim_{b\to\infty}\Bigl[-\frac1{\ln x}\Bigr]_2^b=\lim_{b\to\infty}\Bigl(\frac1{\ln2}-\frac1{\ln b}\Bigr)=\frac1{\ln2}$$
+<p>（$b\to\infty$ 時 $\ln b\to\infty$，$\frac1{\ln b}\to0$。）</p>
+<p class="ans">收斂，值為 $\dfrac1{\ln2}$</p>
+</div>
+</section>
+
+<section class="q" id="q3b">
+<p class="problem"><span class="tag">3(b)</span>$\displaystyle\int_1^2\frac{dx}{x(\ln x)^2}$（4%）</p>
+<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-1">§11.1</a>　<span class="lv">超出範圍</span>瑕積分</p>
+<div class="solution"><span class="tag">詳解</span>
+<p>$x=1$ 時 $\ln x=0$，被積函數在下限爆掉。</p>
+$$\lim_{s\to1^+}\Bigl[-\frac1{\ln x}\Bigr]_s^2=\lim_{s\to1^+}\Bigl(-\frac1{\ln2}+\frac1{\ln s}\Bigr)$$
+<p>$s\to1^+$ 時 $\ln s\to0^+$，$\frac1{\ln s}\to+\infty$，極限不存在。</p>
+<p class="ans">發散</p>
+<div class="remark"><p>官方評分要求說明收斂或發散時一定要寫出極限符號，沒寫扣 2 分。直接把 $1$ 代進 $-\frac1{\ln x}$ 是錯的寫法。</p></div>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q4">第 4 題　旋轉體體積與周長（24%）</h2>
+<p>$R$ 是曲線 $y=\frac13x^{3/2}$ 和 $y=x$ 在 $x=0$ 與 $x=9$ 之間圍成的區域。</p>
+
+<figure>
+<img src="fig-1101f-q4.svg" alt="直線 y=x 和曲線 y=x^(3/2)/3 在原點和 (9,9) 相交，兩者之間的藍色區域就是 R，直線在上、曲線在下">
+<figcaption>$R$ 是藍色區域：上界 $y=x$，下界 $y=\frac13x^{3/2}$，兩條線在 $(0,0)$ 和 $(9,9)$ 相交</figcaption>
+</figure>
+
+<p>先確認誰在上面：$x-\frac13x^{3/2}=x\left(1-\frac{\sqrt x}3\right)$，在 $0\le x\le9$ 時 $\sqrt x\le3$，所以 $\ge0$，直線在上。</p>
+
+<section class="q" id="q4a">
+<p class="problem"><span class="tag">4(a)</span>求 $R$ 繞 $x$ 軸旋轉的旋轉體體積。（8%）</p>
+<p class="topic">主題 29 旋轉體｜<a href="../week12/index.html#s12-3-1">§12.3.1 圓盤法（墊圈）</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：繞 $x$ 軸、區域用 $x$ 描述，用墊圈法：外圓半徑是上界 $x$，內圓半徑是下界 $\frac13x^{3/2}$。</p>
+$$V=\int_0^9\pi\Bigl[x^2-\Bigl(\frac13x^{3/2}\Bigr)^2\Bigr]dx=\pi\int_0^9\Bigl(x^2-\frac{x^3}9\Bigr)dx=\pi\Bigl[\frac{x^3}3-\frac{x^4}{36}\Bigr]_0^9=\pi\Bigl(243-\frac{729}4\Bigr)$$
+<p class="ans">$\dfrac{243\pi}4$</p>
+<p>容易錯的地方：墊圈面積是 $\pi(R^2-r^2)$，寫成 $\pi(R-r)^2$ 就錯了。官方也接受殼層法 $\displaystyle\int_0^9 2\pi y\bigl[(3y)^{2/3}-y\bigr]dy$，兩種擇一。</p>
+</div>
+</section>
+
+<section class="q" id="q4b">
+<p class="problem"><span class="tag">4(b)</span>求 $R$ 繞 $y$ 軸旋轉的旋轉體體積。（8%）</p>
+<p class="topic">主題 29 旋轉體｜<a href="../week12/index.html#s12-3-1">§12.3.1 殼層法</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：繞 $y$ 軸、區域仍用 $x$ 描述，用殼層法：半徑 $x$，高度是上減下。</p>
+$$V=\int_0^9 2\pi x\Bigl(x-\frac13x^{3/2}\Bigr)dx=2\pi\int_0^9\Bigl(x^2-\frac13x^{5/2}\Bigr)dx=2\pi\Bigl[\frac{x^3}3-\frac2{21}x^{7/2}\Bigr]_0^9$$
+<p>$9^{7/2}=3^7=2187$，$\frac2{21}\cdot2187=\frac{1458}7$；$243-\frac{1458}7=\frac{243}7$。</p>
+<p class="ans">$\dfrac{486\pi}7$</p>
+<p>官方給分：積分式列對 4 分，計算 4 分。(a)(b) 搞反（繞 $x$ 軸卻用 $x$ 當殼層半徑）扣 4 分。算出負體積沒發現扣 4 分，自己發現並改正不扣。</p>
+</div>
+</section>
+
+<section class="q" id="q4c">
+<p class="problem"><span class="tag">4(c)（*）</span>求 $R$ 的周長（曲線和直線兩段加起來）。（8%）</p>
+<p class="topic"><span class="lv">超出範圍</span>弧長公式，講義沒教</p>
+<div class="solution"><span class="tag">詳解</span>
+<p>曲線 $y=f(x)$ 在 $[a,b]$ 上的長度是 $\displaystyle\int_a^b\sqrt{1+f'(x)^2}\,dx$（把曲線切成小段，每段近似成斜邊 $\sqrt{(\Delta x)^2+(\Delta y)^2}$ 再加起來）。</p>
+<p><strong>直線段</strong>：$(0,0)$ 到 $(9,9)$，長度 $9\sqrt2$。</p>
+<p><strong>曲線段</strong>：$f'(x)=\frac12x^{1/2}$，$1+f'^2=1+\frac x4=\frac{4+x}4$。</p>
+$$\int_0^9\frac{\sqrt{4+x}}2\,dx=\frac12\cdot\frac23\Bigl[(4+x)^{3/2}\Bigr]_0^9=\frac13\bigl(13\sqrt{13}-8\bigr)$$
+<p class="ans">$9\sqrt2+\dfrac{13\sqrt{13}-8}3=\dfrac{13\sqrt{13}+27\sqrt2-8}3$（約 $25.69$）</p>
+<p>官方評分：漏掉直線段 $9\sqrt2$ 扣 2 分。</p>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q5">第 5 題　泰勒展開（10%）（*）<span class="lv">不考</span></h2>
+<p><span class="lv">超出範圍</span>泰勒級數在講義 <a href="../week16-2/index.html">Week 16-2</a>，整份是延伸內容，期末不考。</p>
+
+<section class="q" id="q5a">
+<p class="problem"><span class="tag">5(a)</span>寫出 $\dfrac1{\sqrt{1-x^2}}$ 在 $x=0$ 的泰勒展開式（可以用 $C^a_r$ 記號）。（4%）</p>
+<p class="topic">主題 39 泰勒級數｜<a href="../week16-2/index.html#s17-3">§17.3 二項級數</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p>二項級數 $(1+u)^a=\sum_{r\ge0}C^a_ru^r$，取 $a=-\frac12$、$u=-x^2$：</p>
+$$(1-x^2)^{-1/2}=\sum_{r=0}^\infty C^{-1/2}_r(-x^2)^r=C^{-1/2}_0-C^{-1/2}_1x^2+C^{-1/2}_2x^4-\cdots$$
+<p>算出係數：$C^{-1/2}_1=-\frac12$，$C^{-1/2}_2=\frac{(-\frac12)(-\frac32)}{2}=\frac38$，所以</p>
+<p class="ans">$\dfrac1{\sqrt{1-x^2}}=1+\dfrac12x^2+\dfrac38x^4+\dfrac5{16}x^6+\cdots$</p>
+<p>官方評分：正負號錯扣 1 分，$x$ 的次方錯扣 1 分。</p>
+</div>
+</section>
+
+<section class="q" id="q5b">
+<p class="problem"><span class="tag">5(b)</span>設 $\sin^{-1}x=a_1x+a_3x^3+a_5x^5+\cdots$，求 $a_1,a_3,a_5$（用分數表示）。（6%）</p>
+<p class="topic">主題 39 泰勒級數｜<a href="../week16-2/index.html#s17-2-2">§17.2.2 逐項積分</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p>$\sin^{-1}x=\displaystyle\int_0^x\frac{dt}{\sqrt{1-t^2}}$，把 (a) 的級數逐項積分：</p>
+$$\sin^{-1}x=\int_0^x\Bigl(1+\frac12t^2+\frac38t^4+\cdots\Bigr)dt=x+\frac16x^3+\frac3{40}x^5+\cdots$$
+<p class="ans">$a_1=1$，$a_3=\dfrac16$，$a_5=\dfrac3{40}$</p>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q6">第 6 題　求極限（24%）（*）<span class="lv">不考</span></h2>
+<p>官方三小題都用羅必達或泰勒展開，兩者都超出範圍。(a)(c) 有講義範圍內的做法，附在下面。</p>
+
+<section class="q" id="q6a">
+<p class="problem"><span class="tag">6(a)</span>$\displaystyle\lim_{x\to0^+}\frac1{\sqrt x}\int_{-\sqrt x}^{\sqrt x}e^{-t^2}\,dt$（8%）</p>
+<p class="topic">主題 4 夾擠｜<a href="../week02/index.html#s2-4-3">§2.4.3</a>　主題 19｜<a href="../week09/index.html#s9-4-2">§9.4.2 比較性質</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>講義範圍內的做法（夾擠）</strong>：$x\gt0$，$t\in[-\sqrt x,\sqrt x]$ 時 $0\le t^2\le x$，所以 $e^{-x}\le e^{-t^2}\le1$。在長度 $2\sqrt x$ 的區間上積分，由比較性質</p>
+$$2\sqrt x\,e^{-x}\le\int_{-\sqrt x}^{\sqrt x}e^{-t^2}\,dt\le2\sqrt x$$
+<p>同除以 $\sqrt x\gt0$：$2e^{-x}\le(\text{原式})\le2$。$x\to0^+$ 時 $2e^{-x}\to2$，由夾擠定理極限是 $2$。</p>
+<p><strong>官方做法</strong><span class="lv">超出範圍</span>：$\frac00$ 型，用羅必達。分子用 FTC 和連鎖律微分：$e^{-x}\cdot\frac1{2\sqrt x}-e^{-x}\cdot\left(-\frac1{2\sqrt x}\right)=\frac{e^{-x}}{\sqrt x}$，分母微分 $\frac1{2\sqrt x}$，相除得 $2e^{-x}\to2$。</p>
+<p class="ans">$2$</p>
+</div>
+</section>
+
+<section class="q" id="q6b">
+<p class="problem"><span class="tag">6(b)</span>$\displaystyle\lim_{x\to0}\frac{e^{-x^3}-1+x^3}{x^6}$（提示：先寫出 $e^{-x^3}$ 的泰勒展開。）（8%）</p>
+<p class="topic"><span class="lv">超出範圍</span>泰勒級數｜<a href="../week16-2/index.html#s17-2">§17.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p>$e^u=1+u+\frac{u^2}2+\frac{u^3}6+\cdots$，代 $u=-x^3$：$e^{-x^3}=1-x^3+\frac{x^6}2-\frac{x^9}6+\cdots$。</p>
+$$\frac{e^{-x^3}-1+x^3}{x^6}=\frac{\frac{x^6}2-\frac{x^9}6+\cdots}{x^6}=\frac12-\frac{x^3}6+\cdots\;\longrightarrow\;\frac12$$
+<p class="ans">$\dfrac12$</p>
+<p>這題沒有講義範圍內的做法：令 $u=-x^3$ 後變成 $\displaystyle\lim_{u\to0}\frac{e^u-1-u}{u^2}$，這個極限要靠泰勒展開或羅必達。官方也接受羅必達連用六次。</p>
+</div>
+</section>
+
+<section class="q" id="q6c">
+<p class="problem"><span class="tag">6(c)</span>$\displaystyle\lim_{x\to0}(\cos x)^{1/x}$（8%）</p>
+<p class="topic">主題 11 $e$ 的極限與取對數｜<a href="../week05/index.html#s5-4">§5.4</a>　主題 4｜<a href="../week02/index.html#s2-3-1">§2.3.1</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：$1^\infty$ 型，取對數。$x$ 靠近 $0$ 時 $\cos x\gt0$，令 $y=(\cos x)^{1/x}$，$\ln y=\dfrac{\ln(\cos x)}x$。</p>
+<p><strong>講義範圍內的做法</strong>：$0\lt|x|\lt\frac\pi2$ 時 $\cos x\ne1$，可以拆成兩個因子：</p>
+$$\frac{\ln(\cos x)}x=\frac{\ln(\cos x)}{\cos x-1}\cdot\frac{\cos x-1}x$$
+<ul>
+<li>第一個因子：令 $u=\cos x\to1$，$\displaystyle\lim_{u\to1}\frac{\ln u}{u-1}=\lim_{u\to1}\frac{\ln u-\ln1}{u-1}=(\ln)'(1)=1$（導數的定義）。</li>
+<li>第二個因子：$\dfrac{\cos x-1}x=\dfrac{-\sin^2x}{x(1+\cos x)}=-\dfrac{\sin x}x\cdot\dfrac{\sin x}{1+\cos x}\to-1\cdot\dfrac02=0$。</li>
+</ul>
+<p>兩邊都是雙邊極限，所以 $\ln y\to1\cdot0=0$。$e^s$ 連續，$y=e^{\ln y}\to e^0$。</p>
+<p class="ans">$1$</p>
+<p><strong>官方做法</strong><span class="lv">超出範圍</span>：$\frac00$ 型用羅必達，$\dfrac{\ln(\cos x)}x\to\dfrac{-\tan x}{1}\to0$。官方只寫了 $x\to0^+$，漏了左極限（見頁首）。</p>
+<p>官方給分：取對數 2 分，判斷不定型 1 分，分子分母微分各 1 分，$\ln y$ 的極限 2 分，答案 1 分。</p>
+</div>
+</section>
+
+</main>
+</body>
+</html>

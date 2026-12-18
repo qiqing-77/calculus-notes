@@ -180,3 +180,21 @@ p.text(4, -2.2, "L: x = 4", color=GREEN, dx=6)
 p.text(3.35, 0.2, "(a)", color=BLUE, anchor="middle")
 p.text(2.45, 1.25, "(b)", color=ORANGE, anchor="middle")
 p.save(out("fig-hw2-q4.svg"))
+
+# ---------------- 1101 期末（17-19 班） ----------------
+
+# 第 4 題：y = x 與 y = x^{3/2}/3 在 [0, 9] 圍成的區域
+g = lambda x: x ** 1.5 / 3
+reg = [(9 * i / N, 9 * i / N) for i in range(N + 1)] + [(9 - 9 * i / N, g(9 - 9 * i / N)) for i in range(N + 1)]
+p = Plot((-0.8, 10.4), (-0.8, 10.4), width=380, height=380)
+p.axes(xticks=[3, 6, 9], yticks=[3, 6, 9])
+poly(p, reg, None, fill=BLUE)
+p.func(lambda x: x, xr=(0, 10), color=RED)
+p.func(g, xr=(0, 10.2), color=BLUE)
+p.point(0, 0, color=GRAY)
+p.point(9, 9, color=GRAY)
+p.text(9, 9, "(9, 9)", color=GRAY, dx=8, dy=14)
+p.text(4.2, 5.4, "y = x", color=RED, anchor="end")
+p.text(7.4, 5.2, sup("y = x", "3/2") + "/3", color=BLUE, dx=6)
+p.text(4.2, 3.4, "R", color=BLUE, anchor="middle", italic=True)
+p.save(out("fig-1101f-q4.svg"))

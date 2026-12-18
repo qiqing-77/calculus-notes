@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>111 期末考詳解（13–16 班）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/math.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<p class="back"><a href="../index.html">← 目錄</a></p>
+<h1>111 學年第 1 學期　微積分 2 期末考</h1>
+<p class="subtitle">模組 13–16 班，官方解答改寫成詳解</p>
+
+<p>這份官方解答逐題驗算過，沒有發現錯誤。只有 4(c) 的密度函數在 $y=1$ 這一點不可微，官方寫成「$y\ge1$」不夠精確，題目旁有註明。每題下方灰字是對應的<a href="../index.html">主題複習路線</a>段號和講義小節。標<span class="lv">超出範圍</span>的是講義沒教的工具，看懂就好。</p>
+<div class="remark"><p>標（*）的題目不用準備：<a href="#q4">第 4 題</a>、<a href="#q6">第 6 題</a>老師公告不考；<a href="#q3c">3(c)</a> 是瑕積分，講義沒有正式教，超出範圍。詳解保留給想看的人，首頁主題路線的練習只列沒有星號的題目。</p></div>
+
+<!-- ================================================================ -->
+<h2 id="q1">第 1 題　積分定義的函數（10%）</h2>
+<p>$f$ 是連續函數，$G(x)=\displaystyle\int_1^{e^{2x}}f(t)\,dt$。</p>
+
+<section class="q" id="q1a">
+<p class="problem"><span class="tag">1(a)</span>求 $G'(x)$。（5%）</p>
+<p class="topic">主題 23 微積分基本定理｜<a href="../week10/index.html#s10-4">§10.4 FTC II</a>　主題 9 連鎖律｜<a href="../week04/index.html#s4-8">§4.8</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：上限是 $x$ 的函數，FTC II 加連鎖律。</p>
+<p>令 $F(u)=\displaystyle\int_1^uf(t)\,dt$。$f$ 連續，由 FTC II，$F'(u)=f(u)$。$G(x)=F(e^{2x})$，由連鎖律</p>
+$$G'(x)=F'(e^{2x})\cdot(e^{2x})'=f(e^{2x})\cdot2e^{2x}$$
+<p class="ans">$G'(x)=2e^{2x}f(e^{2x})$</p>
+<div class="remark"><p>官方部分給分：漏了連鎖律的 $2$，寫成 $f(e^{2x})e^{2x}$，給 3 分；多減一個 $f(1)$ 也給 3 分（下限是常數，微分後不會留下任何東西）；只寫 $f(e^{2x})$ 給 1 分。</p></div>
+</div>
+</section>
+
+<section class="q" id="q1b">
+<p class="problem"><span class="tag">1(b)</span>若 $G(x)=\ln(1+x^4)$，求 $f(e^2)$。（5%）</p>
+<p class="topic">主題 23 微積分基本定理｜<a href="../week10/index.html#s10-4">§10.4</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：兩種寫法的 $G'$ 相等，再挑一個 $x$ 讓 $e^{2x}=e^2$。</p>
+<p>$G(x)=\ln(1+x^4)$ 直接微分：$G'(x)=\dfrac{4x^3}{1+x^4}$。和 (a) 比較：</p>
+$$2e^{2x}f(e^{2x})=\frac{4x^3}{1+x^4}$$
+<p>要 $e^{2x}=e^2$，取 $x=1$：$2e^2f(e^2)=\dfrac42=2$。</p>
+<p class="ans">$f(e^2)=\dfrac1{e^2}$</p>
+<p>官方給分：微分 $\ln(1+x^4)$ 2 分，代 $x=1$ 1 分，答案 2 分。</p>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q2">第 2 題　定積分（20%）</h2>
+
+<section class="q" id="q2a">
+<p class="problem"><span class="tag">2(a)</span>$\displaystyle\int_0^1x^2\tan^{-1}x\,dx$（10%）</p>
+<p class="topic">主題 31 分部積分｜<a href="../week13/index.html#s13-2">§13.2 L-I-A-T-E</a>　主題 33｜<a href="../week14/index.html#s14-0-1">§14.0.1 長除法</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：反三角函數當 $u$；分部積分後剩下的有理函數分子次數比分母高，先長除。</p>
+<p>$u=\tan^{-1}x$，$dv=x^2dx$；$du=\dfrac{dx}{1+x^2}$，$v=\dfrac{x^3}3$。</p>
+$$\int_0^1x^2\tan^{-1}x\,dx=\Bigl[\frac{x^3}3\tan^{-1}x\Bigr]_0^1-\frac13\int_0^1\frac{x^3}{1+x^2}\,dx=\frac\pi{12}-\frac13\int_0^1\frac{x^3}{1+x^2}\,dx$$
+<p><strong>長除</strong>：$x^3=x(1+x^2)-x$，所以 $\dfrac{x^3}{1+x^2}=x-\dfrac{x}{1+x^2}$。</p>
+$$\int_0^1\Bigl(x-\frac x{1+x^2}\Bigr)dx=\Bigl[\frac{x^2}2-\frac12\ln(1+x^2)\Bigr]_0^1=\frac12-\frac12\ln2$$
+<p class="ans">$\dfrac\pi{12}-\dfrac16+\dfrac{\ln2}6$（約 $0.2107$）</p>
+</div>
+</section>
+
+<section class="q" id="q2b">
+<p class="problem"><span class="tag">2(b)</span>$\displaystyle\int_1^{3/2}\sqrt{1-(x-1)^2}\,dx$（10%）</p>
+<p class="topic">主題 32 三角代換｜<a href="../week13/index.html#s13-4-4">§13.4.4 先換一次再三角代換</a>、<a href="../week13/index.html#s13-4-1">§13.4.1</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：先平移 $u=x-1$，變成標準的 $\sqrt{1-u^2}$，再令 $u=\sin\theta$。</p>
+<p>令 $u=x-1$，$du=dx$；$x=1\Rightarrow u=0$，$x=\frac32\Rightarrow u=\frac12$。再令 $u=\sin\theta$，$\theta\in\left[0,\frac\pi6\right]$，$du=\cos\theta\,d\theta$，此範圍 $\cos\theta\gt0$，$\sqrt{1-u^2}=\cos\theta$。</p>
+$$\int_0^{1/2}\sqrt{1-u^2}\,du=\int_0^{\pi/6}\cos^2\theta\,d\theta=\int_0^{\pi/6}\frac{1+\cos2\theta}2\,d\theta=\Bigl[\frac\theta2+\frac{\sin2\theta}4\Bigr]_0^{\pi/6}=\frac\pi{12}+\frac{\sqrt3}8$$
+<p class="ans">$\dfrac\pi{12}+\dfrac{\sqrt3}8$（約 $0.4783$）</p>
+<div class="tip"><p><span class="tag">套路</span>用面積對答案：$y=\sqrt{1-u^2}$ 是單位上半圓，$\int_0^{1/2}$ 底下的面積可以切成一個圓心角 $\frac\pi6$ 的扇形（面積 $\frac12\cdot1^2\cdot\frac\pi6=\frac\pi{12}$）加一個直角三角形（兩股 $\frac12$、$\frac{\sqrt3}2$，面積 $\frac{\sqrt3}8$）。</p></div>
+<p>官方給分：答案對就滿分；有小錯每處扣 2 分，反導函數錯扣 3 分。沒算完的話，第一個正確的積分技巧給 3 分、第一個正確的反導函數給 1 分。</p>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q3">第 3 題　部分分式（20%）</h2>
+<p>$f(x)=\dfrac{-8x^2-7x+3}{(x+1)(x+2)(x^2+1)}$。</p>
+
+<section class="q" id="q3a">
+<p class="problem"><span class="tag">3(a)</span>把 $f(x)$ 寫成 $\dfrac A{x+1}+\dfrac B{x+2}+\dfrac{Cx+D}{x^2+1}$，求 $A,B,C,D$。（6%）</p>
+<p class="topic">主題 33 部分分式｜<a href="../week14/index.html#s14-0-2">§14.0.2 二次因式</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：一次因式的係數用代根求最快，剩下的比較係數。</p>
+<p>通分：$-8x^2-7x+3=A(x+2)(x^2+1)+B(x+1)(x^2+1)+(Cx+D)(x+1)(x+2)$。</p>
+<ul>
+<li>代 $x=-1$：左邊 $-8+7+3=2$，右邊 $A\cdot1\cdot2$，所以 $A=1$。</li>
+<li>代 $x=-2$：左邊 $-32+14+3=-15$，右邊 $B\cdot(-1)\cdot5$，所以 $B=3$。</li>
+<li>比較 $x^3$ 係數：$A+B+C=0$，$C=-4$。</li>
+<li>比較常數：$2A+B+2D=3$，$2+3+2D=3$，$D=-1$。</li>
+<li>檢查 $x$ 係數：$A+B+2C+3D=1+3-8-3=-7$ ✓；$x^2$ 係數：$2A+B+3C+D=2+3-12-1=-8$ ✓</li>
+</ul>
+<p class="ans">$A=1,\ B=3,\ C=-4,\ D=-1$</p>
+</div>
+</section>
+
+<section class="q" id="q3b">
+<p class="problem"><span class="tag">3(b)</span>求 $\displaystyle\int f(x)\,dx$。（8%）</p>
+<p class="topic">主題 33 部分分式｜<a href="../week14/index.html#s14-0-3">§14.0.3</a>　主題 25｜<a href="../week11/index.html#s11-1">§11.1</a></p>
+<div class="solution"><span class="tag">詳解</span>
+$$\int\Bigl[\frac1{x+1}+\frac3{x+2}-\frac{4x}{x^2+1}-\frac1{x^2+1}\Bigr]dx$$
+<p>第三項令 $w=x^2+1$，$dw=2x\,dx$，$\int\frac{4x}{x^2+1}dx=2\ln(x^2+1)$。</p>
+<p class="ans">$\ln|x+1|+3\ln|x+2|-2\ln(x^2+1)-\tan^{-1}x+C$</p>
+<p>官方給分：前兩項各 1 分，$-2\ln(x^2+1)$ 3 分，$-\tan^{-1}x$ 2 分，$+C$ 1 分。漏寫 $+C$ 會被扣分。</p>
+</div>
+</section>
+
+<section class="q" id="q3c">
+<p class="problem"><span class="tag">3(c)（*）</span>求 $\displaystyle\int_0^\infty f(x)\,dx$。（6%）</p>
+<p class="topic"><span class="lv">超出範圍</span>瑕積分　主題 33｜<a href="../week14/index.html#s14-0-3">§14.0.3</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p>上限 $\infty$ 的積分定義為 $\displaystyle\lim_{b\to\infty}\int_0^bf(x)\,dx$。$x\ge0$ 時 $x+1,x+2\gt0$，把 (b) 的三個對數合併：</p>
+$$\int_0^bf(x)\,dx=\Bigl[\ln\frac{(x+1)(x+2)^3}{(x^2+1)^2}-\tan^{-1}x\Bigr]_0^b=\ln\frac{(b+1)(b+2)^3}{(b^2+1)^2}-\tan^{-1}b-\ln8$$
+<p>（$x=0$ 時 $\frac{1\cdot8}{1}=8$。）$\frac{(b+1)(b+2)^3}{(b^2+1)^2}$ 分子分母都是 $4$ 次、首項係數都是 $1$，$b\to\infty$ 時趨近 $1$，$\ln$ 趨近 $0$；$\tan^{-1}b\to\frac\pi2$。</p>
+<p class="ans">$-\dfrac\pi2-\ln8=-\dfrac\pi2-3\ln2$</p>
+<div class="remark"><p>一定要先把對數合併再取極限。分開看的話 $\ln(b+1)$、$3\ln(b+2)$、$-2\ln(b^2+1)$ 每一項都趨近 $\pm\infty$，變成 $\infty-\infty$，什麼也說不出來。</p></div>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q4">第 4 題　機率密度函數（16%）（*）<span class="lv">不考</span></h2>
+<p><span class="lv">超出範圍</span>機率密度、期望值講義沒有教，而且要用到瑕積分。</p>
+<p>燈泡壽命 $X$（年）的機率密度函數是 $f(x)=\begin{cases}\frac15e^{-x/5}, & x\ge0\\ 0, & x\lt0\end{cases}$。</p>
+
+<section class="q" id="q4a">
+<p class="problem"><span class="tag">4(a)</span>求期望值 $E(X)=\displaystyle\int_{-\infty}^\infty xf(x)\,dx$。（7%）</p>
+<p class="topic">主題 31 分部積分｜<a href="../week13/index.html#s13-2-1">§13.2.1</a>　<span class="lv">超出範圍</span>瑕積分</p>
+<div class="solution"><span class="tag">詳解</span>
+<p>$x\lt0$ 的部分是 $0$。分部積分 $u=x$，$dv=\frac15e^{-x/5}dx$，$v=-e^{-x/5}$：</p>
+$$\int_0^t\frac x5e^{-x/5}dx=\Bigl[-xe^{-x/5}\Bigr]_0^t+\int_0^te^{-x/5}dx=-te^{-t/5}-5e^{-t/5}+5$$
+<p>$t\to\infty$：$e^{-t/5}\to0$，而 $te^{-t/5}=\frac t{e^{t/5}}\to0$（指數成長比多項式快；官方用羅必達說明）。</p>
+<p class="ans">$E(X)=5$</p>
+</div>
+</section>
+
+<section class="q" id="q4b">
+<p class="problem"><span class="tag">4(b)</span>求 $P(2X+1\le13)$。（4%）</p>
+<p class="topic">主題 23｜<a href="../week10/index.html#s10-3">§10.3</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p>$2X+1\le13\iff X\le6$。</p>
+$$P(X\le6)=\int_0^6\frac15e^{-x/5}dx=\Bigl[-e^{-x/5}\Bigr]_0^6=1-e^{-6/5}$$
+<p class="ans">$1-e^{-6/5}$（約 $0.699$）</p>
+</div>
+</section>
+
+<section class="q" id="q4c">
+<p class="problem"><span class="tag">4(c)</span>令 $Y=2X+1$。把 $Y$ 的分布函數 $F(y)=P(Y\le y)$ 寫成積分，並求 $Y$ 的機率密度函數 $\frac{d}{dy}F(y)$。（5%）</p>
+<p class="topic">主題 23｜<a href="../week10/index.html#s10-4">§10.4 FTC II</a>　主題 9 連鎖律｜<a href="../week04/index.html#s4-8">§4.8</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p>$Y\le y\iff X\le\frac{y-1}2$。$y\lt1$ 時 $\frac{y-1}2\lt0$，機率是 $0$：</p>
+$$F(y)=\begin{cases}\displaystyle\int_0^{(y-1)/2}\frac15e^{-x/5}dx, & y\ge1\\ 0, & y\lt1\end{cases}$$
+<p>$y\gt1$ 時用 FTC II 和連鎖律：$F'(y)=\frac15e^{-(y-1)/10}\cdot\frac12$。</p>
+<p class="ans">$F'(y)=\begin{cases}\frac1{10}e^{-(y-1)/10}, & y\gt1\\ 0, & y\lt1\end{cases}$</p>
+<p>官方寫成 $y\ge1$。在 $y=1$ 左導數是 $0$、右導數是 $\frac1{10}$，$F$ 在這一點其實不可微，嚴格來說要把 $y=1$ 排除（密度函數在一個點取什麼值不影響機率）。官方評分：沒有討論 $y\lt1$ 扣 1 分。</p>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q5">第 5 題　微分方程（20%）</h2>
+
+<section class="q" id="q5a">
+<p class="problem"><span class="tag">5(a)</span>商品單價的變化率和「需求減供給」成正比：$\dfrac{dp}{dt}=k\bigl(D(p)-S(p)\bigr)$，$k\gt0$ 是常數。已知 $D(p)=60-3p$、$S(p)=10+2p$、$p(0)=5$，求 $p(t)$。（10%）</p>
+<p class="topic">主題 36 分離變數｜<a href="../week15/index.html#s15-1-1">§15.1.1 初值問題</a>、<a href="../week15/index.html#s15-1-2">§15.1.2 常數解</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：代入後是 $p'=k(50-5p)$，右邊只有 $p$，分離變數。</p>
+<p>$D(p)-S(p)=50-5p$，所以 $\dfrac{dp}{dt}=5k(10-p)$。</p>
+<p><strong>常數解</strong>：$p\equiv10$ 是一個解，但 $p(0)=5\ne10$，不是我們要的。所以 $10-p\ne0$，可以除過去：</p>
+$$\int\frac{dp}{10-p}=\int5k\,dt\;\Longrightarrow\;-\ln|10-p|=5kt+C\;\Longrightarrow\;10-p=Ae^{-5kt}\quad(A=\pm e^{-C})$$
+<p>代 $p(0)=5$：$10-5=A$，$A=5$。</p>
+<p class="ans">$p(t)=10-5e^{-5kt}$</p>
+<div class="remark"><p>經濟意義：$D(p)=S(p)$ 時 $60-3p=10+2p$，$p=10$ 是均衡價格。$k\gt0$ 時 $e^{-5kt}\to0$，價格從 $5$ 往上爬，越來越接近 $10$。</p>
+<p>官方給分：寫出 $p'=k(50-5p)$ 1 分，分離 2 分，積分 2 分，寫成 $Ae^{-5kt}$ 2 分，$A=25$ 2 分（官方沒有約掉 $5$，寫成 $50-5p=25e^{-5kt}$），答案 1 分。</p></div>
+</div>
+</section>
+
+<section class="q" id="q5b">
+<p class="problem"><span class="tag">5(b)</span>解 $\dfrac{dy}{dx}+\dfrac{y}{x\ln x}=\dfrac{x}{\ln x}$，$x\ge3$，$y(3)=0$。（10%）</p>
+<p class="topic">主題 37 積分因子｜<a href="../week15/index.html#s15-2">§15.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p><strong>考點</strong>：$y'+P(x)y=Q(x)$ 型，積分因子 $I(x)=e^{\int P\,dx}$。</p>
+<p>$P(x)=\dfrac1{x\ln x}$。令 $w=\ln x$，$dw=\frac{dx}x$：$\displaystyle\int\frac{dx}{x\ln x}=\int\frac{dw}w=\ln|\ln x|$。$x\ge3$ 時 $\ln x\gt0$，所以</p>
+$$I(x)=e^{\ln(\ln x)}=\ln x$$
+<p>兩邊乘 $\ln x$，左邊變成乘積的導數：</p>
+$$(\ln x\cdot y)'=y'\ln x+\frac yx=\ln x\cdot\frac{x}{\ln x}=x$$
+<p>積分：$y\ln x=\dfrac{x^2}2+C$。代 $y(3)=0$：$0=\frac92+C$，$C=-\frac92$。</p>
+<p class="ans">$y=\dfrac{x^2-9}{2\ln x}$</p>
+<p>驗算：$y'=\dfrac{2x\cdot2\ln x-(x^2-9)\cdot\frac2x}{4\ln^2x}=\dfrac x{\ln x}-\dfrac{x^2-9}{2x\ln^2x}$，而 $\dfrac y{x\ln x}=\dfrac{x^2-9}{2x\ln^2x}$，兩者相加正好是 $\dfrac x{\ln x}$。</p>
+<p>官方給分：寫出 $I=e^{\int P}$ 1 分，$I=\ln x$ 2 分，$(y\ln x)'=x$ 2 分，積分 2 分，$C$ 2 分，答案 1 分。</p>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<h2 id="q6">第 6 題　泰勒級數（14%）（*）<span class="lv">不考</span></h2>
+<p><span class="lv">超出範圍</span>泰勒級數在講義 <a href="../week16-2/index.html">Week 16-2</a>，整份是延伸內容。</p>
+
+<section class="q" id="q6a">
+<p class="problem"><span class="tag">6(a)</span>已知 $\sin x=\displaystyle\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)!}x^{2n+1}$，寫出 $\displaystyle\int_0^x\sin(t^2)\,dt$ 在 $x=0$ 的泰勒級數。（6%）</p>
+<p class="topic">主題 39 泰勒級數｜<a href="../week16-2/index.html#s17-2-2">§17.2.2 逐項積分</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p>把 $t^2$ 代進 $\sin$ 的級數：$\sin(t^2)=\sum\frac{(-1)^n}{(2n+1)!}t^{4n+2}$，再逐項積分：</p>
+<p class="ans">$\displaystyle\int_0^x\sin(t^2)\,dt=\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)!\,(4n+3)}x^{4n+3}=\frac{x^3}3-\frac{x^7}{42}+\cdots$</p>
+</div>
+</section>
+
+<section class="q" id="q6b">
+<p class="problem"><span class="tag">6(b)</span>已知 $\ln(1+x)=\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n-1}}nx^n$，寫出 $x\ln(1+2x^2)$ 在 $x=0$ 的泰勒級數。（4%）</p>
+<p class="topic">主題 39 泰勒級數｜<a href="../week16-2/index.html#s17-2">§17.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p>代 $2x^2$ 再乘 $x$：</p>
+<p class="ans">$x\ln(1+2x^2)=\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n-1}2^n}{n}x^{2n+1}=2x^3-2x^5+\frac83x^7-\cdots$</p>
+</div>
+</section>
+
+<section class="q" id="q6c">
+<p class="problem"><span class="tag">6(c)</span>求 $\displaystyle\lim_{x\to0}\frac{x\ln(1+2x^2)}{\int_0^x\sin(t^2)\,dt}$。（4%）</p>
+<p class="topic">主題 39 泰勒級數｜<a href="../week16-2/index.html#s17-2">§17.2</a></p>
+<div class="solution"><span class="tag">詳解</span>
+<p>分子分母最低次都是 $x^3$，同除 $x^3$：</p>
+$$\frac{2x^3-2x^5+\cdots}{\frac13x^3-\frac1{42}x^7+\cdots}=\frac{2-2x^2+\cdots}{\frac13-\frac1{42}x^4+\cdots}\;\longrightarrow\;\frac{2}{1/3}$$
+<p class="ans">$6$</p>
+<p>官方評分：(a)(b) 寫錯，但知道極限是兩邊 $x^3$ 係數的比，(c) 仍給 2 分。</p>
+</div>
+</section>
+
+</main>
+</body>
+</html>
