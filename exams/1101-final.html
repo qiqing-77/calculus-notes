@@ -24,8 +24,8 @@
 </ol>
 </div>
 
-<p>每題下方灰字是對應的<a href="../index.html">主題複習路線</a>段號和講義小節。標<span class="lv">超出範圍</span>的是講義沒教的工具，看懂就好。</p>
-<div class="remark"><p>標（*）的題目不用準備：<a href="#q3">第 3 題</a>、<a href="#q5">第 5 題</a>、<a href="#q6">第 6 題</a>老師公告不考；<a href="#q4c">4(c)</a> 要用弧長公式，講義沒教，超出範圍。詳解保留給想看的人，首頁主題路線的練習只列沒有星號的題目。</p></div>
+<p>每題下方灰字是對應的<a href="../index.html">主題複習路線</a>段號和講義小節。題目中間標<span class="lv">超出範圍</span>的，是某一步用到講義沒教的工具，看懂就好，題目本身還是要會。</p>
+<div class="remark"><p>題號標（*）的題目不用準備：<a href="#q3">第 3 題</a>、<a href="#q5">第 5 題</a>、<a href="#q6">第 6 題</a>老師公告不考；<a href="#q4c">4(c)</a> 要用弧長公式，講義沒教，超出範圍。這些題的詳解保留，但不列進首頁主題路線的練習。</p></div>
 
 <!-- ================================================================ -->
 <h2 id="q1">第 1 題　定積分（16%）</h2>
@@ -113,15 +113,16 @@ $$\int\Bigl[\frac9{25}\cdot\frac1x-\frac15\cdot\frac1{x^2}-\frac9{25}\cdot\frac{
 </section>
 
 <!-- ================================================================ -->
-<h2 id="q3">第 3 題　瑕積分（12%）（*）<span class="lv">不考</span></h2>
+<h2 id="q3">第 3 題（*）　瑕積分（12%）</h2>
+<p class="topic">（*）老師公告不考</p>
 <p>題目：計算下列瑕積分，或說明為什麼發散。</p>
-<p><span class="lv">超出範圍</span>講義只在 <a href="../week11/index.html#s11-8">§11.8</a>、<a href="../week11/index.html#s11-9">§11.9</a>（都是 (*)）提到瑕積分，沒有正式定義。定義是：上限是 $\infty$ 時 $\displaystyle\int_a^\infty f=\lim_{b\to\infty}\int_a^b f$；被積函數在端點 $a$ 爆掉時 $\displaystyle\int_a^c f=\lim_{s\to a^+}\int_s^c f$。極限存在叫收斂，不存在叫發散。</p>
+<p>講義只在 <a href="../week11/index.html#s11-8">§11.8</a>、<a href="../week11/index.html#s11-9">§11.9</a>（都是 (*)）提到瑕積分，沒有正式定義。定義是：上限是 $\infty$ 時 $\displaystyle\int_a^\infty f=\lim_{b\to\infty}\int_a^b f$；被積函數在端點 $a$ 爆掉時 $\displaystyle\int_a^c f=\lim_{s\to a^+}\int_s^c f$。極限存在叫收斂，不存在叫發散。</p>
 <p>兩小題的反導函數相同：令 $u=\ln x$，$du=\frac{dx}x$，</p>
 $$\int\frac{dx}{x(\ln x)^2}=\int u^{-2}\,du=-\frac1u+C=-\frac1{\ln x}+C$$
 
 <section class="q" id="q3a">
 <p class="problem"><span class="tag">3(a)</span>$\displaystyle\int_2^\infty\frac{dx}{x(\ln x)^2}$（8%）</p>
-<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-1">§11.1</a>　<span class="lv">超出範圍</span>瑕積分</p>
+<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-1">§11.1</a></p>
 <div class="solution"><span class="tag">詳解</span>
 $$\lim_{b\to\infty}\Bigl[-\frac1{\ln x}\Bigr]_2^b=\lim_{b\to\infty}\Bigl(\frac1{\ln2}-\frac1{\ln b}\Bigr)=\frac1{\ln2}$$
 <p>（$b\to\infty$ 時 $\ln b\to\infty$，$\frac1{\ln b}\to0$。）</p>
@@ -131,7 +132,7 @@ $$\lim_{b\to\infty}\Bigl[-\frac1{\ln x}\Bigr]_2^b=\lim_{b\to\infty}\Bigl(\frac1{
 
 <section class="q" id="q3b">
 <p class="problem"><span class="tag">3(b)</span>$\displaystyle\int_1^2\frac{dx}{x(\ln x)^2}$（4%）</p>
-<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-1">§11.1</a>　<span class="lv">超出範圍</span>瑕積分</p>
+<p class="topic">主題 25 變數變換｜<a href="../week11/index.html#s11-1">§11.1</a></p>
 <div class="solution"><span class="tag">詳解</span>
 <p>$x=1$ 時 $\ln x=0$，被積函數在下限爆掉。</p>
 $$\lim_{s\to1^+}\Bigl[-\frac1{\ln x}\Bigr]_s^2=\lim_{s\to1^+}\Bigl(-\frac1{\ln2}+\frac1{\ln s}\Bigr)$$
@@ -177,7 +178,7 @@ $$V=\int_0^9 2\pi x\Bigl(x-\frac13x^{3/2}\Bigr)dx=2\pi\int_0^9\Bigl(x^2-\frac13x
 
 <section class="q" id="q4c">
 <p class="problem"><span class="tag">4(c)（*）</span>求 $R$ 的周長（曲線和直線兩段加起來）。（8%）</p>
-<p class="topic"><span class="lv">超出範圍</span>弧長公式，講義沒教</p>
+<p class="topic">（*）超出範圍：弧長公式，講義沒教</p>
 <div class="solution"><span class="tag">詳解</span>
 <p>曲線 $y=f(x)$ 在 $[a,b]$ 上的長度是 $\displaystyle\int_a^b\sqrt{1+f'(x)^2}\,dx$（把曲線切成小段，每段近似成斜邊 $\sqrt{(\Delta x)^2+(\Delta y)^2}$ 再加起來）。</p>
 <p><strong>直線段</strong>：$(0,0)$ 到 $(9,9)$，長度 $9\sqrt2$。</p>
@@ -189,8 +190,9 @@ $$\int_0^9\frac{\sqrt{4+x}}2\,dx=\frac12\cdot\frac23\Bigl[(4+x)^{3/2}\Bigr]_0^9=
 </section>
 
 <!-- ================================================================ -->
-<h2 id="q5">第 5 題　泰勒展開（10%）（*）<span class="lv">不考</span></h2>
-<p><span class="lv">超出範圍</span>泰勒級數在講義 <a href="../week16-2/index.html">Week 16-2</a>，整份是延伸內容，期末不考。</p>
+<h2 id="q5">第 5 題（*）　泰勒展開（10%）</h2>
+<p class="topic">（*）老師公告不考</p>
+<p>泰勒級數在講義 <a href="../week16-2/index.html">Week 16-2</a>，是延伸內容。</p>
 
 <section class="q" id="q5a">
 <p class="problem"><span class="tag">5(a)</span>寫出 $\dfrac1{\sqrt{1-x^2}}$ 在 $x=0$ 的泰勒展開式（可以用 $C^a_r$ 記號）。（4%）</p>
@@ -215,7 +217,8 @@ $$\sin^{-1}x=\int_0^x\Bigl(1+\frac12t^2+\frac38t^4+\cdots\Bigr)dt=x+\frac16x^3+\
 </section>
 
 <!-- ================================================================ -->
-<h2 id="q6">第 6 題　求極限（24%）（*）<span class="lv">不考</span></h2>
+<h2 id="q6">第 6 題（*）　求極限（24%）</h2>
+<p class="topic">（*）老師公告不考</p>
 <p>官方三小題都用羅必達或泰勒展開，兩者都超出範圍。(a)(c) 有講義範圍內的做法，附在下面。</p>
 
 <section class="q" id="q6a">
@@ -225,14 +228,14 @@ $$\sin^{-1}x=\int_0^x\Bigl(1+\frac12t^2+\frac38t^4+\cdots\Bigr)dt=x+\frac16x^3+\
 <p><strong>講義範圍內的做法（夾擠）</strong>：$x\gt0$，$t\in[-\sqrt x,\sqrt x]$ 時 $0\le t^2\le x$，所以 $e^{-x}\le e^{-t^2}\le1$。在長度 $2\sqrt x$ 的區間上積分，由比較性質</p>
 $$2\sqrt x\,e^{-x}\le\int_{-\sqrt x}^{\sqrt x}e^{-t^2}\,dt\le2\sqrt x$$
 <p>同除以 $\sqrt x\gt0$：$2e^{-x}\le(\text{原式})\le2$。$x\to0^+$ 時 $2e^{-x}\to2$，由夾擠定理極限是 $2$。</p>
-<p><strong>官方做法</strong><span class="lv">超出範圍</span>：$\frac00$ 型，用羅必達。分子用 FTC 和連鎖律微分：$e^{-x}\cdot\frac1{2\sqrt x}-e^{-x}\cdot\left(-\frac1{2\sqrt x}\right)=\frac{e^{-x}}{\sqrt x}$，分母微分 $\frac1{2\sqrt x}$，相除得 $2e^{-x}\to2$。</p>
+<p><strong>官方做法（羅必達）</strong>：$\frac00$ 型，用羅必達。分子用 FTC 和連鎖律微分：$e^{-x}\cdot\frac1{2\sqrt x}-e^{-x}\cdot\left(-\frac1{2\sqrt x}\right)=\frac{e^{-x}}{\sqrt x}$，分母微分 $\frac1{2\sqrt x}$，相除得 $2e^{-x}\to2$。</p>
 <p class="ans">$2$</p>
 </div>
 </section>
 
 <section class="q" id="q6b">
 <p class="problem"><span class="tag">6(b)</span>$\displaystyle\lim_{x\to0}\frac{e^{-x^3}-1+x^3}{x^6}$（提示：先寫出 $e^{-x^3}$ 的泰勒展開。）（8%）</p>
-<p class="topic"><span class="lv">超出範圍</span>泰勒級數｜<a href="../week16-2/index.html#s17-2">§17.2</a></p>
+<p class="topic">主題 39 泰勒級數｜<a href="../week16-2/index.html#s17-2">§17.2</a></p>
 <div class="solution"><span class="tag">詳解</span>
 <p>$e^u=1+u+\frac{u^2}2+\frac{u^3}6+\cdots$，代 $u=-x^3$：$e^{-x^3}=1-x^3+\frac{x^6}2-\frac{x^9}6+\cdots$。</p>
 $$\frac{e^{-x^3}-1+x^3}{x^6}=\frac{\frac{x^6}2-\frac{x^9}6+\cdots}{x^6}=\frac12-\frac{x^3}6+\cdots\;\longrightarrow\;\frac12$$
@@ -254,7 +257,7 @@ $$\frac{\ln(\cos x)}x=\frac{\ln(\cos x)}{\cos x-1}\cdot\frac{\cos x-1}x$$
 </ul>
 <p>兩邊都是雙邊極限，所以 $\ln y\to1\cdot0=0$。$e^s$ 連續，$y=e^{\ln y}\to e^0$。</p>
 <p class="ans">$1$</p>
-<p><strong>官方做法</strong><span class="lv">超出範圍</span>：$\frac00$ 型用羅必達，$\dfrac{\ln(\cos x)}x\to\dfrac{-\tan x}{1}\to0$。官方只寫了 $x\to0^+$，漏了左極限（見頁首）。</p>
+<p><strong>官方做法（羅必達）</strong>：$\frac00$ 型用羅必達，$\dfrac{\ln(\cos x)}x\to\dfrac{-\tan x}{1}\to0$。官方只寫了 $x\to0^+$，漏了左極限（見頁首）。</p>
 <p>官方給分：取對數 2 分，判斷不定型 1 分，分子分母微分各 1 分，$\ln y$ 的極限 2 分，答案 1 分。</p>
 </div>
 </section>

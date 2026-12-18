@@ -16,8 +16,8 @@
 <h1>111 學年第 1 學期　微積分 2 期末考</h1>
 <p class="subtitle">模組 13–16 班，官方解答改寫成詳解</p>
 
-<p>這份官方解答逐題驗算過，沒有發現錯誤。只有 4(c) 的密度函數在 $y=1$ 這一點不可微，官方寫成「$y\ge1$」不夠精確，題目旁有註明。每題下方灰字是對應的<a href="../index.html">主題複習路線</a>段號和講義小節。標<span class="lv">超出範圍</span>的是講義沒教的工具，看懂就好。</p>
-<div class="remark"><p>標（*）的題目不用準備：<a href="#q4">第 4 題</a>、<a href="#q6">第 6 題</a>老師公告不考；<a href="#q3c">3(c)</a> 是瑕積分，講義沒有正式教，超出範圍。詳解保留給想看的人，首頁主題路線的練習只列沒有星號的題目。</p></div>
+<p>這份官方解答逐題驗算過，沒有發現錯誤。只有 4(c) 的密度函數在 $y=1$ 這一點不可微，官方寫成「$y\ge1$」不夠精確，題目旁有註明。每題下方灰字是對應的<a href="../index.html">主題複習路線</a>段號和講義小節。題目中間標<span class="lv">超出範圍</span>的，是某一步用到講義沒教的工具，看懂就好，題目本身還是要會。</p>
+<div class="remark"><p>題號標（*）的題目不用準備：<a href="#q3c">3(c)</a> 是瑕積分，講義沒有正式教，超出範圍；<a href="#q4">第 4 題</a>、<a href="#q6">第 6 題</a>老師公告不考。這些題的詳解保留，但不列進首頁主題路線的練習。</p></div>
 
 <!-- ================================================================ -->
 <h2 id="q1">第 1 題　積分定義的函數（10%）</h2>
@@ -111,7 +111,7 @@ $$\int\Bigl[\frac1{x+1}+\frac3{x+2}-\frac{4x}{x^2+1}-\frac1{x^2+1}\Bigr]dx$$
 
 <section class="q" id="q3c">
 <p class="problem"><span class="tag">3(c)（*）</span>求 $\displaystyle\int_0^\infty f(x)\,dx$。（6%）</p>
-<p class="topic"><span class="lv">超出範圍</span>瑕積分　主題 33｜<a href="../week14/index.html#s14-0-3">§14.0.3</a></p>
+<p class="topic">（*）超出範圍：瑕積分，講義沒有正式教　主題 33｜<a href="../week14/index.html#s14-0-3">§14.0.3</a></p>
 <div class="solution"><span class="tag">詳解</span>
 <p>上限 $\infty$ 的積分定義為 $\displaystyle\lim_{b\to\infty}\int_0^bf(x)\,dx$。$x\ge0$ 時 $x+1,x+2\gt0$，把 (b) 的三個對數合併：</p>
 $$\int_0^bf(x)\,dx=\Bigl[\ln\frac{(x+1)(x+2)^3}{(x^2+1)^2}-\tan^{-1}x\Bigr]_0^b=\ln\frac{(b+1)(b+2)^3}{(b^2+1)^2}-\tan^{-1}b-\ln8$$
@@ -122,13 +122,14 @@ $$\int_0^bf(x)\,dx=\Bigl[\ln\frac{(x+1)(x+2)^3}{(x^2+1)^2}-\tan^{-1}x\Bigr]_0^b=
 </section>
 
 <!-- ================================================================ -->
-<h2 id="q4">第 4 題　機率密度函數（16%）（*）<span class="lv">不考</span></h2>
-<p><span class="lv">超出範圍</span>機率密度、期望值講義沒有教，而且要用到瑕積分。</p>
+<h2 id="q4">第 4 題（*）　機率密度函數（16%）</h2>
+<p class="topic">（*）老師公告不考</p>
+<p>機率密度、期望值講義沒有教，而且要用到瑕積分。</p>
 <p>燈泡壽命 $X$（年）的機率密度函數是 $f(x)=\begin{cases}\frac15e^{-x/5}, & x\ge0\\ 0, & x\lt0\end{cases}$。</p>
 
 <section class="q" id="q4a">
 <p class="problem"><span class="tag">4(a)</span>求期望值 $E(X)=\displaystyle\int_{-\infty}^\infty xf(x)\,dx$。（7%）</p>
-<p class="topic">主題 31 分部積分｜<a href="../week13/index.html#s13-2-1">§13.2.1</a>　<span class="lv">超出範圍</span>瑕積分</p>
+<p class="topic">主題 31 分部積分｜<a href="../week13/index.html#s13-2-1">§13.2.1</a></p>
 <div class="solution"><span class="tag">詳解</span>
 <p>$x\lt0$ 的部分是 $0$。分部積分 $u=x$，$dv=\frac15e^{-x/5}dx$，$v=-e^{-x/5}$：</p>
 $$\int_0^t\frac x5e^{-x/5}dx=\Bigl[-xe^{-x/5}\Bigr]_0^t+\int_0^te^{-x/5}dx=-te^{-t/5}-5e^{-t/5}+5$$
@@ -194,8 +195,9 @@ $$(\ln x\cdot y)'=y'\ln x+\frac yx=\ln x\cdot\frac{x}{\ln x}=x$$
 </section>
 
 <!-- ================================================================ -->
-<h2 id="q6">第 6 題　泰勒級數（14%）（*）<span class="lv">不考</span></h2>
-<p><span class="lv">超出範圍</span>泰勒級數在講義 <a href="../week16-2/index.html">Week 16-2</a>，整份是延伸內容。</p>
+<h2 id="q6">第 6 題（*）　泰勒級數（14%）</h2>
+<p class="topic">（*）老師公告不考</p>
+<p>泰勒級數在講義 <a href="../week16-2/index.html">Week 16-2</a>，整份是延伸內容。</p>
 
 <section class="q" id="q6a">
 <p class="problem"><span class="tag">6(a)</span>已知 $\sin x=\displaystyle\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)!}x^{2n+1}$，寫出 $\displaystyle\int_0^x\sin(t^2)\,dt$ 在 $x=0$ 的泰勒級數。（6%）</p>
